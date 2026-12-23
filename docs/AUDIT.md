@@ -1,0 +1,530 @@
+# Technical Audit — `@surviving-mars-stats/source`
+
+## 1. Audit Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Project** | `@surviving-mars-stats/source` (`KingDarBoja/surviving-mars-stats`) |
+| **Audit Date** | `2026-12-23` |
+| **Audited Commit** | `34aa881` |
+| **Core Framework** | Angular `20.1.8` (standalone components, signals), Nx `21.4.0` |
+| **UI & Data Grid** | Angular Material `20.1.7` (M3), Tailwind CSS `^3.0.2`, AG Grid `34.0.2` (`ag-grid-angular`) |
+| **3D Stack** | Three.js `^0.178.0`, `angular-three` `4.0.0-next.115`, `angular-three-soba` `4.0.0-next.115` |
+| **Data & Parsing** | PapaParse `^5.5.3`, RxJS `~7.8.0` |
+| **Testing & Tooling** | Jest `30.0.5`, Playwright `^1.36.0`, ESLint `^9.8.0` (`@nx/eslint-plugin` `21.4.0`), TypeScript `~5.8.2` |
+| **Runtime / Deploy** | Node `24`, `angular-cli-ghpages` `^2.0.3` (GitHub Pages) |
+
+---
+
+## 2. Executive Summary & Health Scorecard
+
+### Summary
+
+`surviving-mars-stats` is a well-scoped, purely client-side Angular 20 fan application for exploring Surviving Mars landing coordinates (50,901 locations per game/DLC dataset) paired with an interactive 3D Mars, Phobos, and Deimos scene.
+
+**Key Strengths**
+
+- Modern Angular 20 standalone architecture using signals, `@if`/`@for`/`@let` control flow, and `provideAppInitializer`.
+- Modular AG Grid v34 setup registering only 12 required community modules in `src/app/shared/ui-table/ui-table.register.ts`.
+- Cohesive Material 3 light/dark theming bridged cleanly to AG Grid via CSS custom properties (`--mat-sys-*` / `--ag-*`).
+- Custom GLSL 3.00 ES shaders for Mars and its atmosphere alongside NASA GLB models for Phobos and Deimos.
+- ESLint passes with zero errors (7 warnings).
+
+**Core Risks**
+
+- **Broken test suite**: `yarn nx run surviving-mars-stats:test` fails immediately due to a deleted `./nx-welcome` import, and the E2E spec asserts stale boilerplate text.
+- **Data & asset integrity defects**: 84 rows in every CSV reference `BlankBigCratersCMix_01` (not in `SurvivingMarsMapName`), and 6 map images 404 due to naming/extension mismatches.
+- **Heavy asset & bundle footprint**: ~173 MB of static assets under `public/` and `src/app/assets/` (including ~16 MB of demonstrably unused files) and a **2,327.3 KB** eagerly loaded initial JS bundle.
+- **Disabled TypeScript strict mode** and unguarded `APP_INITIALIZER` / `LocaleService` lookups.
+- **Missing CI quality gates** (no PR workflow, no lint/test before deploy) and **no GitHub Pages SPA fallback** for deep links.
+
+### Health Scorecard
+
+| Dimension | Rating | Notes |
+| :--- | :---: | :--- |
+| **Correctness & Data Integrity** | Poor | 84 unmatched map rows per CSV, 6 broken map image URLs, unclosed `<ngt-group>`, missing Rare Metals readout, unguarded `APP_INITIALIZER` |
+| **Testing & Quality Gates** | Critical | Unit test suite fails to load (`0` tests executed); stale E2E spec; no tests for services/filters/table |
+| **Performance & Asset Footprint** | Poor | 173 MB static assets (~16 MB unused), 2.27 MB raw initial JS bundle, synchronous main-thread parsing of 15–21 MB CSVs without caching |
+| **Type Safety & Code Quality** | Fair | `strict: true` disabled in `tsconfig.json`; `angularCompilerOptions` strict templates enabled; 0 ESLint errors / 7 warnings |
+| **3D Rendering & WebGL** | Fair | Working custom GLSL3 shaders and NASA GLB moons, but frame-rate-coupled animations, per-frame constant writes, double-sided opaque sphere, no WebGL fallback |
+| **Accessibility & UX** | Fair | Light/dark toggle missing on mobile menu, clickable `<img>` logo without `<a>`, no loading/error/default dataset state, filter UX gaps |
+| **Security & Privacy** | Good | Client-side static SPA with no backend/secrets; minor issues: missing `rel="noopener noreferrer"` on external links and third-party `placehold.co` request |
+| **CI/CD & Deployment** | Fair | Automated GitHub Pages deploy works on `main`, but lacks PR checks, lint/test gates, SPA `404.html` fallback, and job-scoped permissions |
+| **Documentation & Maintainability** | Fair | Clean folder layout and commit skill, but `README.md` is unmodified Nx boilerplate and `Relaunched` page is `TBD` |
+
+---
+
+## 3. Detailed Findings
+
+Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
+
+### Critical
+
+#### C-01: Broken Unit Test Suite & Stale E2E Placeholder
+
+- **Files**:
+  - `src/app/app.spec.ts` (line 3)
+  - `e2e/src/example.spec.ts` (line 7)
+  - `src/app/pages/welcome/welcome.component.html` (line 2)
+- **Evidence**:
+  - `src/app/app.spec.ts` imports `NxWelcome` from `./nx-welcome`, which no longer exists. Running `yarn nx run surviving-mars-stats:test` fails immediately with `Cannot find module './nx-welcome'` (`Test Suites: 1 failed, 1 total; Tests: 0 total`).
+  - `e2e/src/example.spec.ts` expects `page.locator('h1').innerText()` to contain `'Welcome'`, whereas `welcome.component.html` renders `<h1>Surviving Mars - Landing Location</h1>`.
+  - No unit tests exist for `LocaleService`, `LandingLocationTableComponent`, `CustomArrayFilterComponent`, `CustomSetFilterComponent`, `ResourceIconRenderer`, or `NavigationComponent`.
+- **Impact**: Automated verification of application behavior is completely non-functional.
+- **Recommended Fix**:
+  - Update `src/app/app.spec.ts` to test the real `App` component with router testing providers and mocked `LocaleService`.
+  - Update `e2e/src/example.spec.ts` to assert actual headings/routes (and add smoke checks for `/vanilla`, `/relaunched`, and `/faq`).
+  - Add targeted unit tests for `LocaleService`, `CustomSetFilterComponent`, `CustomArrayFilterComponent`, and row-formatting logic.
+
+#### C-02: Schema-to-CSV & Map Image Mismatches (84 Affected Rows per CSV, 6 Broken Map Image Paths)
+
+- **Files**:
+  - `src/app/shared/schemas/map-name-schemas.ts` (lines 19–20, 75)
+  - `src/app/components/landing-location/landing-location-table.component.ts` (lines 119, 469)
+  - `public/data/MapData-Breakthroughs*.csv`
+  - `public/images/maps/`
+- **Evidence**:
+  - `SurvivingMarsMapName` defines `BlankBigCraterCMix_01` and `BlankBigCraterCMix_02` (singular `Crater`). However, validation across all 8 CSV files (50,901 rows each) confirms they contain `BlankBigCratersCMix_01` (plural `Craters`) — **84 rows per CSV**. The image assets are also plural: `public/images/maps/BlankBigCratersCMix_01.png` and `BlankBigCratersCMix_02.png`.
+  - `public/images/maps/` stores `BlankUnderground_01.jpg` through `BlankUnderground_04.jpg` as `.jpg`, while `landing-location-table.component.ts` (line 119) hardcodes `'images/maps/' + selLoc.map_name + '.png'`.
+  - Together, **6 out of 45** enum entries (`BlankBigCraterCMix_01`, `BlankBigCraterCMix_02`, `BlankUnderground_01`–`04`) fail to resolve to a matching `.png` asset.
+  - Additionally, `src/app/shared/schemas/map-name-schemas.ts` (line 75) contains a typo: `'Big Hear Mix 03'` instead of `'Big Heart Mix 03'`.
+- **Impact**: `SurvivingMarsMapNameI18N[jr['Map Name']]` resolves to `undefined` for 84 coordinates in every dataset, breaking display and Map Name filtering; selecting those crater maps or any underground map triggers a 404 image request.
+- **Recommended Fix**:
+  - Rename `BlankBigCraterCMix_01` / `BlankBigCraterCMix_02` to `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02` in `map-name-schemas.ts`.
+  - Standardize the 4 underground images to `.png` or map each `SurvivingMarsMapId` to its exact filename/extension via a helper map.
+  - Fix `'Big Hear Mix 03'` to `'Big Heart Mix 03'`.
+  - Add a schema-to-CSV/asset integrity check script to CI.
+
+#### C-03: Missing GitHub Pages SPA Routing Fallback
+
+- **Files**:
+  - `src/app/app.config.ts` (line 39)
+  - `project.json` (lines 32, 54–62)
+- **Evidence**: `app.config.ts` configures `provideRouter(appRoutes)` with the default `PathLocationStrategy`, while `project.json` deploys to GitHub Pages via `angular-cli-ghpages:deploy` (`baseHref: "/surviving-mars-stats/"`, `noNojekyll: true`) without generating a `404.html` redirect or using `withHashLocation()`.
+- **Impact**: Direct navigation or hard refresh on `/surviving-mars-stats/vanilla`, `/relaunched`, or `/faq` returns GitHub Pages' HTTP 404 page instead of booting the Angular router.
+- **Recommended Fix**: Either add a build/post-build step that emits a GitHub Pages `404.html` SPA redirect (or copies `index.html` to `404.html` if acceptable for status codes), or switch to `withHashLocation()` in `provideRouter`.
+
+#### C-04: Unclosed `<ngt-group>` Tag in `PhobosComponent` Template
+
+- **File**: `src/app/components/mars-scene/phobos-mesh.component.ts` (lines 20–29)
+- **Evidence**: Line 20 opens `<ngt-group #phobosOrbitGroup>` and the template terminates after `<ngt-mesh>` without a closing `</ngt-group>`.
+- **Impact**: Malformed template markup reliant on lenient HTML/Angular template parsing; fragile under compiler upgrades or scene graph refactors.
+- **Recommended Fix**: Add the missing `</ngt-group>` closing tag.
+
+#### C-05: Unhandled Errors in `APP_INITIALIZER` & Unsafe Lookups in `LocaleService`
+
+- **Files**:
+  - `src/app/app.config.ts` (lines 22–33, 42–51)
+  - `src/app/shared/services/locale.service.ts` (lines 52–57, 84–106)
+- **Evidence**:
+  - `initializerLocaleFn()` uses `lastValueFrom(localeService.initializeLocaleData())` inside `provideAppInitializer` with no `catchError` or retry/fallback. Any HTTP failure fetching `bt_names.csv` or `bt_desc.csv` rejects the initializer promise and halts bootstrap.
+  - `mapBreakthroughLocale()` runs `config.names.find(...)` and `config.desc.find(...)` and immediately reads `.name_en`, `.name_br`, and `.name_fr` without null guards.
+  - `getBreakthroughLocale(name)` calls `name.trim()` and returns `this._breakthroughLocales[brId]` with no guard for missing/unknown names.
+- **Impact**: Transient network failures or minor CSV discrepancies crash either startup or table rendering.
+- **Recommended Fix**:
+  - Handle fetch errors gracefully in `initializeLocaleData()` (or defer loading to the landing-location route with a retryable error UI).
+  - Use `Map` lookups with null guards and safe fallback strings in `LocaleService`.
+
+---
+
+### High
+
+#### H-01: Massive Static Asset Footprint (~173 MB) & Unused Shipped Assets
+
+- **Directories**: `public/data/`, `public/textures/`, `public/icons/research/`, `public/icons/resources/`, `src/app/assets/glb/`
+- **Evidence**:
+
+| Directory | Files | Total Size | Unused / Unoptimized Detail |
+| :--- | ---: | ---: | :--- |
+| `public/data/` | 12 | **144.50 MB** | 8 uncompressed CSVs (14.94–21.18 MB each, 50,901 rows each) + 4 locale CSVs; `locations.csv` (4.6 KB) and `misc.csv` (2.6 KB) are never loaded |
+| `public/textures/` | 4 | **11.19 MB** | `8k_mars.jpg` (**8.01 MB**) is commented out in `mars-mesh.component.ts` and never loaded |
+| `public/icons/research/` | 230 | **10.77 MB** | **163 of 230 PNGs (7.63 MB)** are not referenced by `BreakthroughIcon` (67 entries) |
+| `public/icons/resources/` | 12 | **0.35 MB** | **8 of 12 PNGs** (`deposit_*.png`, `res_*.png`) are unused; only the 4 `deposit_decal_*.png` files are active |
+| `src/app/assets/glb/` | 2 | **5.33 MB** | `NASA_Phobos.glb` (**3.76 MB**) + `NASA_Deimos.glb` (**1.56 MB**), uncompressed (no Draco/Meshopt) |
+
+- **Impact**: Inflated repository clone size, slow GitHub Pages deployments, unnecessary network transfer for active users, and wasted CDN/storage footprint (~**16 MB** of purely dead textures/icons alone, plus 5.33 MB uncompressed GLBs and 144.5 MB raw CSVs).
+- **Recommended Fix**:
+  - Remove or archive unused assets (`8k_mars.jpg`, 163 unreferenced research PNGs, 8 unused resource PNGs) — immediate ~16 MB reduction.
+  - Compress GLB models with Draco or Meshopt and consider WebP/AVIF for textures and map previews.
+  - Evaluate compact binary/JSON/dictionary-encoded formats (or split/indexed shards) for the 8 map datasets so clients avoid downloading 15–21 MB of repetitive text strings.
+
+#### H-02: Oversized Eagerly Loaded Initial JS Bundle (2.27 MB Raw)
+
+- **Files**:
+  - `src/app/app.routes.ts` (lines 1–24)
+  - `project.json` (lines 33–45)
+  - `dist/surviving-mars-stats/browser/`
+- **Evidence**:
+  - Current production build output in `dist/surviving-mars-stats/browser/`:
+    - `main-PX2DFR43.js`: **2,327.3 KB**
+    - `polyfills-B6TNHZQ6.js`: **33.8 KB**
+    - `index.html`: **26.0 KB**
+    - `styles-REVENOFU.css`: **22.1 KB**
+    - `favicon.ico`: **14.7 KB**
+  - `app.routes.ts` statically imports all 4 page components instead of using lazy `loadComponent`, bundling Three.js, `angular-three`, `angular-three-soba`, AG Grid, and PapaParse into the initial chunk even on `/` and `/faq`.
+  - `project.json` raised the initial bundle budget to `1mb` warning / `3mb` error to suppress default Angular budget errors.
+- **Impact**: Slow initial page load and parse/compile time on mobile and low-bandwidth connections.
+- **Recommended Fix**: Convert routes in `app.routes.ts` to `loadComponent`, isolate `provideNgtRenderer()` / AG Grid module registration if possible to the lazy `/vanilla` feature, and tighten budgets back toward Angular defaults.
+
+#### H-03: Synchronous Main-Thread CSV Parsing, No Caching, and Missing Loading/Error States
+
+- **File**: `src/app/components/landing-location/landing-location-table.component.ts` (lines 418–485)
+- **Evidence**:
+  - `Papa.parse` runs synchronously on the main thread (no `worker: true`) for 15–21 MB CSV files (50,901 rows).
+  - `formatRows()` synchronously transforms all 50,901 rows and performs up to ~660k (`13 × 50,901`) or ~1.02M (`20 × 50,901`) `LocaleService.getBreakthroughLocale()` lookups per load.
+  - `_mapLocation$` does not cache results per version (`shareReplay` / `Map`), so toggling between game versions re-downloads and re-parses the full file.
+  - There is no loading indicator, no `catchError` handler/error state, and no default game version selected on load (the table starts completely empty).
+- **Impact**: Noticeable UI freezes when loading a dataset, poor perceived responsiveness, repeated bandwidth consumption, and silent failures on network errors.
+- **Recommended Fix**: Move CSV parsing to a Web Worker (PapaParse `worker: true` or custom worker), cache parsed datasets by `SurvivingMarsBreakthroughVersionId`, add loading/error signals and UI feedback, and consider preselecting a sensible default version or displaying a clear empty-state prompt.
+
+#### H-04: TypeScript Strict Mode Disabled
+
+- **File**: `tsconfig.json` (lines 1–20)
+- **Evidence**: `tsconfig.json` omits `"strict": true`, `"strictNullChecks": true`, `"noImplicitAny": true`, `"noUnusedLocals": true`, and `"noUnusedParameters": true`. (Angular template checking *is* strict via `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`, and `typeCheckHostBindings`.)
+- **Impact**: Real null/undefined defects pass compilation silently — e.g., unguarded `.find()` results in `LocaleService`, `selectedLocation = signal<LandingLocationSchemaColumn>(undefined)`, `value = signal<number>(null)` in `ResourceIconRenderer`, and `any` models in custom filters.
+- **Recommended Fix**: Enable `"strict": true` (incrementally starting with `noImplicitAny` and `strictNullChecks`) and resolve surfaced type errors.
+
+#### H-05: Pre-Release 3D Packages & Phantom Direct Dependency (`ag-grid-community`)
+
+- **File**: `package.json` (lines 25–43, 62)
+- **Evidence**:
+  - `angular-three`, `angular-three-soba`, and `angular-three-plugin` are pinned to the pre-release tag `4.0.0-next.115`.
+  - `ag-grid-community` is directly imported in 5 source files (`ui-table.component.ts`, `ui-table.register.ts`, `icons-renderer.component.ts`, `custom-array-filter.component.ts`, `custom-set-filter.component.ts`) but is **not** declared in `package.json` `dependencies` — it resolves solely as a transitive dependency of `ag-grid-angular`.
+  - Note: Packages not directly imported in `src/` (`@monogrid/gainmap-js`, `@pmndrs/vanilla`, `camera-controls`, `hls.js`, `maath`, `meshline`, `stats-gl`, `three-custom-shader-material`, `three-mesh-bvh`, `troika-three-text`) are declared `peerDependencies` of `angular-three-soba`, and `ngxtension` is a declared `peerDependency` of `angular-three`. They should be kept aligned with those peer requirements rather than blindly removed.
+- **Impact**: Pre-release `next` builds can introduce breaking changes or regressions without stable semver guarantees. Missing direct declaration of `ag-grid-community` creates a version-skew risk under strict package managers (e.g., pnpm) or upgrades.
+- **Recommended Fix**: Add `ag-grid-community` explicitly to `package.json` matching `ag-grid-angular`, and plan an upgrade path off `4.0.0-next.115` to a stable `angular-three` v4 release when available.
+
+#### H-06: Missing CI Quality Gates & Workflow Hardening
+
+- **File**: `.github/workflows/deploy.yml` (lines 1–46)
+- **Evidence**:
+  - Workflow triggers only on `push` to `main`; there is no `pull_request` validation workflow.
+  - Neither `lint`, `test`, nor `e2e` runs before deployment.
+  - `permissions: contents: write` is declared at the workflow root rather than scoped to the job.
+  - Commented-out legacy build/deploy steps remain in the file. (Note: `angular-cli-ghpages:deploy` defaults `noBuild: false`, so the production build *does* execute during deploy.)
+- **Impact**: Broken tests, lint regressions, or build errors on feature branches are not caught prior to merge or deployment.
+- **Recommended Fix**: Add a PR/push CI workflow executing `yarn nx run-many -t lint test` and `build`, gate deployment on checks passing, scope `permissions` to the deploy job, and remove commented legacy blocks.
+
+---
+
+### Medium
+
+#### M-01: Rare Metals Omitted from Location Details Panel
+
+- **File**: `src/app/components/landing-location/landing-location-table.component.ts` (lines 189–193)
+- **Evidence**: The details card labels the row `"Metals & Rare Metals"`, but the template binds only `{{ selLoc ? selLoc.metals : '---' }}`. `selLoc.rare_metals` is never displayed in the summary panel (it only appears in the AG Grid table).
+- **Impact**: Misleading UI label and missing resource metric in the selected-location summary.
+- **Recommended Fix**: Render `Metals` and `Rare Metals` as separate rows (or display both values explicitly).
+
+#### M-02: 3D Rendering Performance, Frame-Rate Coupling, and Shader Edge Cases
+
+- **Files**:
+  - `src/app/components/mars-scene/mars-scene.component.ts` (lines 136–146)
+  - `src/app/components/mars-scene/mars-mesh.component.ts` (lines 41–44, 143–149, 181–186)
+  - `src/app/components/mars-scene/mars-atmosphere-mesh.component.ts` (lines 68–77)
+  - `src/app/components/mars-scene/phobos-mesh.component.ts` (lines 76–91)
+  - `src/app/components/mars-scene/deimos-mesh.component.ts` (lines 78–94)
+  - `src/app/assets/shaders/atmosphere/atmosphereVertex.glsl` (line 8)
+  - `src/app/assets/shaders/mars/marsFragment.glsl` (lines 20–62)
+- **Evidence**:
+  - **Frame-rate coupling**: All rotations use fixed per-frame increments (`rotateY(0.00007)`, `rotateY(0.004)`, `rotateX(0.002)`, `rotateY(0.001)`, `rotateY(0.002)`, `rotateX(0.005)`) without multiplying by `state.delta`. Animations run ~2.4× faster on 144 Hz displays than 60 Hz displays.
+  - **Per-frame constant mutations**: `mars-scene.component.ts` reassigns `marsPlanetGroupEl.rotation.z = this._marsTiltAngle` every frame; `mars-atmosphere-mesh.component.ts` calls `atmosphereMeshEl.scale.set(1.25, 1.25, 1.25)` every frame.
+  - **Redundant geometry/material cost**: `mars-mesh.component.ts` sets `side: DoubleSide` on an opaque sphere and overlays a second 64×64 sphere (`overlayGeoArgs`, `MultiplyBlending`) solely to catch directional-light shadows.
+  - **Shader correctness**: `atmosphereVertex.glsl` multiplies by `vec4(position, 0.9)` (non-unit `w` homogeneous coordinate); `marsFragment.glsl` adds tangent-space `normalFromMap` directly to view-space `vertexNormal` without a tangent-bitangent-normal (TBN) matrix.
+  - **Compatibility & interactivity**: Both shaders specify `GLSL3` (WebGL2 required) with no fallback UI if WebGL2 context creation fails. The 3D scene has no orbit/camera controls and is not yet coupled to table row selection.
+- **Impact**: Inconsistent animation speed, unnecessary GPU/CPU overhead, inaccurate normal lighting, and blank canvas on WebGL2-unsupported environments.
+- **Recommended Fix**: Multiply rotations by `state.delta`, set static tilt/scale declaratively via template bindings/inputs, switch Mars shader to `FrontSide`, fix `vec4(position, 1.0)` in `atmosphereVertex.glsl`, adopt proper TBN or standard PBR material, and add WebGL2 error fallback.
+
+#### M-03: Unmanaged RxJS Subscriptions
+
+- **Files**:
+  - `src/app/components/landing-location/landing-location-table.component.ts` (lines 438–445)
+  - `src/app/components/navigation/navigation.component.ts` (lines 46–59)
+- **Evidence**: Both `gridReady()` and `NavigationComponent.constructor()` call `.subscribe()` on long-lived observables without `takeUntilDestroyed()` or teardown logic.
+- **Impact**: Potential duplicate subscriptions if `gridReady` fires again or leaked listeners across component lifecycles.
+- **Recommended Fix**: Use `takeUntilDestroyed()` (or `toSignal` / async pipe).
+
+#### M-04: Custom AG Grid Filter Logic & Usability Issues
+
+- **Files**:
+  - `src/app/shared/ui-table/custom-set-filter/custom-set-filter.component.ts` (lines 17–24, 38–56, 58–63)
+  - `src/app/shared/ui-table/custom-array-filter/custom-array-filter.component.ts` (lines 20–28, 90)
+- **Evidence**:
+  - `CustomSetFilterComponent`: when `filterParams.options` is provided, `selectedValues` starts empty (`new Set()`), whereas the fallback `extractUniqueValues()` initializes it with all unique values selected. It also lacks a search box and Reset/Clear button despite filtering 45 map names and 26 named locations.
+  - `CustomArrayFilterComponent`: lacks a search box for 67 breakthroughs; `<label [for]="option">` targets `<mat-checkbox [id]="option">` rather than wrapping the label text inside `<mat-checkbox>` (creating fragile/potentially duplicate DOM IDs); line 90 accesses `this.params.colDef.filterParams.operation` without optional chaining.
+- **Impact**: Inconsistent UX, poor keyboard/screen-reader association for checkboxes, and hard-to-use long dropdown lists.
+- **Recommended Fix**: Place label text directly inside `<mat-checkbox>`, add search/filter inputs and consistent Clear/Reset controls, unify initial selection state, and safely access `filterParams?.operation`.
+
+#### M-05: Navigation, Routing, Storage, and Accessibility Defects
+
+- **Files**:
+  - `src/app/app.routes.ts` (lines 24–28)
+  - `src/app/components/navigation/navigation.component.ts` (lines 51–56, 86–93)
+  - `src/app/components/navigation/navigation.component.html` (lines 4–10, 44–57)
+  - `src/app/pages/faq/faq.component.html` (lines 18, 28)
+- **Evidence**:
+  - `app.routes.ts` contains an unreachable duplicate route `{ path: '', redirectTo: '', pathMatch: 'full' }` directly after `{ path: '', component: WelcomeComponent }`.
+  - `navigation.component.ts` compares `event.url === '/relaunched'`, which misses URLs with query parameters/fragments or redirects; `event.urlAfterRedirects` (path-only) is safer.
+  - `navigation.component.ts` calls `localStorage.getItem`/`setItem` without `try/catch` and casts the stored value with `as Theme` without validation.
+  - `navigation.component.html` omits the light/dark theme toggle from the mobile `<mat-menu>`, and places `routerLink="./"` directly on an `<img>` instead of wrapping it in an `<a>` element (not keyboard focusable).
+  - `faq.component.html` uses `target="_blank"` without `rel="noopener noreferrer"` on external links.
+- **Impact**: Dead route config, broken mobile theme switching, keyboard/accessibility barriers, potential exceptions in privacy-restricted browser modes, and reverse-tabnabbing lint/security gap on older browsers.
+- **Recommended Fix**: Remove the duplicate route, match `urlAfterRedirects` pathname, validate `localStorage` access with `try/catch`, wrap the logo in `<a>`, add theme toggle to the mobile menu, and add `rel="noopener noreferrer"`.
+
+#### M-06: Change Detection, Styling Duplication & Third-Party Placeholder
+
+- **Files**:
+  - `src/app/` (component decorators)
+  - `src/styles.scss` (lines 14–55)
+  - `src/app/components/landing-location/landing-location-table.component.ts` (line 125)
+  - `src/app/app.config.ts` (lines 25, 29)
+- **Evidence**:
+  - Only `App` and `ResourceIconRenderer` use `ChangeDetectionStrategy.OnPush`; the remaining 12 components use default change detection.
+  - `src/styles.scss` calls `@include mat.theme(...)` twice (`html` and `html.dark-mode`), duplicating emitted theme CSS.
+  - When no row is selected, `landing-location-table.component.ts` loads `https://placehold.co/240x160` externally (breaks offline, introduces a third-party network request/privacy leak).
+  - `app.config.ts` retains `console.log` startup logs.
+- **Impact**: Extra change-detection work in table/3D views, slightly bloated stylesheet, unnecessary external request, and noisy console output.
+- **Recommended Fix**: Adopt `ChangeDetectionStrategy.OnPush` across components, consolidate Material dark-theme emission (`color-scheme: dark` with `mat.theme` emitting light/dark variables once or using `theme-type`), replace `placehold.co` with a local SVG/CSS placeholder, and remove startup `console.log` calls.
+
+#### M-07: Monolithic UI Structure & Lack of Atomic Component Granularity
+
+- **Files**:
+  - `src/app/components/landing-location/landing-location-table.component.ts` (610 lines)
+  - `src/app/components/landing-location/landing-location.component.ts`
+  - `src/app/components/navigation/navigation.component.html`
+  - `src/app/app.ts`
+  - `src/app/pages/relaunched/relaunched.component.ts`
+- **Evidence**:
+  - `LandingLocationTableComponent` combines 6 distinct responsibilities in a single 610-line file: HTTP data fetching, CSV parsing, row transformation, the Map Preview & Details card (with 13 copy-pasted flex key/value metric blocks), the scrollable Breakthroughs list card, the game-version `<mat-select>`, and AG Grid column definitions.
+  - `NavigationComponent` duplicates navigation links across the desktop toolbar and the mobile `<mat-menu>` (directly contributing to the missing mobile theme toggle noted in **M-05**).
+  - `LandingLocationComponent` hardcodes the Vanilla scene + table layout directly rather than exposing a reusable page template for the upcoming `/relaunched` edition.
+- **Impact**: High coupling between UI rendering and data fetching, low unit testability, duplicated markup, and impending code duplication when `/relaunched` is implemented.
+- **Recommended Fix**: Refactor the UI layer incrementally following Brad Frost's **Atomic Design** hierarchy (`Atoms → Molecules → Organisms → Templates → Pages`), as detailed in **Section 5**.
+
+---
+
+### Low
+
+#### L-01: Active ESLint Warnings (7 Warnings)
+
+Output of `yarn nx run surviving-mars-stats:lint` (`0 errors, 7 warnings`):
+
+| File | Line | Rule | Detail |
+| :--- | ---: | :--- | :--- |
+| `src/app/components/mars-scene/mars-mesh.component.ts` | 196 | `@typescript-eslint/no-unused-vars` | Unused parameter `event` in `onAttachSphere` |
+| `src/app/shared/ui-table/custom-array-filter/custom-array-filter.component.ts` | 115, 122 | `@typescript-eslint/no-explicit-any` | `getModel()` and `setModel(model: any)` |
+| `src/app/shared/ui-table/custom-set-filter/custom-set-filter.component.ts` | 73, 79 | `@typescript-eslint/no-explicit-any` | `getModel()` and `setModel(model: any)` |
+| `src/app/shared/ui-table/ui-table.component.ts` | 5, 11 | `@typescript-eslint/no-unused-vars` | Unused imports `colorSchemeLight`, `HeaderValueGetterParams` |
+
+- **Recommended Fix**: Clean up unused imports/parameters and define explicit filter model interfaces.
+
+#### L-02: Configuration & Documentation Hygiene
+
+- **Selector prefix mismatch**: `project.json` specifies `"prefix": "app"`, while `eslint.config.mjs` enforces `"sms"` (requiring `eslint-disable-next-line` in `src/app/app.ts`).
+- **Boilerplate & leftover files**: `README.md` is unmodified Nx starter boilerplate; `migrations.json` remains in the repository root; `RelaunchedLandingLocationComponent` (`src/app/pages/relaunched/relaunched.component.ts`) is a `<h2>TBD</h2>` stub.
+- **Incomplete i18n**: All locale CSVs contain 9 languages (`en`, `br`, `fr`, `ge`, `po`, `ru`, `sc`, `sp`, `tr`), `LocaleService` parses only 3 (`en`, `br`, `fr`), templates hardcode `.en`, and `locations.csv` / `misc.csv` are unused. `LocaleService.removeStyling()` relies on hardcoded `.replaceAll` calls rather than a small regex/sanitizer helper.
+- **Latent falsy bug**: `ResourceIconRenderer` (`src/app/components/landing-location/icons-renderer.component.ts`) uses `@if (value())`, which hides `0` if future datasets (e.g., Relaunched) include zero-value resources/disasters (current CSV values range `1–4`).
+
+---
+
+## 4. Verification Evidence Summary
+
+All checks executed during this audit were read-only:
+
+| Check | Command / Scope | Result |
+| :--- | :--- | :--- |
+| **ESLint** | `yarn nx run surviving-mars-stats:lint` | Pass — `0 errors, 7 warnings` |
+| **Unit Tests** | `yarn nx run surviving-mars-stats:test` | Fail — `Cannot find module './nx-welcome'` (`src/app/app.spec.ts:3`) |
+| **CSV-to-Schema Validation** | All 8 `public/data/MapData-Breakthroughs*.csv` (50,901 rows each) | `unknownMaps: ["BlankBigCratersCMix_01"]` (84 rows/CSV); `unknownNamed: []`; `unknownTopo: []`; `unknownBts: []` |
+| **Resource/Disaster Range** | `MapData-Breakthroughs.csv` numeric columns | All 8 resource/disaster columns range `1–4` (`0` count: `0`) |
+| **Asset Reference Check** | `BreakthroughIcon` (67), `SurvivingMarsMapName` (45), `public/icons/resources` (12) | 0 missing breakthrough icons, 163/230 unused research PNGs (7.63 MB), 8/12 unused resource PNGs, 6 missing map PNGs (2 plural crater PNGs, 4 `.jpg` underground maps) |
+| **Locale Parity Check** | `BreakthroughMapping` (67 IDs) vs `bt_names.csv` & `bt_desc.csv` | 0 missing IDs in either locale CSV |
+| **Existing Dist Bundle** | `dist/surviving-mars-stats/browser/` | `main-PX2DFR43.js` 2,327.3 KB, `polyfills` 33.8 KB, `index.html` 26.0 KB, `styles` 22.1 KB, `favicon.ico` 14.7 KB |
+| **CI/Deploy Schema** | `.github/workflows/deploy.yml` & `angular-cli-ghpages/deploy/schema.json` | Verified `noBuild` defaults to `false` (deploy runs build) |
+
+---
+
+## 5. UI Refactoring Proposal — Brad Frost's Atomic Design
+
+### 5.1 Rationale & Design Principles
+
+Refactoring the UI around Brad Frost's five-stage **Atomic Design** methodology (`Atoms → Molecules → Organisms → Templates → Pages`) directly addresses several audited findings (**M-07**, **M-01**, **M-04**, **M-05**, **M-06**, **H-03**, and **C-01**):
+
+1. **Strict presentational boundary**: Every `Atom`, `Molecule`, and `Organism` should be pure and presentational — `ChangeDetectionStrategy.OnPush`, signal-based `input()` / `output()` APIs, and zero `HttpClient` or router side effects.
+2. **Data orchestration at the `Page` layer**: HTTP fetching, PapaParse Web Worker execution, in-memory caching, and row transformation move into a dedicated `LandingLocationDataService` under `core/services/`, injected only by smart `Page` components.
+3. **3D scene isolation**: WebGL2/Three.js scene components (`MarsScene`, `MarsMeshComponent`, `MarsAtmosphereMeshComponent`, `PhobosComponent`, `DeimosComponent`) stay inside a dedicated `features/mars-scene/` boundary instead of being forced into 2D DOM atoms, and plug into page templates via content projection.
+4. **Reuse for `/relaunched`**: A slot-based `sms-landing-explorer-template` lets the future Relaunched page reuse the entire explorer layout and organism library with zero duplicated markup.
+
+### 5.2 Current-to-Atomic Component Mapping
+
+| Atomic Level | Proposed Component (`sms-*`) | Current Source / Origin | Responsibility |
+| :--- | :--- | :--- | :--- |
+| **Atom** | `sms-stat-row` | 13 repeated metric rows in `landing-location-table.component.ts` (lines 135–240) | Label + formatted value (`m.`, `℃`, fallback `'---'`) |
+| **Atom** | `sms-panel-header` | `.sms-header` headings in `landing-location-table.component.ts` | Standardized panel heading (`Map Name`, `Breakthroughs`) |
+| **Atom** | `sms-map-preview-image` | `landing-location-table.component.ts` (lines 114–129) | Map preview image with local SVG fallback (replaces `placehold.co`) and centralized `.png`/`.jpg` path resolution (**C-02**) |
+| **Atom** | `sms-icon-stat` | `icons-renderer.component.ts` (wrapped by AG Grid `ResourceIconRenderer` adapter) | Icon PNG + numeric rating (fixes falsy `0` check in **L-02**) |
+| **Atom** | `sms-theme-toggle-button` | `navigation.component.html` (lines 25–33) | Accessible light/dark icon toggle reusable in desktop toolbar and mobile menu |
+| **Atom** | `sms-brand-logo` | `navigation.component.html` (lines 4–10) | Keyboard-accessible `<a>`-wrapped Vanilla/Relaunched logo (**M-05**) |
+| **Atom** | `sms-external-link` | `faq.component.html` | Standardized anchor enforcing `target="_blank" rel="noopener noreferrer"` (**M-05**) |
+| **Molecule** | `sms-stat-group` | `Resources` / `Disasters` grids in `landing-location-table.component.ts` (lines 182–243) | Group heading + list of `sms-stat-row` atoms (separates `Metals` and `Rare Metals`, fixing **M-01**) |
+| **Molecule** | `sms-breakthrough-item` | `landing-location-table.component.ts` (lines 253–271) | Research icon + title (`.sms-bt-pa` highlight for planetary anomalies, `idx < 4`) + description |
+| **Molecule** | `sms-game-version-select` | `landing-location-table.component.ts` (lines 279–286) | Material `<mat-select>` bound to version options + loading/disabled state |
+| **Molecule** | `sms-nav-links` | Duplicated desktop/mobile links in `navigation.component.html` | Config-driven navigation link list rendered as toolbar buttons or menu items |
+| **Molecule** | `sms-faq-section` | `faq.component.html` | Question heading + answer content slot + divider |
+| **Molecule** | `sms-custom-set-filter` | `src/app/shared/ui-table/custom-set-filter/` | Searchable checkbox set filter with consistent Reset/Apply controls & accessible `<mat-checkbox>` labels (**M-04**) |
+| **Molecule** | `sms-custom-array-filter` | `src/app/shared/ui-table/custom-array-filter/` | Searchable checkbox array filter (`AND`/`OR`) with Reset/Apply & accessible labels (**M-04**) |
+| **Organism** | `sms-navigation-bar` | `NavigationComponent` | Composes `sms-brand-logo`, `sms-nav-links`, `sms-theme-toggle-button`, and mobile `<mat-menu>` (with theme toggle) |
+| **Organism** | `sms-location-summary-card` | Left panel of `landing-location-table.component.ts` | Composes `sms-panel-header`, `sms-map-preview-image`, geography `sms-stat-row`s, and Resources/Disasters `sms-stat-group`s |
+| **Organism** | `sms-breakthrough-list-card` | Right panel of `landing-location-table.component.ts` | Composes `sms-panel-header`, scrollable `sms-breakthrough-item` list, and empty state |
+| **Organism** | `sms-ui-table` | `UiTableComponent` | Generic AG Grid v34 organism wiring `ResourceIconRenderer`, `sms-custom-set-filter`, and `sms-custom-array-filter` |
+| **Organism** | `sms-mars-canvas` / `sms-mars-scene` | `LandingLocationComponent` canvas host + `MarsScene` | Self-contained 3D feature boundary (`MarsMesh`, `MarsAtmosphereMesh`, `Phobos`, `Deimos`) projected into template |
+| **Template** | `sms-app-shell-template` | `src/app/app.ts` | Persistent `sms-navigation-bar` + centered `.sms-border` frame with router/content slot |
+| **Template** | `sms-landing-explorer-template` | `LandingLocationComponent` + `LandingLocationTableComponent` grid layout | Responsive page skeleton with named content slots (`scene`, `summary`, `breakthroughs`, `controls`, `table`) |
+| **Template** | `sms-content-page-template` | Prose layout shared by `Welcome` and `FAQ` | Consistent article/section spacing and typography container |
+| **Page** | `WelcomePageComponent` | `src/app/pages/welcome/` (`/`) | Populates `sms-content-page-template` |
+| **Page** | `VanillaLandingLocationPageComponent` | `src/app/pages/vanilla/` (`/vanilla`) | Connects `LandingLocationDataService` (Vanilla CSVs) + `LocaleService` + organisms inside `sms-landing-explorer-template` |
+| **Page** | `RelaunchedLandingLocationPageComponent` | `src/app/pages/relaunched/` (`/relaunched`) | Reuses `sms-landing-explorer-template` and all organisms once Relaunched datasets are ready |
+| **Page** | `FaqPageComponent` | `src/app/pages/faq/` (`/faq`) | Populates `sms-content-page-template` with `sms-faq-section` molecules and `sms-external-link` atoms |
+
+### 5.3 Atomic Composition Diagram
+
+```mermaid
+flowchart TD
+    subgraph Pages["Pages (Smart / Route-Level)"]
+        VP["VanillaLandingLocationPage (/vanilla)"]
+        RP["RelaunchedLandingLocationPage (/relaunched)"]
+    end
+
+    subgraph Templates["Templates (Layout Skeletons)"]
+        LET["LandingExplorerTemplate (named slots)"]
+    end
+
+    subgraph Organisms["Organisms (Complex UI Sections)"]
+        MC["MarsCanvas / MarsScene (3D Feature Boundary)"]
+        LSC["LocationSummaryCard"]
+        BLC["BreakthroughListCard"]
+        UIT["UiTable (AG Grid v34)"]
+    end
+
+    subgraph Molecules["Molecules (Grouped Controls & Items)"]
+        SG["StatGroup"]
+        BI["BreakthroughItem"]
+        GVS["GameVersionSelect"]
+        CSF["CustomSetFilter"]
+        CAF["CustomArrayFilter"]
+    end
+
+    subgraph Atoms["Atoms (Single-Purpose Primitives)"]
+        SR["StatRow"]
+        PH["PanelHeader"]
+        MPI["MapPreviewImage"]
+        IS["IconStat"]
+    end
+
+    VP --> LET
+    RP --> LET
+    LET --> MC
+    LET --> LSC
+    LET --> BLC
+    LET --> GVS
+    LET --> UIT
+
+    LSC --> PH
+    LSC --> MPI
+    LSC --> SR
+    LSC --> SG
+    SG --> SR
+
+    BLC --> PH
+    BLC --> BI
+
+    UIT --> IS
+    UIT --> CSF
+    UIT --> CAF
+```
+
+### 5.4 Proposed Target Directory Structure
+
+```text
+src/app/
+├── core/
+│   ├── schemas/                  # breakthrough, landing-location, map-name, locale schemas
+│   └── services/
+│       ├── locale.service.ts
+│       ├── landing-location-data.service.ts
+│       └── theme.service.ts
+├── ui/
+│   ├── atoms/                    # Pure OnPush primitives (sms-stat-row, sms-panel-header, ...)
+│   │   ├── brand-logo/
+│   │   ├── external-link/
+│   │   ├── icon-stat/
+│   │   ├── map-preview-image/
+│   │   ├── panel-header/
+│   │   ├── stat-row/
+│   │   └── theme-toggle-button/
+│   ├── molecules/                # Composed UI units
+│   │   ├── breakthrough-item/
+│   │   ├── custom-array-filter/
+│   │   ├── custom-set-filter/
+│   │   ├── faq-section/
+│   │   ├── game-version-select/
+│   │   ├── nav-links/
+│   │   └── stat-group/
+│   ├── organisms/                # Self-contained feature sections
+│   │   ├── breakthrough-list-card/
+│   │   ├── location-summary-card/
+│   │   ├── navigation-bar/
+│   │   └── ui-table/
+│   └── templates/                # Slot-based layout skeletons
+│       ├── app-shell-template/
+│       ├── content-page-template/
+│       └── landing-explorer-template/
+├── features/
+│   └── mars-scene/               # WebGL2 / Angular Three 3D boundary
+└── pages/                        # Lazy-loaded smart route components
+    ├── faq/
+    ├── relaunched/
+    ├── vanilla/
+    └── welcome/
+```
+
+### 5.5 Incremental Migration Strategy (Strangler Pattern)
+
+Execute the refactoring incrementally so the app stays green and deployable after every step:
+
+1. **Extract Core Services**: Move theme persistence into `core/services/theme.service.ts` (with `try/catch` and validation) and move HTTP/CSV parsing/caching out of `LandingLocationTableComponent` into `core/services/landing-location-data.service.ts`.
+2. **Build `ui/atoms/`**: Implement `stat-row`, `panel-header`, `map-preview-image`, `icon-stat`, `theme-toggle-button`, `brand-logo`, and `external-link` with `ChangeDetectionStrategy.OnPush`, signal inputs, and focused Jest unit tests.
+3. **Compose `ui/molecules/`**: Extract `stat-group` (splitting `Metals` and `Rare Metals`), `breakthrough-item`, `game-version-select`, `nav-links`, `faq-section`, and upgrade `custom-set-filter` / `custom-array-filter` with search and accessible labels.
+4. **Split `ui/organisms/`**: Decompose `LandingLocationTableComponent` into `location-summary-card`, `breakthrough-list-card`, and `ui-table`; refactor `NavigationComponent` into `navigation-bar` using shared `nav-links` and `theme-toggle-button`.
+5. **Introduce `ui/templates/` & Wire Lazy `pages/`**: Add `app-shell-template`, `content-page-template`, and `landing-explorer-template`, then connect lazy-loaded `welcome`, `vanilla`, `relaunched`, and `faq` page components in `app.routes.ts`.
+
+---
+
+## 6. Prioritized Remediation Roadmap
+
+### Phase 1 — Correctness & Stability (P0)
+
+1. Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
+2. Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
+3. Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
+4. Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
+5. Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
+6. Display `rare_metals` in the details panel (**M-01**) and add `rel="noopener noreferrer"` to external links (**M-05**).
+
+### Phase 2 — Performance, Type Safety & CI (P1)
+
+1. Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
+2. Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
+3. Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
+4. Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
+5. Declare `ag-grid-community` explicitly in `package.json` (**H-05**).
+6. Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
+
+### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
+
+1. Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
+2. Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, TBN or PBR, `w = 1.0`), and add WebGL2 fallback (**M-02**).
+3. Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
+4. Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
+5. Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
+6. Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), remove `migrations.json`, and rewrite `README.md` (**M-06**, **L-02**).
