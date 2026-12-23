@@ -60,7 +60,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 
 ### Critical
 
-#### C-01: Broken Unit Test Suite & Stale E2E Placeholder
+#### C-01: Broken Unit Test Suite & Stale E2E Placeholder — **RESOLVED (Phase 1)**
+
+- **Status**: ✅ Resolved. Repaired `src/app/app.spec.ts`, updated `e2e/src/example.spec.ts`, added unit specs for `LocaleService`, `map-name-schemas`, `CustomSetFilterComponent`, and `CustomArrayFilterComponent`, and enabled `esModuleInterop: true` + `target: "es2022"` in `tsconfig.spec.json`. Verified `5/5 suites, 12/12 tests passed` in `2.65s`.
 
 - **Files**:
   - `src/app/app.spec.ts` (line 3)
@@ -347,6 +349,7 @@ All checks executed during this audit were read-only:
 | **Package Registry Audit** | Live `registry.npmjs.org` metadata for 35+ packages (`2026-12-23`) | Verified latest compatible targets: Angular `22.3.4` (`Material 22.3.5`, `CLI/Build 22.3.2`), Nx `24.1.1`, `angular-three`/`soba` `5.1.1`, AG Grid `37.0.0`, TypeScript `6.0.3` (`<6.1`), Three.js `0.187.0` (`<0.188`), `jest-preset-angular` `17.0.3`, `angular-cli-ghpages` `3.1.2` |
 | **Post-Migration Lint** | `yarn nx run surviving-mars-stats:lint --output-style=static` | Pass — `0 errors, 22 warnings` (7 pre-existing + 15 temporary `prefer-on-push` warnings tracked for **M-06**) |
 | **Post-Migration Build** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass — `main-WQFFEMPO.js` `2.85 MB`, `polyfills` `36.59 kB`, `styles` `22.64 kB` (`2.91 MB` initial / `638.55 kB` transfer; near `3 MB` error budget — reinforces **H-02**) |
+| **Post-Phase 1 Unit Tests** | `yarn nx run surviving-mars-stats:test --output-style=static` | Pass — `5/5 suites, 12/12 tests passed` (`2.65s`) |
 
 ---
 
@@ -642,7 +645,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 - [x] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
 - [x] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
-- [ ] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
+- [x] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService`, schemas, and filters (**C-01**).
 - [x] Add GitHub Pages SPA fallback (`withHashLocation()` in `app.config.ts`) (**C-03**).
 - [x] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
 - [ ] Display `rare_metals` in the details panel (**M-01**).

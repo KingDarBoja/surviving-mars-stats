@@ -2,8 +2,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist/out-tsc",
+    "esModuleInterop": true,
     "module": "preserve",
-    "target": "es2016",
+    "target": "es2022",
     "types": ["jest", "node"],
     "moduleResolution": "bundler",
     "rootDir": "."
