@@ -206,7 +206,7 @@ type LandingLocationColDef =
                 <img
                   class="bt-icon"
                   [alt]="btl.name_loc.en"
-                  [src]="'icons/research/' + breakthroughIcon[btl.id] + '.png'"
+                  [src]="'icons/research/' + getBreakthroughIcon(btl.id) + '.png'"
                 />
                 <div class="flex flex-col gap-1">
                   <h4
@@ -528,6 +528,10 @@ export class LandingLocationTableComponent {
   }: MatSelectChange<SurvivingMarsBreakthroughVersionValue>) {
     this.selectedVersion.set(value);
     this._selectedGameVersion$.next(value);
+  }
+
+  protected getBreakthroughIcon(id: string): string {
+    return (this.breakthroughIcon as Record<string, string>)[id] ?? id;
   }
 
   retryLoad() {

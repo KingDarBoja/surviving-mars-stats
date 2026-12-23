@@ -8,7 +8,7 @@
     "paths": {},
     "skipLibCheck": true,
     "isolatedModules": true,
-    "strict": false,
+    "strict": true,
     "noUncheckedSideEffectImports": false,
     "types": ["*"],
     "esModuleInterop": false,

@@ -169,12 +169,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 
 - **Status**: ✅ Resolved (also completes **M-07** Step 1). Extracted `LandingLocationDataService` (`src/app/shared/services/landing-location-data.service.ts`) with a dedicated Web Worker (`csv-parser.worker.ts`, `worker-DAPWGGZN.js` `19.78 kB` / `6.69 kB` transfer), per-version `shareReplay` caching with error eviction, typed breakthrough keys, and unit tests (`landing-location-data.service.spec.ts`). Refactored `LandingLocationTableComponent` to use `takeUntilDestroyed`, default `BASE` selection, indeterminate loading bar, and error banner with Retry.
 
-#### H-04: TypeScript Strict Mode Disabled
+#### H-04: TypeScript Strict Mode Disabled — **RESOLVED (Phase 2)**
 
-- **File**: `tsconfig.json` (lines 1–20)
-- **Evidence**: `tsconfig.json` omits `"strict": true`, `"strictNullChecks": true`, `"noImplicitAny": true`, `"noUnusedLocals": true`, and `"noUnusedParameters": true`. (Angular template checking *is* strict via `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`, and `typeCheckHostBindings`.)
-- **Impact**: Real null/undefined defects pass compilation silently — e.g., unguarded `.find()` results in `LocaleService`, `selectedLocation = signal<LandingLocationSchemaColumn>(undefined)`, `value = signal<number>(null)` in `ResourceIconRenderer`, and `any` models in custom filters.
-- **Recommended Fix**: Enable `"strict": true` (incrementally starting with `noImplicitAny` and `strictNullChecks`) and resolve surfaced type errors.
+- **Status**: ✅ Resolved. Enabled `"strict": true` in `tsconfig.json`, fixed nullability in `icons-renderer.component.ts` (`signal<number | null>(null)`, `@if (value() !== null)`, optional chaining on `params.colDef?.context?.iconName`), and added a safe `getBreakthroughIcon(id)` helper in `landing-location-table.component.ts`. Verified `tsc --noEmit` on `app`, `spec`, and `worker` tsconfigs plus `test`, `lint`, and `build:production`.
 
 #### H-05: Outdated Platform Baseline, Pre-Release 3D Packages & Phantom Direct Dependency (`ag-grid-community`) — **RESOLVED (Phase 0)**
 
@@ -305,7 +302,7 @@ Output of `yarn nx run surviving-mars-stats:lint` (`0 errors, 7 warnings`):
 - **Selector prefix mismatch**: `project.json` specifies `"prefix": "app"`, while `eslint.config.mjs` enforces `"sms"` (requiring `eslint-disable-next-line` in `src/app/app.ts`).
 - **Boilerplate & leftover files**: `README.md` is unmodified Nx starter boilerplate; `migrations.json` remains in the repository root; `RelaunchedLandingLocationComponent` (`src/app/pages/relaunched/relaunched.component.ts`) is a `<h2>TBD</h2>` stub.
 - **Incomplete i18n**: All locale CSVs contain 9 languages (`en`, `br`, `fr`, `ge`, `po`, `ru`, `sc`, `sp`, `tr`), `LocaleService` parses only 3 (`en`, `br`, `fr`), templates hardcode `.en`, and `locations.csv` / `misc.csv` are unused. `LocaleService.removeStyling()` relies on hardcoded `.replaceAll` calls rather than a small regex/sanitizer helper.
-- **Latent falsy bug**: `ResourceIconRenderer` (`src/app/components/landing-location/icons-renderer.component.ts`) uses `@if (value())`, which hides `0` if future datasets (e.g., Relaunched) include zero-value resources/disasters (current CSV values range `1–4`).
+- ~~**Latent falsy bug**: `ResourceIconRenderer` (`src/app/components/landing-location/icons-renderer.component.ts`) uses `@if (value())`, which hides `0` if future datasets (e.g., Relaunched) include zero-value resources/disasters (current CSV values range `1–4`).~~ **✅ Fixed in Phase 2 (`H-04`)** (`@if (value() !== null)`).
 
 ---
 
@@ -328,6 +325,7 @@ All checks executed during this audit were read-only:
 | **Post-Migration Build** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass — `main-WQFFEMPO.js` `2.85 MB`, `polyfills` `36.59 kB`, `styles` `22.64 kB` (`2.91 MB` initial / `638.55 kB` transfer; near `3 MB` error budget — reinforces **H-02**) |
 | **Post-Phase 1 Unit Tests** | `yarn nx run surviving-mars-stats:test --output-style=static` | Pass — `5/5 suites, 12/12 tests passed` (`2.65s`) |
 | **Post-H-02 Lazy Bundle** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass (0 budget warnings) — initial **`1.40 MB`** (`313.51 kB` transfer), lazy `vanilla` `1.53 MB` (`333.47 kB` transfer) |
+| **Post-Phase 2 Strict Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — 0 TS errors (`strict: true`), `6/6 suites, 15/15 tests` (`1.91s`), `0` lint errors, initial `1.40 MB` (`314.59 kB` transfer) + `worker` `19.79 kB` |
 
 ---
 
@@ -635,7 +633,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
 - [x] Prune unused static assets (`172` files / `15.75 MB` removed — **H-01**); GLB compression and compact CSV/JSON format remain optional future optimizations.
 - [x] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
-- [ ] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
+- [x] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
 
 ### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
 

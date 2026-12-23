@@ -63,7 +63,7 @@ const GameAssetIcons: Record<GameIcons, { desc: string; url: string }> = {
   standalone: true,
   template: `
     <div class="resource-icon">
-      @if (value()) {
+      @if (value() !== null) {
         <img
           [alt]="icon().desc"
           [src]="icon().url"
@@ -75,7 +75,7 @@ const GameAssetIcons: Record<GameIcons, { desc: string; url: string }> = {
   `,
 })
 export class ResourceIconRenderer implements ICellRendererAngularComp {
-  value = signal<number>(null);
+  value = signal<number | null>(null);
   icon = signal({ url: '', desc: '' });
 
   agInit(params: ICellRendererParams): void {
@@ -84,7 +84,7 @@ export class ResourceIconRenderer implements ICellRendererAngularComp {
 
   refresh(params: ICellRendererParams): boolean {
     this.value.set(params.value);
-    switch (params.colDef.context.iconName as GameIcons) {
+    switch (params.colDef?.context?.iconName as GameIcons | undefined) {
       case GameIcons.METEOR_SHOWER:
         this.icon.set(GameAssetIcons.METEOR_SHOWER);
         break;
