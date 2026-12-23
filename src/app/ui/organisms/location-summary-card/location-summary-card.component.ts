@@ -28,48 +28,66 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="sms-border h-full">
-      <sms-panel-header [title]="'Map Name'" />
-      <div class="flex flex-col gap-1 items-center justify-center p-4">
+    <div [class]="compact() ? 'h-full' : 'sms-border h-full'">
+      @if (showHeader()) {
+        <sms-panel-header [title]="'Map Name'" />
+      }
+      <div
+        class="flex flex-col gap-1 items-center justify-center"
+        [class]="compact() ? 'p-2' : 'p-4'"
+      >
         <div class="landing-map">
           <sms-map-preview-image
             [mapId]="location()?.map_name"
             [alt]="location()?.map_name_view ?? 'Map preview'"
+            [compact]="compact()"
           />
         </div>
         <span class="text-sm font-bold">{{
           location()?.map_name_view ?? '---'
         }}</span>
       </div>
-      <div class="flex flex-col gap-1 px-4 pb-4">
+      <div
+        class="flex flex-col"
+        [class]="compact() ? 'gap-0.5 px-3 pb-3 text-xs' : 'gap-1 px-4 pb-4'"
+      >
         <sms-stat-row
           [label]="coordinatesLabel()"
           [value]="location()?.coordinates_view"
+          [compact]="compact()"
         />
         <sms-stat-row
           [label]="topographyLabel()"
           [value]="translatedTopography()"
+          [compact]="compact()"
         />
         <sms-stat-row
           [label]="altitudeLabel()"
           [value]="location()?.altitude"
           unit="m."
+          [compact]="compact()"
         />
         <sms-stat-row
           [label]="temperatureLabel()"
           [value]="location()?.temperature"
           unit="℃"
+          [compact]="compact()"
         />
         <sms-stat-row
           [label]="landingZoneLabel()"
           [value]="translatedNamedLocation()"
+          [compact]="compact()"
         />
         <sms-stat-row
           label="Difficulty"
           [value]="location()?.difficulty"
+          [compact]="compact()"
         />
 
-        <section class="grid grid-cols-2 gap-4">
+        <section
+          class="grid grid-cols-2"
+          [class]="compact() ? 'gap-2' : 'gap-4'"
+        >
           <sms-stat-group [title]="resourcesLabel()" [items]="resourceItems()" />
           <sms-stat-group [title]="disastersLabel()" [items]="disasterItems()" />
         </section>
@@ -81,6 +99,8 @@ export class LocationSummaryCardComponent {
   private readonly localeService = inject(LocaleService);
 
   readonly location = input<LandingLocationSchemaColumn | undefined>();
+  readonly compact = input(false);
+  readonly showHeader = input(true);
 
   protected readonly coordinatesLabel = computed(() =>
     this.localeService.translateMisc('Coordinates'),

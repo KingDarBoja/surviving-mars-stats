@@ -15,8 +15,6 @@ import {
   GLSL3,
   Group,
   Mesh,
-  MeshBasicMaterial,
-  MeshBasicMaterialParameters,
   MeshStandardMaterial,
   MeshStandardMaterialParameters,
   MultiplyBlending,
@@ -29,15 +27,16 @@ import marsFragmentShader from '../../assets/shaders/mars/marsFragment.glsl';
 import marsVertexShader from '../../assets/shaders/mars/marsVertex.glsl';
 import { LandingLocationSelectionService } from '../../core/services';
 import {
+  getSurfaceNormalQuaternion,
   getTargetPlanetYRotation,
   latLonToCartesian,
 } from './mars-coordinates.util';
+import { MarsHexMarkerComponent } from './mars-hex-marker.component';
 
 extend({
   Group,
   Mesh,
   SphereGeometry,
-  MeshBasicMaterial,
   MeshStandardMaterial,
   ShaderMaterial,
 });
@@ -52,7 +51,7 @@ function normalizeAngleDelta(delta: number): number {
 
 @Component({
   selector: 'sms-mars-mesh',
-  imports: [NgtArgs],
+  imports: [NgtArgs, MarsHexMarkerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -81,11 +80,13 @@ function normalizeAngleDelta(delta: number): number {
         }
       </ngt-mesh>
 
-      @if (markerPosition(); as pos) {
-        <ngt-mesh [position]="pos">
-          <ngt-sphere-geometry *args="markerGeoArgs" />
-          <ngt-mesh-basic-material [parameters]="markerMatParams" />
-        </ngt-mesh>
+      @if (markerState(); as marker) {
+        <sms-mars-hex-marker
+          [position]="marker.position"
+          [quaternion]="marker.quaternion"
+          [coordinatesLabel]="marker.coordinates"
+          [mapNameLabel]="marker.mapName"
+        />
       }
     </ngt-group>
   `,
@@ -107,14 +108,6 @@ export class MarsMeshComponent {
     typeof SphereGeometry
   > = [this.sphereRadius + 0.05, this.sphereSegments, this.sphereSegments];
 
-  protected readonly markerGeoArgs: ConstructorParameters<
-    typeof SphereGeometry
-  > = [0.18, 16, 16];
-
-  protected readonly markerMatParams: MeshBasicMaterialParameters = {
-    color: 0xff9d6f,
-  };
-
   protected readonly overlayMatParams: MeshStandardMaterialParameters = {
     color: 0xbd5417,
     wireframe: false,
@@ -125,18 +118,29 @@ export class MarsMeshComponent {
     blending: MultiplyBlending,
   };
 
-  protected readonly markerPosition = computed<NgtVector3 | null>(() => {
+  protected readonly markerState = computed<{
+    position: [number, number, number];
+    quaternion: [number, number, number, number];
+    coordinates: string;
+    mapName: string;
+  } | null>(() => {
     const loc = this.selectionService.selectedLocation();
     if (!loc) {
       return null;
     }
-    return latLonToCartesian(
+    const position = latLonToCartesian(
       loc.latitude_deg,
       loc.latitude,
       loc.longitude_deg,
       loc.longitude,
       this.markerRadius,
     );
+    return {
+      position,
+      quaternion: getSurfaceNormalQuaternion(position),
+      coordinates: loc.coordinates_view,
+      mapName: loc.map_name_view,
+    };
   });
 
   private readonly marsGroupRef =

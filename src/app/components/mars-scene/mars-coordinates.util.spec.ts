@@ -1,7 +1,22 @@
 import {
+  getSurfaceNormalQuaternion,
   getTargetPlanetYRotation,
   latLonToCartesian,
 } from './mars-coordinates.util';
+
+/** Rotates local +Z (0, 0, 1) by quaternion [x, y, z, w]. */
+function rotateForward([qx, qy, qz, qw]: readonly [
+  number,
+  number,
+  number,
+  number,
+]): [number, number, number] {
+  return [
+    2 * (qx * qz + qw * qy),
+    2 * (qy * qz - qw * qx),
+    1 - 2 * (qx * qx + qy * qy),
+  ];
+}
 
 describe('mars-coordinates.util', () => {
   const radius = 6.92;
@@ -42,5 +57,37 @@ describe('mars-coordinates.util', () => {
     const east = getTargetPlanetYRotation(45, 'E');
     const west = getTargetPlanetYRotation(45, 'W');
     expect(east).not.toBeCloseTo(west, 5);
+  });
+
+  describe('getSurfaceNormalQuaternion', () => {
+    it('aligns local +Z with outward surface normals across the sphere', () => {
+      const positions: [number, number, number][] = [
+        latLonToCartesian(0, 'N', 0, 'E', radius),
+        latLonToCartesian(35, 'N', 110, 'W', radius),
+        latLonToCartesian(50, 'S', 40, 'E', radius),
+        latLonToCartesian(90, 'N', 0, 'E', radius),
+        latLonToCartesian(90, 'S', 0, 'E', radius),
+        [0, 0, radius],
+        [0, 0, -radius],
+      ];
+
+      for (const pos of positions) {
+        const len = Math.hypot(pos[0], pos[1], pos[2]);
+        const nx = pos[0] / len;
+        const ny = pos[1] / len;
+        const nz = pos[2] / len;
+        const quat = getSurfaceNormalQuaternion(pos);
+        const [fx, fy, fz] = rotateForward(quat);
+
+        expect(fx * nx + fy * ny + fz * nz).toBeCloseTo(1, 5);
+        expect(fx).toBeCloseTo(nx, 5);
+        expect(fy).toBeCloseTo(ny, 5);
+        expect(fz).toBeCloseTo(nz, 5);
+      }
+    });
+
+    it('returns the identity quaternion for a zero vector', () => {
+      expect(getSurfaceNormalQuaternion([0, 0, 0])).toEqual([0, 0, 0, 1]);
+    });
   });
 });
