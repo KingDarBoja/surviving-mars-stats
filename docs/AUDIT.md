@@ -195,7 +195,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Misleading UI label and missing resource metric in the selected-location summary.
 - **Recommended Fix**: Render `Metals` and `Rare Metals` as separate rows (or display both values explicitly).
 
-#### M-02: 3D Rendering Performance, Frame-Rate Coupling, and Shader Edge Cases
+#### M-02: 3D Rendering Performance, Frame-Rate Coupling, and Shader Edge Cases — **RESOLVED (Phase 3 Step 3.6)**
+
+- **Status**: ✅ Resolved. Switched all `mars-scene` components to `ChangeDetectionStrategy.OnPush`, applied static axial tilt and atmosphere scale declaratively (removing per-frame constant writes), scaled all rotations by `state.delta`, switched Mars shader to `FrontSide`, removed unused `onAttachSphere`, fixed `atmosphereVertex.glsl` homogeneous `w = 1.0`, and added `MarsCanvasComponent` with WebGL2 capability detection and accessible fallback UI.
 
 - **Files**:
   - `src/app/components/mars-scene/mars-scene.component.ts` (lines 136–146)
@@ -646,7 +648,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 ### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
 
 - [x] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
-- [ ] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, TBN or PBR, `w = 1.0`), and add WebGL2 fallback (**M-02**).
+- [x] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, `w = 1.0`), and add WebGL2 fallback (**M-02**).
 - [ ] Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
 - [ ] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
 - [ ] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).

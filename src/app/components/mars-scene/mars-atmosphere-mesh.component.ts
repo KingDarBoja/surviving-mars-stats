@@ -1,15 +1,10 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
-  ElementRef,
   input,
-  viewChild,
-  ChangeDetectionStrategy
 } from '@angular/core';
-import { beforeRender, extend, NgtArgs, NgtVector3 } from 'angular-three';
-
-import atmosphereFragmentShader from '../../assets/shaders/atmosphere/atmosphereFragment.glsl';
-import atmosphereVertexShader from '../../assets/shaders/atmosphere/atmosphereVertex.glsl';
+import { extend, NgtArgs, NgtVector3 } from 'angular-three';
 import {
   AdditiveBlending,
   BackSide,
@@ -20,6 +15,9 @@ import {
   SphereGeometry,
 } from 'three';
 
+import atmosphereFragmentShader from '../../assets/shaders/atmosphere/atmosphereFragment.glsl';
+import atmosphereVertexShader from '../../assets/shaders/atmosphere/atmosphereVertex.glsl';
+
 extend({ Mesh, SphereGeometry, ShaderMaterial });
 
 @Component({
@@ -27,31 +25,23 @@ extend({ Mesh, SphereGeometry, ShaderMaterial });
   imports: [NgtArgs],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ngt-mesh #mesh [position]="position()">
+    <ngt-mesh [position]="position()" [scale]="atmosphereScale">
       <ngt-sphere-geometry *args="geometryArgs" />
       <ngt-shader-material [parameters]="atmosphereShaderParameters" />
     </ngt-mesh>
   `,
 })
 export class MarsAtmosphereMeshComponent {
-  /**
-   * The position of the planet in the scene. By default, positioned at the 3D
-   * axis origin.
-   */
-  position = input<NgtVector3>([0, 0, 0]);
+  readonly position = input<NgtVector3>([0, 0, 0]);
 
-  /**
-   * Geometry arguments, in this case: [radius, widthSegments,
-   * heightSegments].
-   */
-  protected geometryArgs: ConstructorParameters<typeof SphereGeometry> = [
-    6.8, 64, 64,
-  ];
+  protected readonly atmosphereScale: NgtVector3 = [1.25, 1.25, 1.25];
+  protected readonly geometryArgs: ConstructorParameters<
+    typeof SphereGeometry
+  > = [6.8, 64, 64];
 
-  /** */
-  protected atmosphereShaderParameters: ShaderMaterialParameters = {
+  protected readonly atmosphereShaderParameters: ShaderMaterialParameters = {
     glslVersion: GLSL3,
     vertexShader: atmosphereVertexShader,
     fragmentShader: atmosphereFragmentShader,
@@ -59,24 +49,4 @@ export class MarsAtmosphereMeshComponent {
     blending: AdditiveBlending,
     transparent: true,
   };
-
-  /** Obtain the mesh reference with `viewChild` signal. */
-  private meshRef = viewChild.required<ElementRef<Mesh>>('mesh');
-
-  /** Add the animation to the Three-js loop with `beforeRender` */
-  constructor() {
-    beforeRender(() => {
-      this.animate();
-    });
-  }
-
-  /**
-   * Perform all animation related to our sphere here.
-   *
-   * - Slighty scale the atmosphere mesh.
-   */
-  private animate() {
-    const atmosphereMeshEl = this.meshRef().nativeElement;
-    atmosphereMeshEl.scale.set(1.25, 1.25, 1.25);
-  }
 }

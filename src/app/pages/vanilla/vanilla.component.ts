@@ -8,15 +8,13 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { NgtCameraParameters, NgtVector3 } from 'angular-three';
-import { NgtCanvas } from 'angular-three/dom';
+import { MarsCanvasComponent } from '../../components/mars-scene/mars-canvas.component';
 import { BehaviorSubject, catchError, of, switchMap, tap } from 'rxjs';
 
 import {
   GameIcons,
   ResourceIconRenderer,
 } from '../../components/landing-location/icons-renderer.component';
-import { MarsScene } from '../../components/mars-scene/mars-scene.component';
 import { LandingLocationSelectionService } from '../../core/services';
 import {
   LandingLocationTopography,
@@ -56,8 +54,7 @@ type LandingLocationColDef =
   imports: [
     MatButtonModule,
     MatProgressBarModule,
-    NgtCanvas,
-    MarsScene,
+    MarsCanvasComponent,
     UiTableComponent,
     GameVersionSelectComponent,
     LocationSummaryCardComponent,
@@ -68,16 +65,7 @@ type LandingLocationColDef =
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sms-landing-explorer-template>
-      <div slot="scene" id="canvas-container">
-        <ngt-canvas
-          [camera]="canvasCamera"
-          [lookAt]="canvasLookAt"
-          (created)="$event.gl.setClearColor('black')"
-          shadows
-        >
-          <sms-mars-scene *canvasContent />
-        </ngt-canvas>
-      </div>
+      <sms-mars-canvas slot="scene" />
 
       <sms-location-summary-card
         slot="summary"
@@ -126,25 +114,12 @@ type LandingLocationColDef =
       />
     </sms-landing-explorer-template>
   `,
-  styles: [
-    `
-      #canvas-container {
-        width: 100%;
-        height: 420px;
-      }
-    `,
-  ],
 })
 export class VanillaLandingLocationComponent {
   private readonly dataService = inject(LandingLocationDataService);
   private readonly localeService = inject(LocaleService);
   private readonly selectionService = inject(LandingLocationSelectionService);
   private readonly destroyRef = inject(DestroyRef);
-
-  protected readonly canvasCamera: NgtCameraParameters = {
-    position: [0, 0, 16],
-  };
-  protected readonly canvasLookAt: NgtVector3 = [0, 0, 0];
 
   protected readonly gameVersions = Object.values(
     SurvivingMarsBreakthroughVersions,
