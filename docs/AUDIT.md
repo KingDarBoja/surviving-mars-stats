@@ -214,7 +214,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 
 ### Medium
 
-#### M-01: Rare Metals Omitted from Location Details Panel
+#### M-01: Rare Metals Omitted from Location Details Panel — **RESOLVED (Phase 1)**
+
+- **Status**: ✅ Resolved. Split `"Metals & Rare Metals"` into separate `Metals` (`selLoc.metals`) and `Rare Metals` (`selLoc.rare_metals`) rows in `src/app/components/landing-location/landing-location-table.component.ts`.
 
 - **File**: `src/app/components/landing-location/landing-location-table.component.ts` (lines 189–193)
 - **Evidence**: The details card labels the row `"Metals & Rare Metals"`, but the template binds only `{{ selLoc ? selLoc.metals : '---' }}`. `selLoc.rare_metals` is never displayed in the summary panel (it only appears in the AG Grid table).
@@ -648,7 +650,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService`, schemas, and filters (**C-01**).
 - [x] Add GitHub Pages SPA fallback (`withHashLocation()` in `app.config.ts`) (**C-03**).
 - [x] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
-- [ ] Display `rare_metals` in the details panel (**M-01**).
+- [x] Display `rare_metals` in the details panel (**M-01**).
 - [ ] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).
 
 ### Phase 2 — Performance, Type Safety & CI (P1)

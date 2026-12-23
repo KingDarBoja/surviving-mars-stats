@@ -190,9 +190,16 @@ type LandingLocationColDef =
               </div>
 
               <div class="flex flex-col sm:flex-row sm:justify-between">
-                <h5 class="flex-1 m-0">Metals & Rare Metals</h5>
+                <h5 class="flex-1 m-0">Metals</h5>
                 <p class="w-full sm:w-4 m-0 sm:text-right text-sm font-medium">
                   {{ selLoc ? selLoc.metals : '---' }}
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:justify-between">
+                <h5 class="flex-1 m-0">Rare Metals</h5>
+                <p class="w-full sm:w-4 m-0 sm:text-right text-sm font-medium">
+                  {{ selLoc ? selLoc.rare_metals : '---' }}
                 </p>
               </div>
 
