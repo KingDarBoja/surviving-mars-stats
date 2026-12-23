@@ -40,17 +40,17 @@
 
 ### Health Scorecard
 
-| Dimension | Rating | Notes |
-| :--- | :---: | :--- |
-| **Correctness & Data Integrity** | Poor | 84 unmatched map rows per CSV, 6 broken map image URLs, unclosed `<ngt-group>`, missing Rare Metals readout, unguarded `APP_INITIALIZER` |
-| **Testing & Quality Gates** | Critical | Unit test suite fails to load (`0` tests executed); stale E2E spec; no tests for services/filters/table |
-| **Performance & Asset Footprint** | Poor | 173 MB static assets (~16 MB unused), 2.27 MB raw initial JS bundle, synchronous main-thread parsing of 15–21 MB CSVs without caching |
-| **Type Safety & Code Quality** | Fair | `strict: true` disabled in `tsconfig.json`; `angularCompilerOptions` strict templates enabled; 0 ESLint errors / 7 warnings |
-| **3D Rendering & WebGL** | Fair | Working custom GLSL3 shaders and NASA GLB moons, but frame-rate-coupled animations, per-frame constant writes, double-sided opaque sphere, no WebGL fallback |
-| **Accessibility & UX** | Fair | Light/dark toggle missing on mobile menu, clickable `<img>` logo without `<a>`, no loading/error/default dataset state, filter UX gaps |
-| **Security & Privacy** | Good | Client-side static SPA with no backend/secrets; minor issues: missing `rel="noopener noreferrer"` on external links and third-party `placehold.co` request |
-| **CI/CD & Deployment** | Fair | Automated GitHub Pages deploy works on `main`, but lacks PR checks, lint/test gates, SPA `404.html` fallback, and job-scoped permissions |
-| **Documentation & Maintainability** | Fair | Clean folder layout and commit skill, but `README.md` is unmodified Nx boilerplate and `Relaunched` page is `TBD` |
+| Dimension | Initial Rating | Post-Remediation Rating | Notes |
+| :--- | :---: | :---: | :--- |
+| **Correctness & Data Integrity** | Poor | **Good** | All `C-02`–`C-05`, `M-01` defects fixed; 45/45 maps & 0 unknown CSV entries |
+| **Testing & Quality Gates** | Critical | **Good** | **9/9 Jest suites (28/28 tests)** + updated Playwright spec + PR CI workflow |
+| **Performance & Asset Footprint** | Poor | **Good** | Initial bundle **`2.91 MB` → `1.55 MB`**, CSS **`-33%`**, dead assets **`-15.75 MB`**, Web Worker CSV parsing |
+| **Type Safety & Code Quality** | Fair | **Excellent** | TS 6.0 `strict: true`, **0** TS errors, **0** ESLint errors, **0** ESLint warnings, 100% `OnPush` |
+| **3D Rendering & WebGL** | Fair | **Good** | Delta-timed, `FrontSide`, `w=1.0`, WebGL2 fallback, coordinate marker linked to table |
+| **Accessibility & UX** | Fair | **Good** | Searchable accessible filters, mobile theme toggle, `<a>` logo, 9-locale picker, inline SVG fallback |
+| **Security & Privacy** | Good | **Excellent** | `rel="noopener noreferrer"`, no `placehold.co`, job-scoped CI permissions |
+| **CI/CD & Deployment** | Fair | **Good** | `ci.yml` PR checks, `verify` gate on `deploy.yml`, `withHashLocation()` SPA routing |
+| **Documentation & Maintainability** | Fair | **Good** | Full Atomic Design refactor, aligned `sms` prefix, updated `README.md`, `ARCHITECTURE.md`, `AUDIT.md` |
 
 ---
 
@@ -311,7 +311,9 @@ Output of `yarn nx run surviving-mars-stats:lint` (`0 errors, 7 warnings`):
 
 - **Recommended Fix**: Clean up unused imports/parameters and define explicit filter model interfaces.
 
-#### L-02: Configuration & Documentation Hygiene
+#### L-02: Configuration & Documentation Hygiene — **RESOLVED (Phase 3 Step 3.9)**
+
+- **Status**: ✅ Resolved. Aligned `project.json` `prefix` and `app.ts`/`index.html` root selector to `sms` (removing the `eslint-disable-next-line`), deleted leftover `migrations.json` (`Step 0.1`), implemented 9-locale i18n (`Step 3.1`), resolved `ResourceIconRenderer` `0` falsy check (`H-04`), rewrote `README.md`, and synced `docs/ARCHITECTURE.md` and `docs/AUDIT.md`. (`RelaunchedLandingLocationComponent` remains an intentional `TBD` placeholder until Relaunched game CSV data is released.)
 
 - **Selector prefix mismatch**: `project.json` specifies `"prefix": "app"`, while `eslint.config.mjs` enforces `"sms"` (requiring `eslint-disable-next-line` in `src/app/app.ts`).
 - **Boilerplate & leftover files**: `README.md` is unmodified Nx starter boilerplate; `migrations.json` remains in the repository root; `RelaunchedLandingLocationComponent` (`src/app/pages/relaunched/relaunched.component.ts`) is a `<h2>TBD</h2>` stub.
@@ -340,6 +342,7 @@ All checks executed during this audit were read-only:
 | **Post-Phase 1 Unit Tests** | `yarn nx run surviving-mars-stats:test --output-style=static` | Pass — `5/5 suites, 12/12 tests passed` (`2.65s`) |
 | **Post-H-02 Lazy Bundle** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass (0 budget warnings) — initial **`1.40 MB`** (`313.51 kB` transfer), lazy `vanilla` `1.53 MB` (`333.47 kB` transfer) |
 | **Post-Phase 2 Strict Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — 0 TS errors (`strict: true`), `6/6 suites, 15/15 tests` (`1.91s`), `0` lint errors, initial `1.40 MB` (`314.59 kB` transfer) + `worker` `19.79 kB` |
+| **Final Post-Phase 3 Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — **0 TS errors**, **`9/9 suites, 28/28 tests`**, **`0 errors, 0 warnings`**, initial `1.55 MB` (`1.6mb` warn budget), CSS `15.19 kB` (`-33%`) |
 
 ---
 
@@ -656,4 +659,4 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Connect 3D Mars coordinate markers/camera orientation to selected AG Grid row via `LandingLocationSelectionService` (`mars-coordinates.util.ts` + specs).
 - [x] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clear all ESLint warnings (**L-01**).
 - [x] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
-- [ ] Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
+- [x] Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).

@@ -6,8 +6,7 @@ import { AppShellTemplateComponent } from './ui/templates';
 @Component({
   imports: [RouterModule, AppShellTemplateComponent],
   standalone: true,
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'app-root',
+  selector: 'sms-root',
   styleUrl: './app.scss',
   template: `
     <sms-app-shell-template>
