@@ -606,9 +606,9 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
   - Migrated to `nx@24.1.1`, `@nx/*@24.1.1`, `@angular/*@22.3.4`, `@angular/material`/`cdk@22.3.5`, `@angular/cli`/`build`/`devkit`/`schematics@22.3.2`, `typescript@~6.0.3`, `rxjs@~7.8.2`, `zone.js@~0.16.4`, `papaparse@^5.7.2`, `tslib@^2.9.1`, `angular-cli-ghpages@^3.1.2`, `eslint@10.9.1`, `@eslint/js@10.0.1`.
   - Converted Jest target to inferred (`@nx/jest/plugin`), removed stale `@nx/eslint:lint` `targetDefaults` in `nx.json`, and added `readyWhen: { signal: true }` to `serve` / `serve-static` (plus `dependsOn: ["build"]` on `serve-static`).
   - Note: Nx 24's auto-checkpoint orchestrator commit was cleanly reset to keep unrelated `AGENTS.md` changes unstaged. Verified `lint` (1.8s) and `build:production` (9.5s).
-- [ ] **Step 0.5 — Migrate 3D Stack (`angular-three` 4-next → 5.1.1)**:
-  - Upgrade `angular-three`, `angular-three-soba`, and `angular-three-plugin` to `5.1.1`, `ngxtension` to `^7.3.1`, `three` and `@types/three` to `~0.187.0`, and companion soba peer deps (holding `camera-controls` on `^2.8.0`).
-  - Review breaking API changes between `4.0.0-next.115` and `5.1.1` in `src/app/app.config.ts` (`provideNgtRenderer`), `src/app/components/landing-location/landing-location.component.ts` (`NgtCanvas`, `*canvasContent`), and `src/app/components/mars-scene/*.ts` (`beforeRender`, `extend`, `NgtArgs`, `textureResource`, `gltfResource`).
+- [x] **Step 0.5 — Migrate 3D Stack (`angular-three` 4-next → 5.1.1)**:
+  - Upgraded `angular-three`, `angular-three-soba`, and `angular-three-plugin` to stable `5.1.1`, `ngxtension` to `^7.3.1`, `three` and `@types/three` to `~0.187.0`, and companion soba peer deps (holding `camera-controls` on `^2.8.0`).
+  - Zero peer warnings and zero source changes required; verified `lint` (1.2s) and `build:production` (8.4s).
 - [ ] **Step 0.6 — Migrate AG Grid (`34 → 37`), Testing & Linting**:
   - Upgrade `ag-grid-angular` to `^37.0.0` and add `ag-grid-community` `^37.0.0` explicitly; review AG Grid 35/36/37 breaking changes in `ui-table.register.ts`, `ui-table.component.ts` (`themeMaterial`, `rowSelection`), `icons-renderer.component.ts`, and both custom filter components.
   - Upgrade `jest`, `jest-environment-jsdom`, `jest-util`, `ts-jest`, `@playwright/test`, `eslint` v10 + `@eslint/js` v10 + `eslint-plugin-playwright` v2, and `prettier`.
@@ -630,7 +630,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] **0.2** Hop Nx `21.4.0 → 22` (`nx@22.7.9`, `@angular/*@21.2.9`, `typescript@5.9.3`) and run Nx migrations
 - [x] **0.3** Hop Nx `22 → 23` (`nx@23.3.3`, `@angular/*@22.1.8`, `typescript@6.0.3`) and run Nx migrations
 - [x] **0.4** Hop Nx `23 → 24.1.1`, Angular `22.3.4`, Material `22.3.5`, CLI/Build `22.3.2`, TypeScript `~6.0.3`, SWC, `angular-cli-ghpages` `^3.1.2`
-- [ ] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
+- [x] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
 - [ ] **0.6** Upgrade AG Grid (`ag-grid-angular` + explicit `ag-grid-community` `^37.0.0`), Jest `30.5.x` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint / `angular-eslint` `^22.9.0`, Prettier
 
 ### Phase 1 — Correctness & Stability (P0)

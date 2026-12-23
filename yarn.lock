@@ -2939,10 +2939,10 @@
     "@modelcontextprotocol/core" "2.4.0"
     zod "^4.2.0"
 
-"@monogrid/gainmap-js@^3.0.0":
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/@monogrid/gainmap-js/-/gainmap-js-3.1.0.tgz#4ac1f88abd6affdf0b51d79318109183b499c502"
-  integrity sha512-Obb0/gEd/HReTlg8ttaYk+0m62gQJmCblMOjHSMHRrBP2zdfKMHLCRbh/6ex9fSUJMKdjjIEiohwkbGD3wj2Nw==
+"@monogrid/gainmap-js@^3.7.5":
+  version "3.7.5"
+  resolved "https://registry.yarnpkg.com/@monogrid/gainmap-js/-/gainmap-js-3.7.5.tgz#4da4dad46c6fa97e4a057c57804a073ee6e4038f"
+  integrity sha512-LX0QK3/vHShDDq60g2DxWq2IeGa6m2dYBOlpbDHJ7e35PKKUvxNSnUnoFezKNezGxKZ+HUEnPKapE5sx3nG93g==
   dependencies:
     promise-worker-transferable "^1.0.4"
 
@@ -3906,10 +3906,10 @@
   dependencies:
     playwright "1.54.1"
 
-"@pmndrs/vanilla@^1.24.1":
-  version "1.24.1"
-  resolved "https://registry.yarnpkg.com/@pmndrs/vanilla/-/vanilla-1.24.1.tgz#04e5a4eb1358ba56ba049e5d83c87991cb186f62"
-  integrity sha512-umKhk/cSKOW9iee5wosM83Olt7elHLIif2sZ51u/MR+zE0LYN4jZsAgUB8TNF+FWrqx1uX6yqcIfsQdrwo7FMg==
+"@pmndrs/vanilla@^1.25.0":
+  version "1.25.0"
+  resolved "https://registry.yarnpkg.com/@pmndrs/vanilla/-/vanilla-1.25.0.tgz#8986c5116cc776475c7010070133c6b6059cea26"
+  integrity sha512-Dx3dLndPL5ibjyOCtkFMVYBvVK44xe8zxnVG1mjVOEytfBqNvfF8eMuCJyptZUMgiLl04UjXbytNeyIhIE9Shw==
   dependencies:
     glsl-noise "^0.0.0"
     meshline "^3.3.1"
@@ -4496,25 +4496,29 @@
   resolved "https://registry.yarnpkg.com/@types/stats.js/-/stats.js-0.17.4.tgz#1933e5ff153a23c7664487833198d685c22e791e"
   integrity sha512-jIBvWWShCvlBqBNIZt0KAshWpvSjhkwkEu4ZUcASoAvhmrgAUI2t1dXrjSL4xXVLB4FznPrIsX3nKXFl/Dt4vA==
 
-"@types/three@*", "@types/three@^0.178.1":
-  version "0.178.1"
-  resolved "https://registry.yarnpkg.com/@types/three/-/three-0.178.1.tgz#c96bbd9331dfb8ca93b89fbd6d97161f89dea18f"
-  integrity sha512-WSabew1mgWgRx2RfLfKY+9h4wyg6U94JfLbZEGU245j/WY2kXqU0MUfghS+3AYMV5ET1VlILAgpy77cB6a3Itw==
+"@types/three@~0.187.0":
+  version "0.187.0"
+  resolved "https://registry.yarnpkg.com/@types/three/-/three-0.187.0.tgz#a585f892b15a328bb95204eedb2df23f96a467be"
+  integrity sha512-v+vKNarUtk4n2QRZ4+CN5ygMM0ARUjXjIQl0R/unMUfmStFeVqGbgqarbrpoGTXRZoulSH16ePrVJVxPJEbMUA==
   dependencies:
     "@dimforge/rapier3d-compat" "~0.12.0"
     "@tweenjs/tween.js" "~23.1.3"
     "@types/stats.js" "*"
-    "@types/webxr" "*"
-    "@webgpu/types" "*"
-    fflate "~0.8.2"
-    meshoptimizer "~0.18.1"
+    "@types/webxr" ">=0.5.17"
+    fflate "~0.8.3"
+    meshoptimizer "~1.1.1"
 
 "@types/tough-cookie@*":
   version "4.0.5"
   resolved "https://registry.yarnpkg.com/@types/tough-cookie/-/tough-cookie-4.0.5.tgz#cb6e2a691b70cb177c6e3ae9c1d2e8b2ea8cd304"
   integrity sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==
 
-"@types/webxr@*", "@types/webxr@^0.5.2":
+"@types/webxr@>=0.5.17":
+  version "0.5.24"
+  resolved "https://registry.yarnpkg.com/@types/webxr/-/webxr-0.5.24.tgz#734d5d90dadc5809a53e422726c60337fa2f4a44"
+  integrity sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==
+
+"@types/webxr@^0.5.2":
   version "0.5.22"
   resolved "https://registry.yarnpkg.com/@types/webxr/-/webxr-0.5.22.tgz#d8a14c12bbfaaa4a13de21ec2d4a8197b3e1b532"
   integrity sha512-Vr6Stjv5jPRqH690f5I5GLjVk8GSsoQSYJ2FVd/3jJF7KaqfwPi3ehfBS96mlQ2kPCwZaX6U0rG2+NGHBKkA/A==
@@ -4794,11 +4798,6 @@
   resolved "https://registry.yarnpkg.com/@vitejs/plugin-basic-ssl/-/plugin-basic-ssl-2.3.0.tgz#f505b1c197d8cb4fd6e213a78847574ecc51e2f9"
   integrity sha512-bdyo8rB3NnQbikdMpHaML9Z1OZPBu6fFOBo+OtxsBlvMJtysWskmBcnbIDhUqgC8tcxNv/a+BcV5U+2nQMm1OQ==
 
-"@webgpu/types@*":
-  version "0.1.64"
-  resolved "https://registry.yarnpkg.com/@webgpu/types/-/types-0.1.64.tgz#62c5f9d345d4d270fcf3ecbb111c3b98dcc1aca3"
-  integrity sha512-84kRIAGV46LJTlJZWxShiOrNL30A+9KokD7RB3dRCIqODFjodS5tCD5yyiZ8kIReGVZSDfA3XkkwyyOIF6K62A==
-
 "@yarnpkg/lockfile@1.1.0", "@yarnpkg/lockfile@^1.1.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@yarnpkg/lockfile/-/lockfile-1.1.0.tgz#e77a97fbd345b76d83245edcd17d393b1b41fb31"
@@ -4968,10 +4967,10 @@ angular-eslint@22.9.0:
     "@typescript-eslint/types" "^8.0.0"
     "@typescript-eslint/utils" "^8.0.0"
 
-angular-three-plugin@4.0.0-next.115:
-  version "4.0.0-next.115"
-  resolved "https://registry.yarnpkg.com/angular-three-plugin/-/angular-three-plugin-4.0.0-next.115.tgz#5fc6324e24938b32703dfcdc8cb8b033e41c45df"
-  integrity sha512-Ppz+PLgIQabhSKJbm1aIsec8DbyJdjqkzePZzDqaFpVTw7ln1YU7O19TjRbI/5z01fPlfK8kGu7pKXRcoalTXg==
+angular-three-plugin@5.1.1:
+  version "5.1.1"
+  resolved "https://registry.yarnpkg.com/angular-three-plugin/-/angular-three-plugin-5.1.1.tgz#07c759851dac22c9f3bbe3f5cfb11b8acb45c95d"
+  integrity sha512-9+TGZ9wnUSzEGwr4lBnU08ccrFMmFeQpeKA/OViNowXRfxtVu4H+CdEGgiCBIU7TRVCWXB4Upjz16/re/5fsMQ==
   dependencies:
     "@nx/devkit" "^21.0.0"
     "@rosskevin/gltfjsx" "^7.0.0"
@@ -4980,17 +4979,17 @@ angular-three-plugin@4.0.0-next.115:
     ts-morph "^25.0.0"
     tslib "^2.3.0"
 
-angular-three-soba@4.0.0-next.115:
-  version "4.0.0-next.115"
-  resolved "https://registry.yarnpkg.com/angular-three-soba/-/angular-three-soba-4.0.0-next.115.tgz#852cae64d4750982c32d38caa58fd0ef456044c2"
-  integrity sha512-yyY3GtPQ9FNgXCtStmimjpyOd6DC2a8WYL+P6YK0wTNuviNrzVGvJHyafwK8Zf1u4/pXJDUnz0oS813RKOUJCg==
+angular-three-soba@5.1.1:
+  version "5.1.1"
+  resolved "https://registry.yarnpkg.com/angular-three-soba/-/angular-three-soba-5.1.1.tgz#442c6b531689e7b308fbab6bf9809e690ceab8f4"
+  integrity sha512-6st+6urcsK/ooi8s8B30aJZIdIv04+KVfpFzuOiob8dDKzZgyay+G6rV6fSj3YGcZRY/nktTH1eiYSYmcLkQ9w==
   dependencies:
     tslib "^2.3.0"
 
-angular-three@4.0.0-next.115:
-  version "4.0.0-next.115"
-  resolved "https://registry.yarnpkg.com/angular-three/-/angular-three-4.0.0-next.115.tgz#cb450ef9457caf1121523f7add80412f7ad58d81"
-  integrity sha512-WXE5FP6oFV3Dxivc8CjTcM/NBG9pQ+yVeS0yzn7k+CpvkhegfxLr8LTr9jvKzULHdbOqAXkhMA+NLIpZbvmzsQ==
+angular-three@5.1.1:
+  version "5.1.1"
+  resolved "https://registry.yarnpkg.com/angular-three/-/angular-three-5.1.1.tgz#6f2b8f793c376e9ab1bba693bc6dffc5adfadf3a"
+  integrity sha512-AaOUic1mq2XhIuCuHQs1KYqpi+vxIUTg3G1KoLZk6Y0hhkBvtZNBw/3O20SsLMkLq1mwMyZY8jmAvtna2aTD1Q==
   dependencies:
     tslib "^2.7.0"
 
@@ -6436,10 +6435,10 @@ fflate@^0.6.9:
   resolved "https://registry.yarnpkg.com/fflate/-/fflate-0.6.10.tgz#5f40f9659205936a2d18abf88b2e7781662b6d43"
   integrity sha512-IQrh3lEPM93wVCEczc9SaAOvkmcoQn/G8Bo1e8ZPlY3X3bnAxWaBdvTdvM1hP62iZp0BXWDy4vTAy4fF0+Dlpg==
 
-fflate@~0.8.2:
-  version "0.8.2"
-  resolved "https://registry.yarnpkg.com/fflate/-/fflate-0.8.2.tgz#fc8631f5347812ad6028bbe4a2308b2792aa1dea"
-  integrity sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==
+fflate@~0.8.3:
+  version "0.8.4"
+  resolved "https://registry.yarnpkg.com/fflate/-/fflate-0.8.4.tgz#a30a20ba2cadec377d4a029cb9e530e9af10c880"
+  integrity sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==
 
 figures@3.2.0:
   version "3.2.0"
@@ -6815,10 +6814,10 @@ he@^1.2.0:
   resolved "https://registry.yarnpkg.com/he/-/he-1.2.0.tgz#84ae65fa7eafb165fddb61566ae14baf05664f0f"
   integrity sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==
 
-hls.js@^1.5.0:
-  version "1.6.7"
-  resolved "https://registry.yarnpkg.com/hls.js/-/hls.js-1.6.7.tgz#1b45ed55dfc92e06edc15b98e6374bd13f78af65"
-  integrity sha512-QW2fnwDGKGc9DwQUGLbmMOz8G48UZK7PVNJPcOUql1b8jubKx4/eMHNP5mGqr6tYlJNDG1g10Lx2U/qPzL6zwQ==
+hls.js@^1.7.5:
+  version "1.7.5"
+  resolved "https://registry.yarnpkg.com/hls.js/-/hls.js-1.7.5.tgz#43ac4c1ee623f1641b59fb9adc43423ea5e11038"
+  integrity sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==
 
 hosted-git-info@^10.1.0:
   version "10.1.1"
@@ -8300,7 +8299,7 @@ lru-cache@^5.1.1:
   dependencies:
     yallist "^3.0.2"
 
-maath@~0.10.0:
+maath@~0.10.8:
   version "0.10.8"
   resolved "https://registry.yarnpkg.com/maath/-/maath-0.10.8.tgz#cf647544430141bf6982da6e878abb6c4b804e24"
   integrity sha512-tRvbDF0Pgqz+9XUa4jjfgAQ8/aPKmQdWXilFu2tMy4GWj4NOsx99HlULO4IeREfbO3a0sA145DZYyvXPkybm0g==
@@ -8365,7 +8364,7 @@ merge2@^1.3.0, merge2@^1.4.1:
   resolved "https://registry.yarnpkg.com/merge2/-/merge2-1.4.1.tgz#4368892f885e907455a6fd7dc55c0c9d404990ae"
   integrity sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==
 
-meshline@^3.1.0, meshline@^3.3.1:
+meshline@^3.3.1:
   version "3.3.1"
   resolved "https://registry.yarnpkg.com/meshline/-/meshline-3.3.1.tgz#20decfd5cdd25c8469e862ddf0ab1ad167759734"
   integrity sha512-/TQj+JdZkeSUOl5Mk2J7eLcYTLiQm2IDzmlSvYm7ov15anEcDJ92GHqqazxTSreeNgfnYu24kiEvvv0WlbCdFQ==
@@ -8375,10 +8374,10 @@ meshoptimizer@^0.22.0:
   resolved "https://registry.yarnpkg.com/meshoptimizer/-/meshoptimizer-0.22.0.tgz#1ec36b075543e7d661f5ebc21339ae3dab4bc18c"
   integrity sha512-IebiK79sqIy+E4EgOr+CAw+Ke8hAspXKzBd0JdgEmPHiAwmvEj2S4h1rfvo+o/BnfEYd/jAOg5IeeIjzlzSnDg==
 
-meshoptimizer@~0.18.1:
-  version "0.18.1"
-  resolved "https://registry.yarnpkg.com/meshoptimizer/-/meshoptimizer-0.18.1.tgz#cdb90907f30a7b5b1190facd3b7ee6b7087797d8"
-  integrity sha512-ZhoIoL7TNV4s5B6+rx5mC//fw8/POGyNxS/DZyCJeiZ12ScLfVwRE/GfsxwiTkMYYD5DmK2/JXnEVXqL4rF+Sw==
+meshoptimizer@~1.1.1:
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/meshoptimizer/-/meshoptimizer-1.1.1.tgz#20c7d050d59bdc573154814f6a37d47d89908cca"
+  integrity sha512-oRFNWJRDA/WTrVj7NWvqa5HqE1t9MYDj2VaWirQCzCCrAd2GHrqR/sQezCxiWATPNlKTcRaPRHPJwIRoPBAp5g==
 
 micromatch@^4.0.5, micromatch@^4.0.8:
   version "4.0.8"
@@ -8579,10 +8578,10 @@ neo-async@^2.6.2:
   resolved "https://registry.yarnpkg.com/neo-async/-/neo-async-2.6.2.tgz#b4aafb93e3aeb2d8174ca53cf163ab7d7308305f"
   integrity sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==
 
-ngxtension@^5.1.0:
-  version "5.1.0"
-  resolved "https://registry.yarnpkg.com/ngxtension/-/ngxtension-5.1.0.tgz#0bd6b657075c35caffcf77f86d6f1e74844cff59"
-  integrity sha512-ZYs5Fkgrcu+aa/GBqIf/2N7SUZoYam+Fjmu7WxP9rIm4Mx0SECzq+glpWDwBYyPtyfCBwuo6Z8dSPyyzR7PTFQ==
+ngxtension@^7.3.1:
+  version "7.3.1"
+  resolved "https://registry.yarnpkg.com/ngxtension/-/ngxtension-7.3.1.tgz#c18f1340784ab3be76a983ec8ed63d83b3754769"
+  integrity sha512-QaJUdKvBQnuxqbRtOdMrh+nRj9fL/pA//glNjHytnUsshGbxEt4MUgHzGIY9WVArXe0dVSgHuQ5wq9IhKXoT4w==
   dependencies:
     tslib "^2.3.0"
 
@@ -10044,13 +10043,10 @@ stack-utils@^2.0.6:
   dependencies:
     escape-string-regexp "^2.0.0"
 
-stats-gl@^2.0.0:
-  version "2.4.2"
-  resolved "https://registry.yarnpkg.com/stats-gl/-/stats-gl-2.4.2.tgz#28a6c869fc3a36a8be608ef21df63c0aad99d1ba"
-  integrity sha512-g5O9B0hm9CvnM36+v7SFl39T7hmAlv541tU81ME8YeSb3i1CIP5/QdDeSB3A0la0bKNHpxpwxOVRo2wFTYEosQ==
-  dependencies:
-    "@types/three" "*"
-    three "^0.170.0"
+stats-gl@^4.2.3:
+  version "4.2.3"
+  resolved "https://registry.yarnpkg.com/stats-gl/-/stats-gl-4.2.3.tgz#c4f716095a728a4ef315d9cef7efb85d8ff4a4a7"
+  integrity sha512-XxDFKl4kpB9siOTQ5szzT095uvJjj6Q3KLd7AbaceH8lJzRTnFARhBt4AnqKOpdY37iJGK+2H8W9bntMIUghYw==
 
 stdin-discarder@^0.3.2:
   version "0.3.2"
@@ -10289,20 +10285,32 @@ thenify-all@^1.0.0:
   dependencies:
     any-promise "^1.0.0"
 
-three-custom-shader-material@~6.3.0:
-  version "6.3.7"
-  resolved "https://registry.yarnpkg.com/three-custom-shader-material/-/three-custom-shader-material-6.3.7.tgz#4ae4d3b394950be229d5f7d8178161be9499778d"
-  integrity sha512-u+REZFLqjCTFgKrBu9nFomwcmLwGkuz//Hk8NezXBnC1rVb+0knyxsoFisoltQRJLg4CoB0pJda9iYItlX4IuQ==
+three-custom-shader-material@~6.4.0:
+  version "6.4.0"
+  resolved "https://registry.yarnpkg.com/three-custom-shader-material/-/three-custom-shader-material-6.4.0.tgz#86fd3079a3cadc47b92bee0eaab7bdd556ea98b7"
+  integrity sha512-dIbkwX1P4DcHMOZrywW+/TDp5qJhlyU6NP/2kmHw91UqC+TrK4JSBtAV3qGc6UnkqSOmR1i0O+Yz5EnTp2aQ1g==
 
-three-mesh-bvh@~0.9.0:
-  version "0.9.1"
-  resolved "https://registry.yarnpkg.com/three-mesh-bvh/-/three-mesh-bvh-0.9.1.tgz#fa6db25f14bb4d2453f15c926f5eb9eba1811168"
-  integrity sha512-WNT+m9jGQgtp4YdtwEnl4oFylNVifRf7iphlwWdJ4bJu7oNkY0xHIyntep9OzHuR1hpe/pyAP840gB/EsYDJfg==
+three-mesh-bvh@~0.10.1:
+  version "0.10.1"
+  resolved "https://registry.yarnpkg.com/three-mesh-bvh/-/three-mesh-bvh-0.10.1.tgz#1ea65a9a082cf5b654f764854f97889dd8854190"
+  integrity sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==
 
-three-stdlib@^2.0.0, three-stdlib@^2.35.13:
+three-stdlib@^2.35.13:
   version "2.36.0"
   resolved "https://registry.yarnpkg.com/three-stdlib/-/three-stdlib-2.36.0.tgz#1d806b8db9156a6c87ed10f61f56f8a3ab634b42"
   integrity sha512-kv0Byb++AXztEGsULgMAs8U2jgUdz6HPpAB/wDJnLiLlaWQX2APHhiTJIN7rqW+Of0eRgcp7jn05U1BsCP3xBA==
+  dependencies:
+    "@types/draco3d" "^1.4.0"
+    "@types/offscreencanvas" "^2019.6.4"
+    "@types/webxr" "^0.5.2"
+    draco3d "^1.4.1"
+    fflate "^0.6.9"
+    potpack "^1.0.1"
+
+three-stdlib@^2.36.1:
+  version "2.36.1"
+  resolved "https://registry.yarnpkg.com/three-stdlib/-/three-stdlib-2.36.1.tgz#7aad805f3de1b8f792274226132bda809fcb15c5"
+  integrity sha512-XyGQrFmNQ5O/IoKm556ftwKsBg11TIb301MB5dWNicziQBEs2g3gtOYIf7pFiLa0zI2gUwhtCjv9fmjnxKZ1Cg==
   dependencies:
     "@types/draco3d" "^1.4.0"
     "@types/offscreencanvas" "^2019.6.4"
@@ -10316,15 +10324,10 @@ three@0.173.0:
   resolved "https://registry.yarnpkg.com/three/-/three-0.173.0.tgz#e82989961cd2db05768540458c81b29f565be921"
   integrity sha512-AUwVmViIEUgBwxJJ7stnF0NkPpZxx1aZ6WiAbQ/Qq61h6I9UR4grXtZDmO8mnlaNORhHnIBlXJ1uBxILEKuVyw==
 
-three@^0.170.0:
-  version "0.170.0"
-  resolved "https://registry.yarnpkg.com/three/-/three-0.170.0.tgz#6087f97aab79e9e9312f9c89fcef6808642dfbb7"
-  integrity sha512-FQK+LEpYc0fBD+J8g6oSEyyNzjp+Q7Ks1C568WWaoMRLW+TkNNWmenWeGgJjV105Gd+p/2ql1ZcjYvNiPZBhuQ==
-
-three@^0.178.0:
-  version "0.178.0"
-  resolved "https://registry.yarnpkg.com/three/-/three-0.178.0.tgz#470fb4bc35bc0782dfe9a2c9b157fcbc1944bc44"
-  integrity sha512-ybFIB0+x8mz0wnZgSGy2MO/WCO6xZhQSZnmfytSPyNpM0sBafGRVhdaj+erYh5U+RhQOAg/eXqw5uVDiM2BjhQ==
+three@~0.187.0:
+  version "0.187.0"
+  resolved "https://registry.yarnpkg.com/three/-/three-0.187.0.tgz#face29ee2de9bcc31a1b573a76f224e35e0b2894"
+  integrity sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==
 
 tinyglobby@0.2.17, tinyglobby@^0.2.15, tinyglobby@^0.2.17:
   version "0.2.17"
@@ -10407,25 +10410,25 @@ trim-repeated@^1.0.0:
   dependencies:
     escape-string-regexp "^1.0.2"
 
-troika-three-text@~0.52.0:
-  version "0.52.4"
-  resolved "https://registry.yarnpkg.com/troika-three-text/-/troika-three-text-0.52.4.tgz#f7b2389a2067d9506a5757457771cf4f6356e738"
-  integrity sha512-V50EwcYGruV5rUZ9F4aNsrytGdKcXKALjEtQXIOBfhVoZU9VAqZNIoGQ3TMiooVqFAbR1w15T+f+8gkzoFzawg==
+troika-three-text@~0.54.0:
+  version "0.54.0"
+  resolved "https://registry.yarnpkg.com/troika-three-text/-/troika-three-text-0.54.0.tgz#dd6720a611b6bb4dc615e8bbeee3fd65dc556ee9"
+  integrity sha512-QaVQcG3VOflkjIznBmRWEMmksac/6dW3BxWtypS0fkjB0TmeZuI8BJfz4927/5bEjZIvIhESeMRLtt6X4CXMMw==
   dependencies:
     bidi-js "^1.0.2"
-    troika-three-utils "^0.52.4"
-    troika-worker-utils "^0.52.0"
+    troika-three-utils "^0.54.0"
+    troika-worker-utils "^0.54.0"
     webgl-sdf-generator "1.1.1"
 
-troika-three-utils@^0.52.4:
-  version "0.52.4"
-  resolved "https://registry.yarnpkg.com/troika-three-utils/-/troika-three-utils-0.52.4.tgz#9292019e93cab97582af1cf491c4c895e5c03b66"
-  integrity sha512-NORAStSVa/BDiG52Mfudk4j1FG4jC4ILutB3foPnfGbOeIs9+G5vZLa0pnmnaftZUGm4UwSoqEpWdqvC7zms3A==
+troika-three-utils@^0.54.0:
+  version "0.54.0"
+  resolved "https://registry.yarnpkg.com/troika-three-utils/-/troika-three-utils-0.54.0.tgz#d4edf97dcbe85708a80e6e2b7ae009ac2cc8ca9d"
+  integrity sha512-J+QMbn6axRJbTW7UjLD5Xs7YAjsjeda2FKB/dwURSokKT593mu5FjsBGtfAtVDPy4+A9K62RDfkx9QncY2wdGg==
 
-troika-worker-utils@^0.52.0:
-  version "0.52.0"
-  resolved "https://registry.yarnpkg.com/troika-worker-utils/-/troika-worker-utils-0.52.0.tgz#ba5525fc444345006ebab0bc9cabdd66f1561e66"
-  integrity sha512-W1CpvTHykaPH5brv5VHLfQo9D1OYuo0cSBEUQFFT/nBUzM8iD6Lq2/tgG/f1OelbAS1WtaTPQzE5uM49egnngw==
+troika-worker-utils@^0.54.0:
+  version "0.54.0"
+  resolved "https://registry.yarnpkg.com/troika-worker-utils/-/troika-worker-utils-0.54.0.tgz#5285c516513be1a990d167c11699b871cf390abf"
+  integrity sha512-J80blFJpQmM2dH9saOYBzVSnygf7k/R2+wKq496RA7unD6pH8Hnm/3dHuxvalOEoyqXsPvQAqrohNlEdvGn7Ew==
 
 ts-api-utils@^2.1.0:
   version "2.1.0"
