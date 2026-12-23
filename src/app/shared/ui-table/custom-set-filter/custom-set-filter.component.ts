@@ -1,117 +1,149 @@
-// my-custom-set-filter.component.ts
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { IFilterAngularComp } from 'ag-grid-angular';
-import { IFilterParams, IDoesFilterPassParams } from 'ag-grid-community';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatListModule } from '@angular/material/list';
+import { IFilterAngularComp } from 'ag-grid-angular';
+import { IDoesFilterPassParams, IFilterParams } from 'ag-grid-community';
+
+export type SetFilterModel = string[];
 
 @Component({
   selector: 'sms-custom-set-filter',
-  imports: [MatCheckboxModule, MatListModule],
+  imports: [MatButtonModule, MatCheckboxModule, MatListModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- <div class="custom-filter-container"> -->
-    <mat-list class="custom-set-filter-container">
-      @for (value of sortedUniqueValues; track value) {
-        <!-- <div class="custom-filter-item"> -->
-        <mat-list-item [class.selected-option]="selectedValues.has(value)">
-          <mat-checkbox
-            [id]="value"
-            [checked]="selectedValues.has(value)"
-            (change)="onCheckboxChange(value, $event.checked)"
-          />
-          <label [for]="value">{{ value }}</label>
-          <!-- </div> -->
-        </mat-list-item>
-      }
-      <!-- </div> -->
-    </mat-list>
+    <div class="flex flex-col overflow-hidden">
+      <div class="p-2">
+        <input
+          type="search"
+          class="w-full px-2 py-1 text-sm sms-border rounded"
+          placeholder="Search..."
+          aria-label="Filter options"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+      <mat-list class="custom-set-filter-container">
+        @for (value of filteredValues(); track value) {
+          <mat-list-item [class.selected-option]="selectedValues().has(value)">
+            <mat-checkbox
+              [checked]="selectedValues().has(value)"
+              (change)="onCheckboxChange(value, $event.checked)"
+            >
+              {{ value }}
+            </mat-checkbox>
+          </mat-list-item>
+        }
+      </mat-list>
+      <div class="flex flex-row justify-end m-2">
+        <button mat-flat-button type="button" (click)="resetFilter()">
+          Clear
+        </button>
+      </div>
+    </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './custom-set-filter.component.scss',
 })
 export class CustomSetFilterComponent implements IFilterAngularComp {
   private params!: IFilterParams;
-  uniqueValues: Set<string> = new Set();
-  sortedUniqueValues: string[] = []; // New property to hold the sorted array
-  selectedValues: Set<string> = new Set();
+  private readonly uniqueValues = signal<Set<string>>(new Set());
+  private readonly _sortedUniqueValues = signal<string[]>([]);
+
+  readonly searchQuery = signal('');
+  readonly selectedValues = signal<Set<string>>(new Set());
+
+  readonly filteredValues = computed(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    const values = this._sortedUniqueValues();
+    return query
+      ? values.filter((value) => value.toLowerCase().includes(query))
+      : values;
+  });
+
+  get sortedUniqueValues(): string[] {
+    return this._sortedUniqueValues();
+  }
 
   agInit(params: IFilterParams): void {
     this.params = params;
-    // You can pass predefined options via filterParams in colDef
-    if (params.colDef?.filterParams && params.colDef.filterParams.options) {
-      this.uniqueValues = new Set(params.colDef.filterParams.options);
-      this.sortedUniqueValues = Array.from(this.uniqueValues).sort((a, b) => {
-        // Basic string comparison for ascending order
-        return a.localeCompare(b);
-      });
-    } else {
-      // Fallback: Infer options from grid data if not provided (more complex for large datasets)
-      // For a more robust solution, always provide predefined options via filterParams.
-      console.warn(
-        'Predefined options not provided. Consider passing them via filterParams.',
+    const options = params.colDef?.filterParams?.options as
+      | string[]
+      | undefined;
+
+    if (options) {
+      const unique = new Set(options);
+      this.uniqueValues.set(unique);
+      this._sortedUniqueValues.set(
+        Array.from(unique).sort((a, b) => a.localeCompare(b)),
       );
-      // Example of inferring (only for small datasets, can be slow):
+      this.selectedValues.set(new Set());
+    } else {
       this.extractUniqueValues(params);
     }
   }
 
   isFilterActive(): boolean {
-    return (
-      this.selectedValues.size > 0 &&
-      this.selectedValues.size !== this.uniqueValues.size
-    );
+    const selectedSize = this.selectedValues().size;
+    return selectedSize > 0 && selectedSize !== this.uniqueValues().size;
   }
 
   doesFilterPass(params: IDoesFilterPassParams): boolean {
-    // Get the value of the column for the current row
-    // const field = this.params.colDef.field;
-    // const cellValue = params.data[field];
     const cellValue = this.params.getValue(params.node, this.params.colDef);
-    return this.selectedValues.has(String(cellValue));
+    return this.selectedValues().has(String(cellValue));
   }
 
-  getModel(): any {
-    return this.selectedValues.size > 0
-      ? Array.from(this.selectedValues)
-      : null;
+  getModel(): SetFilterModel | null {
+    const selected = this.selectedValues();
+    return selected.size > 0 ? Array.from(selected) : null;
   }
 
-  setModel(model: any): void {
-    if (model) {
-      this.selectedValues = new Set(model);
+  setModel(model: SetFilterModel | null): void {
+    this.selectedValues.set(Array.isArray(model) ? new Set(model) : new Set());
+  }
+
+  onSearchInput(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.searchQuery.set(target?.value ?? '');
+  }
+
+  onCheckboxChange(value: string, isChecked: boolean): void {
+    const next = new Set(this.selectedValues());
+    if (isChecked) {
+      next.add(value);
     } else {
-      this.selectedValues.clear();
+      next.delete(value);
     }
+    this.selectedValues.set(next);
+    this.params.filterChangedCallback();
+  }
+
+  resetFilter(): void {
+    this.selectedValues.set(new Set());
+    this.searchQuery.set('');
+    this.params.filterChangedCallback();
   }
 
   private extractUniqueValues(params: IFilterParams): void {
-    // const field = params.colDef.field;
+    const unique = new Set<string>();
     params.api.forEachNode((node) => {
       const value = node.data
         ? params.getValue(node, params.colDef)
         : undefined;
       if (value !== undefined && value !== null) {
-        this.uniqueValues.add(String(value));
+        unique.add(String(value));
       }
     });
 
-    // Convert Set to Array and sort it
-    this.sortedUniqueValues = Array.from(this.uniqueValues).sort((a, b) => {
-      // Basic string comparison for ascending order
-      return a.localeCompare(b);
-    });
-    // Initially, select all unique values to show all data
-    this.selectedValues = new Set(this.uniqueValues);
-  }
-
-  onCheckboxChange(value: string, isChecked: boolean): void {
-    if (isChecked) {
-      this.selectedValues.add(value);
-    } else {
-      this.selectedValues.delete(value);
-    }
-    // Notify ag-Grid that the filter state has changed
-    this.params.filterChangedCallback();
+    this.uniqueValues.set(unique);
+    this._sortedUniqueValues.set(
+      Array.from(unique).sort((a, b) => a.localeCompare(b)),
+    );
+    this.selectedValues.set(new Set());
   }
 }

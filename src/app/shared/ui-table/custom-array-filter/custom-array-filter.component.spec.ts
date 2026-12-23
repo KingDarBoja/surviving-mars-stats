@@ -18,7 +18,7 @@ function createFilterParams(options: string[], operation?: 'AND' | 'OR') {
 }
 
 describe('CustomArrayFilterComponent', () => {
-  it('should support case-insensitive AND matching', () => {
+  it('should filter options by search query and support case-insensitive AND matching', () => {
     const component = new CustomArrayFilterComponent();
     const { params, filterChangedCallback } = createFilterParams(
       ['Cloning', 'Service Bots', 'Hive Mind'],
@@ -26,6 +26,9 @@ describe('CustomArrayFilterComponent', () => {
     );
 
     component.agInit(params);
+    component.searchQuery.set('bot');
+    expect(component.filteredOptions()).toEqual(['Service Bots']);
+
     component.onCheckboxChange('Cloning', true);
     component.onCheckboxChange('Service Bots', true);
     component.applyFilter();
@@ -69,6 +72,7 @@ describe('CustomArrayFilterComponent', () => {
     component.resetFilter();
     expect(component.isFilterActive()).toBe(false);
     expect(component.getModel()).toBeNull();
+    expect(component.searchQuery()).toBe('');
     expect(filterChangedCallback).toHaveBeenCalledTimes(1);
   });
 });

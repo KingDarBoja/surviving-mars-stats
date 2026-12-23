@@ -223,7 +223,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Potential duplicate subscriptions if `gridReady` fires again or leaked listeners across component lifecycles.
 - **Recommended Fix**: Use `takeUntilDestroyed()` (or `toSignal` / async pipe).
 
-#### M-04: Custom AG Grid Filter Logic & Usability Issues
+#### M-04: Custom AG Grid Filter Logic & Usability Issues — **RESOLVED (Phase 3 Step 3.3)**
+
+- **Status**: ✅ Resolved. Both `CustomSetFilterComponent` and `CustomArrayFilterComponent` were upgraded to `ChangeDetectionStrategy.OnPush` with Angular signals, search input boxes, accessible `<mat-checkbox>{{ label }}</mat-checkbox>` labels, unified Clear/Reset controls, explicit filter model types (`SetFilterModel`, `ArrayFilterModel`), and optional chaining on `filterParams?.operation`.
 
 - **Files**:
   - `src/app/shared/ui-table/custom-set-filter/custom-set-filter.component.ts` (lines 17–24, 38–56, 58–63)

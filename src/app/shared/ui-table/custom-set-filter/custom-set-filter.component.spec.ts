@@ -17,7 +17,7 @@ function createFilterParams(options: string[]) {
 }
 
 describe('CustomSetFilterComponent', () => {
-  it('should sort predefined options on agInit', () => {
+  it('should sort predefined options and filter them by search query', () => {
     const component = new CustomSetFilterComponent();
     const { params } = createFilterParams(['Steep', 'Mountainous', 'Rough']);
 
@@ -29,9 +29,12 @@ describe('CustomSetFilterComponent', () => {
       'Steep',
     ]);
     expect(component.isFilterActive()).toBe(false);
+
+    component.searchQuery.set('moun');
+    expect(component.filteredValues()).toEqual(['Mountainous']);
   });
 
-  it('should toggle values, filter rows, and notify AG Grid', () => {
+  it('should toggle values, filter rows, clear, and notify AG Grid', () => {
     const component = new CustomSetFilterComponent();
     const { params, filterChangedCallback } = createFilterParams([
       'Steep',
@@ -57,7 +60,9 @@ describe('CustomSetFilterComponent', () => {
     expect(component.getModel()).toEqual(['Steep']);
     component.setModel(['Rough']);
     expect(component.getModel()).toEqual(['Rough']);
-    component.setModel(null);
+    component.resetFilter();
     expect(component.getModel()).toBeNull();
+    expect(component.searchQuery()).toBe('');
+    expect(filterChangedCallback).toHaveBeenCalledTimes(2);
   });
 });

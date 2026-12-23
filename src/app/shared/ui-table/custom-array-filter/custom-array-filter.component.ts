@@ -1,188 +1,182 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { MatCheckboxModule } from '@angular/material/checkbox';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
 import { ScrollingModule } from '@angular/cdk/scrolling';
-import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatListModule } from '@angular/material/list';
 import { IFilterAngularComp } from 'ag-grid-angular';
-import { IFilterParams, IDoesFilterPassParams } from 'ag-grid-community';
+import { IDoesFilterPassParams, IFilterParams } from 'ag-grid-community';
+
+export type ArrayFilterModel = {
+  value: string[];
+};
 
 @Component({
   selector: 'sms-custom-array-filter',
   imports: [MatButtonModule, MatCheckboxModule, MatListModule, ScrollingModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-col overflow-hidden">
+      <div class="p-2">
+        <input
+          type="search"
+          class="w-full px-2 py-1 text-sm sms-border rounded"
+          placeholder="Search..."
+          aria-label="Filter options"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
       <mat-list class="custom-array-filter-container" cdkScrollable>
-        @for (option of predefinedOptions; track option) {
-          <!-- <div class="custom-filter-item"> -->
+        @for (option of filteredOptions(); track option) {
           <mat-list-item
-            [class.selected-option]="selectedOptions.includes(option)"
+            [class.selected-option]="selectedOptions().includes(option)"
           >
             <mat-checkbox
-              [id]="option"
               [value]="option"
-              [checked]="selectedOptions.includes(option)"
+              [checked]="selectedOptions().includes(option)"
               (change)="onCheckboxChange(option, $event.checked)"
-            />
-            <label [for]="option">{{ option }}</label>
-            <!-- </div> -->
+            >
+              {{ option }}
+            </mat-checkbox>
           </mat-list-item>
         }
-        <!-- </div> -->
       </mat-list>
       <div class="flex flex-row gap-4 m-2 justify-between">
-        <button mat-flat-button (click)="resetFilter()">Reset</button>
-        <button mat-flat-button (click)="applyFilter()">Apply</button>
+        <button mat-flat-button type="button" (click)="resetFilter()">
+          Reset
+        </button>
+        <button mat-flat-button type="button" (click)="applyFilter()">
+          Apply
+        </button>
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .custom-array-filter-container {
         max-height: 240px;
         overflow-y: auto;
-        // border: 1px solid #e0e0e0;
       }
-
-      // .selected-option {
-      //   background-color: #ffe6d7;
-      // }
     `,
   ],
 })
 export class CustomArrayFilterComponent implements IFilterAngularComp {
   private params!: IFilterParams;
-  predefinedOptions: string[] = []; // This will hold your unique tags
-  selectedOptions: string[] = [];
+
+  readonly predefinedOptions = signal<string[]>([]);
+  readonly selectedOptions = signal<string[]>([]);
+  readonly searchQuery = signal('');
+
+  readonly filteredOptions = computed(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    const options = this.predefinedOptions();
+    return query
+      ? options.filter((option) => option.toLowerCase().includes(query))
+      : options;
+  });
 
   agInit(params: IFilterParams): void {
     this.params = params;
-    // You can pass predefined options via filterParams in colDef
-    if (params.colDef?.filterParams && params.colDef.filterParams.options) {
-      this.predefinedOptions = params.colDef.filterParams.options as string[];
+    const options = params.colDef?.filterParams?.options as
+      | string[]
+      | undefined;
+
+    if (options) {
+      this.predefinedOptions.set(options);
     } else {
-      // Fallback: Infer options from grid data if not provided (more complex for large datasets)
-      // For a more robust solution, always provide predefined options via filterParams.
-      console.warn(
-        'Predefined options not provided. Consider passing them via filterParams.',
-      );
-      // Example of inferring (only for small datasets, can be slow):
-      this.inferPredefinedOptions(this.params);
+      this.inferPredefinedOptions(params);
     }
   }
 
   isFilterActive(): boolean {
-    return this.selectedOptions.length > 0;
+    return this.selectedOptions().length > 0;
   }
 
   doesFilterPass(params: IDoesFilterPassParams): boolean {
-    if (this.selectedOptions.length === 0) {
-      return true; // No filter selected, all rows pass
+    const selected = this.selectedOptions();
+    if (selected.length === 0) {
+      return true;
     }
 
-    const cellValue: string[] = this.params.getValue(
-      params.node,
-      this.params.colDef,
-    );
-
+    const cellValue = this.params.getValue(params.node, this.params.colDef);
     if (!Array.isArray(cellValue)) {
-      console.warn(
-        `Value for column '${this.params.colDef.field}' is not an array:`,
-        cellValue,
+      return false;
+    }
+
+    const operation = this.params.colDef?.filterParams?.operation as
+      | 'AND'
+      | 'OR'
+      | undefined;
+
+    if (operation === 'AND') {
+      return selected.every((selectedTag) =>
+        cellValue.some(
+          (item) => String(item).toLowerCase() === selectedTag.toLowerCase(),
+        ),
       );
-      return false; // Or true, depending on how you want to handle non-array values
     }
 
-    switch (this.params.colDef.filterParams.operation) {
-      case 'AND':
-        /* Check if the row's array contains EVERY of the selected filter options. */
-        return this.selectedOptions.every((selectedTag) =>
-          cellValue.some(
-            (item) => String(item).toLowerCase() === selectedTag.toLowerCase(),
-          ),
-        );
-
-      default:
-        /* Check if the row's array contains AT LEAST ONE of the selected filter options. */
-        return this.selectedOptions.some((selectedTag) =>
-          cellValue.some(
-            (item) => String(item).toLowerCase() === selectedTag.toLowerCase(),
-          ),
-        );
-    }
+    return selected.some((selectedTag) =>
+      cellValue.some(
+        (item) => String(item).toLowerCase() === selectedTag.toLowerCase(),
+      ),
+    );
   }
 
-  getModel(): any {
-    if (this.isFilterActive()) {
-      return { value: this.selectedOptions };
-    }
-    return null;
+  getModel(): ArrayFilterModel | null {
+    return this.isFilterActive() ? { value: this.selectedOptions() } : null;
   }
 
-  setModel(model: any): void {
+  setModel(model: ArrayFilterModel | null): void {
     if (model && Array.isArray(model.value)) {
-      this.selectedOptions = model.value;
+      this.selectedOptions.set([...model.value]);
     } else {
-      this.selectedOptions = [];
+      this.selectedOptions.set([]);
     }
-    // No need to call filterChangedCallback here, AG-Grid will trigger filter after setModel
+  }
+
+  onSearchInput(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.searchQuery.set(target?.value ?? '');
   }
 
   onCheckboxChange(option: string, checked: boolean): void {
+    const current = this.selectedOptions();
     if (checked) {
-      this.selectedOptions.push(option);
+      if (!current.includes(option)) {
+        this.selectedOptions.set([...current, option]);
+      }
     } else {
-      this.selectedOptions = this.selectedOptions.filter(
-        (item) => item !== option,
-      );
+      this.selectedOptions.set(current.filter((item) => item !== option));
     }
-    // Note: We are not calling filterChangedCallback() directly here.
-    // Instead, we call it on 'Apply' or 'Reset' for a better user experience,
-    // as continuous filtering on every checkbox toggle can be slow for large grids.
-    // If you prefer instant filtering, uncomment the line below:
-    // this.params.filterChangedCallback();
   }
 
   applyFilter(): void {
-    this.params.filterChangedCallback(); // Trigger filter application
+    this.params.filterChangedCallback();
   }
 
   resetFilter(): void {
-    this.selectedOptions = [];
-    this.params.filterChangedCallback(); // Trigger filter application
+    this.selectedOptions.set([]);
+    this.searchQuery.set('');
+    this.params.filterChangedCallback();
   }
 
-  // Optional: Function to infer predefined options from existing data
-  // Use with caution for large datasets as it might be performance-intensive.
   private inferPredefinedOptions(params: IFilterParams): void {
     const allTags = new Set<string>();
-
     params.api.forEachNode((node) => {
-      const cellValue: string[] = node.data
+      const cellValue = node.data
         ? params.getValue(node, params.colDef)
         : undefined;
-
       if (Array.isArray(cellValue)) {
         cellValue.forEach((tag) => allTags.add(String(tag).toLowerCase()));
       }
     });
-
-    this.predefinedOptions = Array.from(allTags).sort();
-
-    // rowData.forEach(row => {
-    //   const cellValue: string[] = this.params.getValue(params.node, this.params.colDef)
-
-    //   const cellValue: string[] = this.params.colDef.valueGetter
-    //     ? this.params.colDef.valueGetter({
-    //         data: row, node: null, colDef: this.params.colDef, column: this.params.column,
-    //         api: this.params.api, columnApi: this.params.columnApi, context: this.params.context
-    //       })
-    //     : row[this.params.colDef.field!];
-    //   if (Array.isArray(cellValue)) {
-    //     cellValue.forEach(tag => allTags.add(String(tag).toLowerCase()));
-    //   }
-    // });
-    // this.predefinedOptions = Array.from(allTags).sort();
+    this.predefinedOptions.set(Array.from(allTags).sort());
   }
 }
