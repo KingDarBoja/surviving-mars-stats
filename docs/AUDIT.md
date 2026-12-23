@@ -593,8 +593,10 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
   - Confirm Node `>=24.15.0` locally (`v24.19.0`) and in `.github/workflows/deploy.yml`, and update `package.json` `engines.node` to `">=24.15.0"`.
   - Delete the leftover `migrations.json` file from the repository root (**L-02**).
   - Reorder roadmap so Platform & Dependency Migration executes as **Phase 0** ahead of Phase 1.
-- [ ] **Step 0.2 — Hop Nx `21.4.0 → 22`**:
-  - `npx nx migrate 22` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `build:production`.
+- [x] **Step 0.2 — Hop Nx `21.4.0 → 22`**:
+  - Migrated to `nx@22.7.9`, `@angular/*@21.2.9`, `typescript@5.9.3`, `@swc/core@1.16.32`, `@swc-node/register@1.12.1`, `@swc/helpers@0.5.24`, `angular-eslint@21.4.0`, `typescript-eslint@8.77.0`, `jest-preset-angular@16.0.0`, `zone.js@0.16.4`.
+  - Applied Nx/Angular migrations (`jest.config.ts`, `tsconfig.json`, `tsconfig.spec.json`, `nx.json`, `project.json`, `.gitignore`, `.prettierignore`). Verified `lint` (0 errors, 7 warnings) and `build:production` (2.46 MB initial).
+  - Note: `@angular/platform-browser-dynamic@21.2.9` emitted a deprecation warning (consider removing unused dependency later).
 - [ ] **Step 0.3 — Hop Nx `22 → 23`**:
   - `npx nx migrate 23` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `build:production`.
 - [ ] **Step 0.4 — Hop Nx `23 → 24.1.1` & Angular `22.3.x`**:
@@ -621,7 +623,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 ### Phase 0 — Platform & Dependency Migration (First Priority)
 
 - [x] **0.1** Pre-flight: reorder roadmap, remove root `migrations.json`, set `engines.node` to `>=24.15.0`
-- [ ] **0.2** Hop Nx `21.4.0 → 22` and run Nx migrations
+- [x] **0.2** Hop Nx `21.4.0 → 22` (`nx@22.7.9`, `@angular/*@21.2.9`, `typescript@5.9.3`) and run Nx migrations
 - [ ] **0.3** Hop Nx `22 → 23` and run Nx migrations
 - [ ] **0.4** Hop Nx `23 → 24.1.1`, Angular `22.3.x`, Material `22.3.5`, CLI/Build `22.3.2`, TypeScript `~6.0.3`, SWC, `angular-cli-ghpages` `^3.1.2`
 - [ ] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
