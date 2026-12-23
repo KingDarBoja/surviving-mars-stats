@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectChange, MatSelectModule } from '@angular/material/select';
@@ -298,6 +298,7 @@ type LandingLocationColDef =
       (rowSelected)="locationSelected($event)"
     />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .bt-list {

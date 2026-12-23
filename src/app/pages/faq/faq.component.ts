@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   standalone: true,
   imports: [],
   selector: 'sms-faq',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: 'faq.component.html',
 })
 

@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { beforeRender, extend, is, NgtArgs, NgtVector3 } from 'angular-three';
 import { gltfResource } from 'angular-three-soba/loaders';
 import { Group, IcosahedronGeometry, Mesh, MeshStandardMaterial, MeshStandardMaterialParameters } from 'three';
@@ -17,6 +17,7 @@ extend({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [NgtArgs],
   selector: 'sms-phobos',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
   <ngt-group #phobosOrbitGroup>
     <ngt-mesh #phobosMesh [position]="phobosPosition">

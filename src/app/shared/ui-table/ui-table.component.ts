@@ -1,4 +1,4 @@
-import { Component, effect, input, output } from '@angular/core';
+import { Component, effect, input, output, ChangeDetectionStrategy } from '@angular/core';
 
 import { AgGridAngular } from 'ag-grid-angular'; // Angular Data Grid Component
 import {
@@ -24,6 +24,7 @@ export type { ColDef, ColGroupDef } from 'ag-grid-community';
   standalone: true,
   imports: [AgGridAngular],
   selector: 'sms-ui-table',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ag-grid-angular
       style="width: 100%; height: 550px"

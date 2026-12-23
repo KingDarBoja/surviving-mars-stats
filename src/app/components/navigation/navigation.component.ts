@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
@@ -24,6 +24,7 @@ enum LogoUrl {
   ],
   selector: 'sms-navigation-bar',
   templateUrl: 'navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       #nav-logo {

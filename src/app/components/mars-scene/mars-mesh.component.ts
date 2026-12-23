@@ -4,6 +4,7 @@ import {
   ElementRef,
   input,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   beforeRender,
@@ -36,6 +37,7 @@ extend({ Mesh, SphereGeometry, MeshStandardMaterial, ShaderMaterial });
   imports: [NgtArgs],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <!-- This mesh allows shadows from the directional light. -->
     <ngt-mesh [position]="[0, 0, 0]" receiveShadow>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgtCameraParameters, NgtVector3 } from 'angular-three';
 import { NgtCanvas } from 'angular-three/dom';
 
@@ -25,6 +25,7 @@ import { MarsScene } from '../mars-scene/mars-scene.component';
       <sms-landing-location-table />
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       #canvas-container {

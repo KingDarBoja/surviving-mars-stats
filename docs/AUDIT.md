@@ -597,8 +597,11 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
   - Migrated to `nx@22.7.9`, `@angular/*@21.2.9`, `typescript@5.9.3`, `@swc/core@1.16.32`, `@swc-node/register@1.12.1`, `@swc/helpers@0.5.24`, `angular-eslint@21.4.0`, `typescript-eslint@8.77.0`, `jest-preset-angular@16.0.0`, `zone.js@0.16.4`.
   - Applied Nx/Angular migrations (`jest.config.ts`, `tsconfig.json`, `tsconfig.spec.json`, `nx.json`, `project.json`, `.gitignore`, `.prettierignore`). Verified `lint` (0 errors, 7 warnings) and `build:production` (2.46 MB initial).
   - Note: `@angular/platform-browser-dynamic@21.2.9` emitted a deprecation warning (consider removing unused dependency later).
-- [ ] **Step 0.3 — Hop Nx `22 → 23`**:
-  - `npx nx migrate 23` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `build:production`.
+- [x] **Step 0.3 — Hop Nx `22 → 23`**:
+  - Migrated to `nx@23.3.3`, `@angular/*@22.1.8`, `@angular/cli`/`build@22.1.9`, `typescript@6.0.3`, `angular-eslint@22.9.0`, `jest@30.3.0`, `jest-preset-angular@17.0.3`, `ts-jest@29.4.9`.
+  - Applied 43 Nx/Angular migrations (including `ChangeDetectionStrategy.Eager`, `withXhr`, TS6 `rootDir` & `ignoreDeprecations`).
+  - Deduped stale `@typescript-eslint/*@8.37.0` entries in `yarn.lock` to `8.77.0` (fixed `@angular-eslint/contextual-lifecycle` crash), converted lint target to inferred (`@nx/eslint:convert-to-inferred`), removed deprecated `@nx/angular/tailwind` from `tailwind.config.js`, and temporarily set `@angular-eslint/prefer-on-push-component-change-detection` to `'warn'` in `eslint.config.mjs` (tracked for Phase 3 **M-06**).
+  - Verified `lint` (`0 errors, 22 warnings`) and `build:production` (`2.49 MB` initial, 4.9s).
 - [ ] **Step 0.4 — Hop Nx `23 → 24.1.1` & Angular `22.3.x`**:
   - `npx nx migrate 24.1.1` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` (confirm `@angular/*` reaches `22.3.4`, `@angular/material`/`cdk` `22.3.5`, `@angular/cli`/`build` `22.3.2`, `typescript` `~6.0.3`, `@swc/core` `^1.16.32`, `@swc-node/register` `^1.12.1`, `@swc/helpers` `~0.5.24`, `angular-eslint` `^22.9.0`, and `jest-preset-angular` `17.0.3`).
   - Upgrade `angular-cli-ghpages` to `^3.1.2`, modernize `tsconfig.spec.json` if required by TypeScript 6.0, and check Material 22 Sass APIs.
@@ -624,7 +627,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 - [x] **0.1** Pre-flight: reorder roadmap, remove root `migrations.json`, set `engines.node` to `>=24.15.0`
 - [x] **0.2** Hop Nx `21.4.0 → 22` (`nx@22.7.9`, `@angular/*@21.2.9`, `typescript@5.9.3`) and run Nx migrations
-- [ ] **0.3** Hop Nx `22 → 23` and run Nx migrations
+- [x] **0.3** Hop Nx `22 → 23` (`nx@23.3.3`, `@angular/*@22.1.8`, `typescript@6.0.3`) and run Nx migrations
 - [ ] **0.4** Hop Nx `23 → 24.1.1`, Angular `22.3.x`, Material `22.3.5`, CLI/Build `22.3.2`, TypeScript `~6.0.3`, SWC, `angular-cli-ghpages` `^3.1.2`
 - [ ] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
 - [ ] **0.6** Upgrade AG Grid (`ag-grid-angular` + explicit `ag-grid-community` `^37.0.0`), Jest `30.5.x` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint / `angular-eslint` `^22.9.0`, Prettier

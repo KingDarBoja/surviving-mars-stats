@@ -3,6 +3,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ElementRef,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 import { beforeRender, extend, NgtArgs, NgtVector3 } from 'angular-three';
@@ -46,6 +47,7 @@ extend({
     PhobosComponent,
     DeimosComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngt-color attach="background" *args="sceneColorArgs" />
 

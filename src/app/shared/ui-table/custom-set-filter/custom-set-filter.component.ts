@@ -1,5 +1,5 @@
 // my-custom-set-filter.component.ts
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IFilterAngularComp } from 'ag-grid-angular';
 import { IFilterParams, IDoesFilterPassParams } from 'ag-grid-community';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -27,6 +27,7 @@ import { MatListModule } from '@angular/material/list';
       <!-- </div> -->
     </mat-list>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './custom-set-filter.component.scss',
 })
 export class CustomSetFilterComponent implements IFilterAngularComp {

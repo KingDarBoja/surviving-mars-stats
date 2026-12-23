@@ -4,6 +4,7 @@ import {
   ElementRef,
   input,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { beforeRender, extend, NgtArgs, NgtVector3 } from 'angular-three';
 
@@ -26,6 +27,7 @@ extend({ Mesh, SphereGeometry, ShaderMaterial });
   imports: [NgtArgs],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngt-mesh #mesh [position]="position()">
       <ngt-sphere-geometry *args="geometryArgs" />

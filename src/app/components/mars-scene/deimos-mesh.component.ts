@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { beforeRender, extend, is, NgtArgs, NgtVector3 } from 'angular-three';
 import { Group, Mesh, MeshStandardMaterial, MeshStandardMaterialParameters, SphereGeometry } from 'three';
 import { GLTF } from 'three-stdlib';
@@ -17,6 +17,7 @@ extend({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [NgtArgs],
   selector: 'sms-deimos',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngt-group #deimosOrbitGroup>
       <ngt-mesh #deimosMesh [position]="deimosPosition">

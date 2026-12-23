@@ -6,7 +6,7 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
 import { provideNgtRenderer } from 'angular-three/dom';
 import { lastValueFrom, tap } from 'rxjs';
@@ -37,7 +37,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideNgtRenderer(),
     provideAppInitializer(() => {
       const iconRegistry = inject(MatIconRegistry);

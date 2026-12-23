@@ -7,7 +7,12 @@
     "lib": ["dom", "ES2021.String", "es2022"],
     "paths": {},
     "skipLibCheck": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
