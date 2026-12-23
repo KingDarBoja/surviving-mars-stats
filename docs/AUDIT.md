@@ -274,7 +274,7 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
   - `navigation.component.ts` compares `event.url === '/relaunched'`, which misses URLs with query parameters/fragments or redirects; `event.urlAfterRedirects` (path-only) is safer.
   - `navigation.component.ts` calls `localStorage.getItem`/`setItem` without `try/catch` and casts the stored value with `as Theme` without validation.
   - `navigation.component.html` omits the light/dark theme toggle from the mobile `<mat-menu>`, and places `routerLink="./"` directly on an `<img>` instead of wrapping it in an `<a>` element (not keyboard focusable).
-  - `faq.component.html` uses `target="_blank"` without `rel="noopener noreferrer"` on external links.
+  - ~~`faq.component.html` uses `target="_blank"` without `rel="noopener noreferrer"` on external links.~~ **✅ Fixed in Phase 1** (`rel="noopener noreferrer"` added to both anchors).
 - **Impact**: Dead route config, broken mobile theme switching, keyboard/accessibility barriers, potential exceptions in privacy-restricted browser modes, and reverse-tabnabbing lint/security gap on older browsers.
 - **Recommended Fix**: Remove the duplicate route, match `urlAfterRedirects` pathname, validate `localStorage` access with `try/catch`, wrap the logo in `<a>`, add theme toggle to the mobile menu, and add `rel="noopener noreferrer"`.
 
@@ -651,7 +651,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Add GitHub Pages SPA fallback (`withHashLocation()` in `app.config.ts`) (**C-03**).
 - [x] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
 - [x] Display `rare_metals` in the details panel (**M-01**).
-- [ ] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).
+- [x] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).
 
 ### Phase 2 — Performance, Type Safety & CI (P1)
 
