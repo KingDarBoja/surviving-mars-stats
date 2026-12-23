@@ -43,10 +43,10 @@
 | Dimension | Initial Rating | Post-Remediation Rating | Notes |
 | :--- | :---: | :---: | :--- |
 | **Correctness & Data Integrity** | Poor | **Good** | All `C-02`–`C-05`, `M-01` defects fixed; 45/45 maps & 0 unknown CSV entries |
-| **Testing & Quality Gates** | Critical | **Good** | **9/9 Jest suites (28/28 tests)** + updated Playwright spec + PR CI workflow |
+| **Testing & Quality Gates** | Critical | **Good** | **11/11 Jest suites (35/35 tests)** + updated Playwright spec + PR CI workflow |
 | **Performance & Asset Footprint** | Poor | **Good** | Initial bundle **`2.91 MB` → `1.55 MB`**, CSS **`-33%`**, dead assets **`-15.75 MB`**, Web Worker CSV parsing |
 | **Type Safety & Code Quality** | Fair | **Excellent** | TS 6.0 `strict: true`, **0** TS errors, **0** ESLint errors, **0** ESLint warnings, 100% `OnPush` |
-| **3D Rendering & WebGL** | Fair | **Good** | Delta-timed, `FrontSide`, `w=1.0`, WebGL2 fallback, coordinate marker linked to table |
+| **3D Rendering & WebGL** | Fair | **Good** | Delta-timed, `FrontSide`, `w=1.0`, WebGL2 fallback, tangent 3D hex marker (`MarsHexMarkerComponent`), in-scene Map Name HUD panel (`MarsCanvasComponent`) |
 | **Accessibility & UX** | Fair | **Good** | Searchable accessible filters, mobile theme toggle, `<a>` logo, 9-locale picker, inline SVG fallback |
 | **Security & Privacy** | Good | **Excellent** | `rel="noopener noreferrer"`, no `placehold.co`, job-scoped CI permissions |
 | **CI/CD & Deployment** | Fair | **Good** | `ci.yml` PR checks, `verify` gate on `deploy.yml`, `withHashLocation()` SPA routing |
@@ -343,6 +343,7 @@ All checks executed during this audit were read-only:
 | **Post-H-02 Lazy Bundle** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass (0 budget warnings) — initial **`1.40 MB`** (`313.51 kB` transfer), lazy `vanilla` `1.53 MB` (`333.47 kB` transfer) |
 | **Post-Phase 2 Strict Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — 0 TS errors (`strict: true`), `6/6 suites, 15/15 tests` (`1.91s`), `0` lint errors, initial `1.40 MB` (`314.59 kB` transfer) + `worker` `19.79 kB` |
 | **Final Post-Phase 3 Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — **0 TS errors**, **`9/9 suites, 28/28 tests`**, **`0 errors, 0 warnings`**, initial `1.55 MB` (`1.6mb` warn budget), CSS `15.19 kB` (`-33%`) |
+| **Post-Hex Marker & In-Scene Panel Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — **0 TS errors**, **`11/11 suites, 35/35 tests`**, **`0 errors, 0 warnings`**, initial `1.55 MB` (`341.58 kB` transfer), lazy `vanilla` `1.42 MB`, CSS `16.45 kB` |
 
 ---
 
@@ -494,11 +495,11 @@ src/app/
 
 Execute the refactoring incrementally so the app stays green and deployable after every step:
 
-1. **Extract Core Services**: Move theme persistence into `core/services/theme.service.ts` (with `try/catch` and validation) and move HTTP/CSV parsing/caching out of `LandingLocationTableComponent` into `core/services/landing-location-data.service.ts`.
-2. **Build `ui/atoms/`**: Implement `stat-row`, `panel-header`, `map-preview-image`, `icon-stat`, `theme-toggle-button`, `brand-logo`, and `external-link` with `ChangeDetectionStrategy.OnPush`, signal inputs, and focused Jest unit tests.
-3. **Compose `ui/molecules/`**: Extract `stat-group` (splitting `Metals` and `Rare Metals`), `breakthrough-item`, `game-version-select`, `nav-links`, `faq-section`, and upgrade `custom-set-filter` / `custom-array-filter` with search and accessible labels.
-4. **Split `ui/organisms/`**: Decompose `LandingLocationTableComponent` into `location-summary-card`, `breakthrough-list-card`, and `ui-table`; refactor `NavigationComponent` into `navigation-bar` using shared `nav-links` and `theme-toggle-button`.
-5. **Introduce `ui/templates/` & Wire Lazy `pages/`**: Add `app-shell-template`, `content-page-template`, and `landing-explorer-template`, then connect lazy-loaded `welcome`, `vanilla`, `relaunched`, and `faq` page components in `app.routes.ts`.
+- [x] **1. Extract Core Services**: Move theme persistence into `core/services/theme.service.ts` (with `try/catch` and validation) and move HTTP/CSV parsing/caching out of `LandingLocationTableComponent` into `core/services/landing-location-data.service.ts`.
+- [x] **2. Build `ui/atoms/`**: Implement `stat-row`, `panel-header`, `map-preview-image`, `icon-stat`, `theme-toggle-button`, `brand-logo`, and `external-link` with `ChangeDetectionStrategy.OnPush`, signal inputs, and focused Jest unit tests.
+- [x] **3. Compose `ui/molecules/`**: Extract `stat-group` (splitting `Metals` and `Rare Metals`), `breakthrough-item`, `game-version-select`, `nav-links`, `faq-section`, and upgrade `custom-set-filter` / `custom-array-filter` with search and accessible labels.
+- [x] **4. Split `ui/organisms/`**: Decompose `LandingLocationTableComponent` into `location-summary-card`, `breakthrough-list-card`, and `ui-table`; refactor `NavigationComponent` into `navigation-bar` using shared `nav-links` and `theme-toggle-button`.
+- [x] **5. Introduce `ui/templates/` & Wire Lazy `pages/`**: Add `app-shell-template`, `content-page-template`, and `landing-explorer-template`, then connect lazy-loaded `welcome`, `vanilla`, `relaunched`, and `faq` page components in `app.routes.ts`.
 
 ---
 
@@ -625,7 +626,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 ## 7. Prioritized Remediation Roadmap
 
-### Phase 0 — Platform & Dependency Migration (First Priority)
+### ✅ Phase 0 — Platform & Dependency Migration (First Priority) — Completed
 
 - [x] **0.1** Pre-flight: reorder roadmap, remove root `migrations.json`, set `engines.node` to `>=24.15.0`
 - [x] **0.2** Hop Nx `21.4.0 → 22` (`nx@22.7.9`, `@angular/*@21.2.9`, `typescript@5.9.3`) and run Nx migrations
@@ -634,7 +635,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
 - [x] **0.6** Upgrade AG Grid (`ag-grid-angular` + explicit `ag-grid-community` `^37.0.0`), Jest `30.5.x` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint `^10.17.0` / `angular-eslint` `^22.9.0`, Prettier
 
-### Phase 1 — Correctness & Stability (P0)
+### ✅ Phase 1 — Correctness & Stability (P0) — Completed
 
 - [x] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
 - [x] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
@@ -644,7 +645,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Display `rare_metals` in the details panel (**M-01**).
 - [x] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).
 
-### Phase 2 — Performance, Type Safety & CI (P1)
+### ✅ Phase 2 — Performance, Type Safety & CI (P1) — Completed
 
 - [x] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
 - [x] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
@@ -652,11 +653,12 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
 - [x] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
 
-### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
+### ✅ Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2) — Completed
 
 - [x] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
 - [x] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, `w = 1.0`), and add WebGL2 fallback (**M-02**).
 - [x] Connect 3D Mars coordinate markers/camera orientation to selected AG Grid row via `LandingLocationSelectionService` (`mars-coordinates.util.ts` + specs).
+- [x] Upgrade the planet dot marker to a tangent-oriented 3D hexagonal surface marker (`MarsHexMarkerComponent`, pulsing outer hex halo, `NgtsHTML` badge) and add a collapsible in-scene Map Name HUD panel (`MarsCanvasComponent` reusing `LocationSummaryCardComponent` in compact mode).
 - [x] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clear all ESLint warnings (**L-01**).
 - [x] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
 - [x] Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
