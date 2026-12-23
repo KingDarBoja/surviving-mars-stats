@@ -184,15 +184,10 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Real null/undefined defects pass compilation silently — e.g., unguarded `.find()` results in `LocaleService`, `selectedLocation = signal<LandingLocationSchemaColumn>(undefined)`, `value = signal<number>(null)` in `ResourceIconRenderer`, and `any` models in custom filters.
 - **Recommended Fix**: Enable `"strict": true` (incrementally starting with `noImplicitAny` and `strictNullChecks`) and resolve surfaced type errors.
 
-#### H-05: Outdated Platform Baseline, Pre-Release 3D Packages & Phantom Direct Dependency (`ag-grid-community`)
+#### H-05: Outdated Platform Baseline, Pre-Release 3D Packages & Phantom Direct Dependency (`ag-grid-community`) — **RESOLVED (Phase 0)**
 
-- **File**: `package.json` (lines 25–43, 62)
-- **Evidence**:
-  - The workspace runs Angular `20.1.8` / Nx `21.4.0` (two major releases behind Angular `22.3.x` and three behind Nx `24.1.x` as of `2026-12-23`), with `angular-three`, `angular-three-soba`, and `angular-three-plugin` pinned to the pre-release tag `4.0.0-next.115` (stable `5.1.1` is available).
-  - `ag-grid-community` is directly imported in 5 source files (`ui-table.component.ts`, `ui-table.register.ts`, `icons-renderer.component.ts`, `custom-array-filter.component.ts`, `custom-set-filter.component.ts`) but is **not** declared in `package.json` `dependencies` — it resolves solely as a transitive dependency of `ag-grid-angular`.
-  - Note: Packages not directly imported in `src/` (`@monogrid/gainmap-js`, `@pmndrs/vanilla`, `camera-controls`, `hls.js`, `maath`, `meshline`, `stats-gl`, `three-custom-shader-material`, `three-mesh-bvh`, `troika-three-text`) are declared `peerDependencies` of `angular-three-soba`, and `ngxtension` is a declared `peerDependency` of `angular-three`. They should be kept aligned with those peer requirements rather than blindly removed.
-- **Impact**: Pre-release `next` builds can introduce breaking changes or regressions without stable semver guarantees. Falling behind major framework versions accumulates migration debt, and omitting `ag-grid-community` creates a version-skew risk under strict package managers (e.g., pnpm) or upgrades.
-- **Recommended Fix**: Add `ag-grid-community` explicitly to `package.json` matching `ag-grid-angular`, and execute the full **Angular 22 + Nx 24 + `angular-three` 5.1.1 + AG Grid 37** migration plan detailed in **Section 6**.
+- **Status**: ✅ Resolved across Steps `0.1–0.6` (`280dc0a`, `05d7a2c`, `3f1d63b`, `dc249b2`, `837df72`, plus Step `0.6`).
+- **Post-Migration Baseline**: Angular `22.3.4` (`Material`/`CDK` `22.3.5`, `CLI`/`Build` `22.3.2`), Nx `24.1.1`, TypeScript `~6.0.3`, stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0` (`camera-controls` held at `^2.8.0`), `ag-grid-angular` `^37.0.0` with **explicit `ag-grid-community` `^37.0.0`**, Jest `30.5.2` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint `^10.17.0` / `angular-eslint` `^22.9.0`, `angular-cli-ghpages` `^3.1.2`.
 
 #### H-06: Missing CI Quality Gates & Workflow Hardening
 
@@ -342,6 +337,8 @@ All checks executed during this audit were read-only:
 | **Existing Dist Bundle** | `dist/surviving-mars-stats/browser/` | `main-PX2DFR43.js` 2,327.3 KB, `polyfills` 33.8 KB, `index.html` 26.0 KB, `styles` 22.1 KB, `favicon.ico` 14.7 KB |
 | **CI/Deploy Schema** | `.github/workflows/deploy.yml` & `angular-cli-ghpages/deploy/schema.json` | Verified `noBuild` defaults to `false` (deploy runs build) |
 | **Package Registry Audit** | Live `registry.npmjs.org` metadata for 35+ packages (`2026-12-23`) | Verified latest compatible targets: Angular `22.3.4` (`Material 22.3.5`, `CLI/Build 22.3.2`), Nx `24.1.1`, `angular-three`/`soba` `5.1.1`, AG Grid `37.0.0`, TypeScript `6.0.3` (`<6.1`), Three.js `0.187.0` (`<0.188`), `jest-preset-angular` `17.0.3`, `angular-cli-ghpages` `3.1.2` |
+| **Post-Migration Lint** | `yarn nx run surviving-mars-stats:lint --output-style=static` | Pass — `0 errors, 22 warnings` (7 pre-existing + 15 temporary `prefer-on-push` warnings tracked for **M-06**) |
+| **Post-Migration Build** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass — `main-WQFFEMPO.js` `2.85 MB`, `polyfills` `36.59 kB`, `styles` `22.64 kB` (`2.91 MB` initial / `638.55 kB` transfer; near `3 MB` error budget — reinforces **H-02**) |
 
 ---
 
@@ -609,10 +606,10 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] **Step 0.5 — Migrate 3D Stack (`angular-three` 4-next → 5.1.1)**:
   - Upgraded `angular-three`, `angular-three-soba`, and `angular-three-plugin` to stable `5.1.1`, `ngxtension` to `^7.3.1`, `three` and `@types/three` to `~0.187.0`, and companion soba peer deps (holding `camera-controls` on `^2.8.0`).
   - Zero peer warnings and zero source changes required; verified `lint` (1.2s) and `build:production` (8.4s).
-- [ ] **Step 0.6 — Migrate AG Grid (`34 → 37`), Testing & Linting**:
-  - Upgrade `ag-grid-angular` to `^37.0.0` and add `ag-grid-community` `^37.0.0` explicitly; review AG Grid 35/36/37 breaking changes in `ui-table.register.ts`, `ui-table.component.ts` (`themeMaterial`, `rowSelection`), `icons-renderer.component.ts`, and both custom filter components.
-  - Upgrade `jest`, `jest-environment-jsdom`, `jest-util`, `ts-jest`, `@playwright/test`, `eslint` v10 + `@eslint/js` v10 + `eslint-plugin-playwright` v2, and `prettier`.
-  - Verify `yarn nx run surviving-mars-stats:lint` and `yarn nx run surviving-mars-stats:build:production` (run `test` & `e2e` after fixing **C-01** in Phase 1).
+- [x] **Step 0.6 — Migrate AG Grid (`34 → 37`), Testing & Linting**:
+  - Upgraded `ag-grid-angular` to `^37.0.0` and added explicit `ag-grid-community` `^37.0.0` in `dependencies` (**H-05**).
+  - Upgraded `jest` / `jest-environment-jsdom` (`30.5.2`), `jest-util` (`30.5.1`), `ts-jest` (`29.4.15`), `@playwright/test` (`^1.66.1`), `eslint` (`^10.17.0`), `eslint-config-prettier` (`^10.2.0`), `eslint-plugin-playwright` (`^2.12.3`), and `prettier` (`^3.10.3`).
+  - Verified `lint` (`0 errors, 22 warnings`, 1.3s) and `build:production` (`2.91 MB` initial / `638.55 kB` transfer, 8.7s). Run `test` & `e2e` after fixing **C-01** in Phase 1.
 
 ### 6.4 Optional Deferred Upgrades (Keep Separate from Core Migration)
 
@@ -631,7 +628,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] **0.3** Hop Nx `22 → 23` (`nx@23.3.3`, `@angular/*@22.1.8`, `typescript@6.0.3`) and run Nx migrations
 - [x] **0.4** Hop Nx `23 → 24.1.1`, Angular `22.3.4`, Material `22.3.5`, CLI/Build `22.3.2`, TypeScript `~6.0.3`, SWC, `angular-cli-ghpages` `^3.1.2`
 - [x] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
-- [ ] **0.6** Upgrade AG Grid (`ag-grid-angular` + explicit `ag-grid-community` `^37.0.0`), Jest `30.5.x` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint / `angular-eslint` `^22.9.0`, Prettier
+- [x] **0.6** Upgrade AG Grid (`ag-grid-angular` + explicit `ag-grid-community` `^37.0.0`), Jest `30.5.x` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint `^10.17.0` / `angular-eslint` `^22.9.0`, Prettier
 
 ### Phase 1 — Correctness & Stability (P0)
 
