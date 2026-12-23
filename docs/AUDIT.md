@@ -258,7 +258,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Dead route config, broken mobile theme switching, keyboard/accessibility barriers, potential exceptions in privacy-restricted browser modes, and reverse-tabnabbing lint/security gap on older browsers.
 - **Recommended Fix**: Remove the duplicate route, match `urlAfterRedirects` pathname, validate `localStorage` access with `try/catch`, wrap the logo in `<a>`, add theme toggle to the mobile menu, and add `rel="noopener noreferrer"`.
 
-#### M-06: Change Detection, Styling Duplication & Third-Party Placeholder
+#### M-06: Change Detection, Styling Duplication & Third-Party Placeholder — **RESOLVED (Phase 3 Step 3.8)**
+
+- **Status**: ✅ Resolved. All components use `ChangeDetectionStrategy.OnPush` (zero `Eager` usages, strict ESLint rule restored to `'error'`); removed duplicate `@include mat.theme(...)` in `src/styles.scss` (`styles` dropped **`22.73 kB` → `15.19 kB`**); replaced `placehold.co` with inline SVG (`sms-map-preview-image`); removed startup `console.log` calls (`C-05`).
 
 - **Files**:
   - `src/app/` (component decorators)
@@ -294,7 +296,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 
 ### Low
 
-#### L-01: Active ESLint Warnings (7 Warnings)
+#### L-01: Active ESLint Warnings (7 Warnings) — **RESOLVED (Phase 3 Step 3.8)**
+
+- **Status**: ✅ Resolved. `yarn nx run surviving-mars-stats:lint --output-style=static` reports **`0 errors, 0 warnings`** (all 4 `no-explicit-any` filter warnings, 2 unused `ui-table` imports, 1 unused `onAttachSphere` param, and all 15 temporary `prefer-on-push` warnings eliminated).
 
 Output of `yarn nx run surviving-mars-stats:lint` (`0 errors, 7 warnings`):
 
@@ -650,6 +654,6 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
 - [x] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, `w = 1.0`), and add WebGL2 fallback (**M-02**).
 - [x] Connect 3D Mars coordinate markers/camera orientation to selected AG Grid row via `LandingLocationSelectionService` (`mars-coordinates.util.ts` + specs).
-- [ ] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
-- [ ] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
+- [x] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clear all ESLint warnings (**L-01**).
+- [x] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
 - [ ] Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
