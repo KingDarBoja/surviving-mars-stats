@@ -649,7 +649,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 - [x] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
 - [x] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, `w = 1.0`), and add WebGL2 fallback (**M-02**).
-- [ ] Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
+- [x] Connect 3D Mars coordinate markers/camera orientation to selected AG Grid row via `LandingLocationSelectionService` (`mars-coordinates.util.ts` + specs).
 - [ ] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
 - [ ] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
 - [ ] Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
