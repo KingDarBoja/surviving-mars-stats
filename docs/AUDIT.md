@@ -181,16 +181,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Status**: ✅ Resolved across Steps `0.1–0.6` (`280dc0a`, `05d7a2c`, `3f1d63b`, `dc249b2`, `837df72`, plus Step `0.6`).
 - **Post-Migration Baseline**: Angular `22.3.4` (`Material`/`CDK` `22.3.5`, `CLI`/`Build` `22.3.2`), Nx `24.1.1`, TypeScript `~6.0.3`, stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0` (`camera-controls` held at `^2.8.0`), `ag-grid-angular` `^37.0.0` with **explicit `ag-grid-community` `^37.0.0`**, Jest `30.5.2` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint `^10.17.0` / `angular-eslint` `^22.9.0`, `angular-cli-ghpages` `^3.1.2`.
 
-#### H-06: Missing CI Quality Gates & Workflow Hardening
+#### H-06: Missing CI Quality Gates & Workflow Hardening — **RESOLVED (Phase 2)**
 
-- **File**: `.github/workflows/deploy.yml` (lines 1–46)
-- **Evidence**:
-  - Workflow triggers only on `push` to `main`; there is no `pull_request` validation workflow.
-  - Neither `lint`, `test`, nor `e2e` runs before deployment.
-  - `permissions: contents: write` is declared at the workflow root rather than scoped to the job.
-  - Commented-out legacy build/deploy steps remain in the file. (Note: `angular-cli-ghpages:deploy` defaults `noBuild: false`, so the production build *does* execute during deploy.)
-- **Impact**: Broken tests, lint regressions, or build errors on feature branches are not caught prior to merge or deployment.
-- **Recommended Fix**: Add a PR/push CI workflow executing `yarn nx run-many -t lint test` and `build`, gate deployment on checks passing, scope `permissions` to the deploy job, and remove commented legacy blocks.
+- **Status**: ✅ Resolved. Added `.github/workflows/ci.yml` (`pull_request` + `push` on `main` running `lint`, `test`, and `build:production` with `contents: read` and Yarn caching). Hardened `.github/workflows/deploy.yml` with a `verify` gate job (`contents: read`), job-scoped `contents: write` on `build-and-deploy`, Yarn caching, and removed commented legacy steps.
 
 ---
 
@@ -641,7 +634,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
 - [x] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
 - [x] Prune unused static assets (`172` files / `15.75 MB` removed — **H-01**); GLB compression and compact CSV/JSON format remain optional future optimizations.
-- [ ] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
+- [x] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
 - [ ] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
 
 ### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
