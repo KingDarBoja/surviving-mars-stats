@@ -4,43 +4,55 @@ on:
   push:
     branches:
       - main
-      
-permissions:
-  contents: write
 
 jobs:
-  build-and-deploy:
+  verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Setup git user to "🤖 Deploy Bot"
-        shell: bash
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint
+        run: yarn nx run surviving-mars-stats:lint
+
+      - name: Unit tests
+        run: yarn nx run surviving-mars-stats:test
+
+  build-and-deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup git user to "Deploy Bot"
         run: git config user.email "-" && git config user.name "🤖 Deploy Bot"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: '24'
+          cache: 'yarn'
 
       - name: Install dependencies
-        shell: bash
         run: yarn install --frozen-lockfile
 
-      # - name: Build the app
-      #   run: yarn nx run surviving-mars-stats:build:production
-
-      - name: Build & Deploy with angular-cli-ghpages 🚀
+      - name: Build & Deploy with angular-cli-ghpages
         run: yarn nx run surviving-mars-stats:deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # - name: Deploy 🚀
-      #   uses: JamesIves/github-pages-deploy-action@v4
-      #   with:
-      #     branch: gh-pages
-      #     folder: dist/surviving-mars-stats/browser
-
-    

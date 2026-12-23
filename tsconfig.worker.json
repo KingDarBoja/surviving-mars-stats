@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc/worker",
+    "lib": ["es2022", "webworker"],
+    "types": [],
+    "rootDir": "src"
+  },
+  "include": ["src/**/*.worker.ts"]
+}

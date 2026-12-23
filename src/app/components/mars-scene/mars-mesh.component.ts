@@ -1,23 +1,22 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  computed,
   CUSTOM_ELEMENTS_SCHEMA,
   ElementRef,
+  inject,
   input,
   viewChild,
 } from '@angular/core';
-import {
-  beforeRender,
-  extend,
-  NgtAfterAttach,
-  NgtArgs,
-  NgtVector3,
-} from 'angular-three';
+import { beforeRender, extend, NgtArgs, NgtVector3 } from 'angular-three';
 import { textureResource } from 'angular-three-soba/loaders';
 import {
-  BackSide,
-  DoubleSide,
+  FrontSide,
   GLSL3,
+  Group,
   Mesh,
+  MeshBasicMaterial,
+  MeshBasicMaterialParameters,
   MeshStandardMaterial,
   MeshStandardMaterialParameters,
   MultiplyBlending,
@@ -28,91 +27,96 @@ import {
 
 import marsFragmentShader from '../../assets/shaders/mars/marsFragment.glsl';
 import marsVertexShader from '../../assets/shaders/mars/marsVertex.glsl';
+import { LandingLocationSelectionService } from '../../core/services';
+import {
+  getTargetPlanetYRotation,
+  latLonToCartesian,
+} from './mars-coordinates.util';
 
-extend({ Mesh, SphereGeometry, MeshStandardMaterial, ShaderMaterial });
+extend({
+  Group,
+  Mesh,
+  SphereGeometry,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  ShaderMaterial,
+});
+
+function normalizeAngleDelta(delta: number): number {
+  let wrapped = (delta + Math.PI) % (2 * Math.PI);
+  if (wrapped < 0) {
+    wrapped += 2 * Math.PI;
+  }
+  return wrapped - Math.PI;
+}
 
 @Component({
   selector: 'sms-mars-mesh',
   imports: [NgtArgs],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- This mesh allows shadows from the directional light. -->
     <ngt-mesh [position]="[0, 0, 0]" receiveShadow>
       <ngt-sphere-geometry *args="overlayGeoArgs" />
       <ngt-mesh-standard-material [parameters]="overlayMatParams" />
     </ngt-mesh>
 
-    <ngt-mesh #mesh [position]="position()" castShadow>
-      <ngt-sphere-geometry
-        *args="geometryArgs"
-        (attached)="onAttachSphere($event)"
-      />
+    <ngt-group #marsGroup [position]="position()">
+      <ngt-mesh castShadow>
+        <ngt-sphere-geometry *args="geometryArgs" />
 
-      @let _textures = marsTextures.value();
-      <!-- @let map = _textures?.map;
-      @let normalMap = _textures?.normalMap;
-      @let bumpMap = _textures?.bumpMap;
+        @let _textures = marsTextures.value();
+        @if (_textures) {
+          <ngt-shader-material [parameters]="marsShaderParameters">
+            <ngt-value
+              attach="uniforms"
+              [rawValue]="{
+                diffuseTexture: { value: _textures.map },
+                normalTexture: { value: _textures.normalMap },
+                bumpTexture: { value: _textures.bumpMap },
+              }"
+            />
+          </ngt-shader-material>
+        }
+      </ngt-mesh>
 
-      <ngt-mesh-standard-material
-        [map]="map"
-        [normalMap]="normalMap"
-        [bumpMap]="bumpMap"
-        [parameters]="meshMatParams"
-      /> -->
-
-      @if (_textures) {
-        <ngt-shader-material [parameters]="marsShaderParameters">
-          <ngt-value
-            attach="uniforms"
-            [rawValue]="{
-              diffuseTexture: { value: _textures.map },
-              normalTexture: { value: _textures.normalMap },
-              bumpTexture: { value: _textures.bumpMap },
-            }"
-          />
-        </ngt-shader-material>
+      @if (markerPosition(); as pos) {
+        <ngt-mesh [position]="pos">
+          <ngt-sphere-geometry *args="markerGeoArgs" />
+          <ngt-mesh-basic-material [parameters]="markerMatParams" />
+        </ngt-mesh>
       }
-    </ngt-mesh>
+    </ngt-group>
   `,
 })
 export class MarsMeshComponent {
-  /**
-   * The position of the planet in the scene. By default, positioned at the 3D
-   * axis origin.
-   */
-  position = input<NgtVector3>([0, 0, 0]);
+  private readonly selectionService = inject(LandingLocationSelectionService);
 
-  /** Height and width segments. */
+  readonly position = input<NgtVector3>([0, 0, 0]);
+
   private readonly sphereSegments = 64;
   private readonly sphereRadius = 6.8;
+  private readonly markerRadius = 6.92;
 
-  /**
-   * Geometry arguments, in this case: [radius, widthSegments,
-   * heightSegments].
-   */
-  protected geometryArgs: ConstructorParameters<typeof SphereGeometry> = [
-    this.sphereRadius,
-    this.sphereSegments,
-    this.sphereSegments,
-  ];
+  protected readonly geometryArgs: ConstructorParameters<
+    typeof SphereGeometry
+  > = [this.sphereRadius, this.sphereSegments, this.sphereSegments];
 
-  /**
-   * This geometry is almost the same as the base sphere, but slighty bigger
-   * radius to overlay.
-   */
-  protected overlayGeoArgs: ConstructorParameters<typeof SphereGeometry> = [
-    this.sphereRadius + 0.05, // Offset it so it doesn't overlap the below mesh.
-    this.sphereSegments,
-    this.sphereSegments,
-  ];
+  protected readonly overlayGeoArgs: ConstructorParameters<
+    typeof SphereGeometry
+  > = [this.sphereRadius + 0.05, this.sphereSegments, this.sphereSegments];
 
-  /** 
-   * The overlay to properly cast a shadow from the lightings.This also applies
-   * an overlay colour.
-   */
-  protected overlayMatParams: MeshStandardMaterialParameters = {
-    color: 0xbd5417, // Orange-redish
+  protected readonly markerGeoArgs: ConstructorParameters<
+    typeof SphereGeometry
+  > = [0.18, 16, 16];
+
+  protected readonly markerMatParams: MeshBasicMaterialParameters = {
+    color: 0xff9d6f,
+  };
+
+  protected readonly overlayMatParams: MeshStandardMaterialParameters = {
+    color: 0xbd5417,
     wireframe: false,
     flatShading: false,
     transparent: true,
@@ -121,81 +125,57 @@ export class MarsMeshComponent {
     blending: MultiplyBlending,
   };
 
-  /** */
-  private meshRef = viewChild.required<ElementRef<Mesh>>('mesh');
+  protected readonly markerPosition = computed<NgtVector3 | null>(() => {
+    const loc = this.selectionService.selectedLocation();
+    if (!loc) {
+      return null;
+    }
+    return latLonToCartesian(
+      loc.latitude_deg,
+      loc.latitude,
+      loc.longitude_deg,
+      loc.longitude,
+      this.markerRadius,
+    );
+  });
 
-  /** */
-  protected marsTextures = textureResource(() => ({
-    // map: './textures/8k_mars.jpg',
-    // bumpMap: './textures/8k_topo.jpg',
+  private readonly marsGroupRef =
+    viewChild.required<ElementRef<Group>>('marsGroup');
+
+  protected readonly marsTextures = textureResource(() => ({
     map: './textures/mars_4k_color.jpg',
     bumpMap: './textures/mars_4k_topo.jpg',
     normalMap: './textures/mars_4k_normal.jpg',
   }));
 
-  /** Used at the commented code to check the differences. */
-  protected meshMatParams: MeshStandardMaterialParameters = {
-    color: 0xbd5417,
-    wireframe: false,
-    opacity: 1,
-    transparent: false,
-  }
-
-  /** */
-  protected marsShaderParameters: ShaderMaterialParameters = {
+  protected readonly marsShaderParameters: ShaderMaterialParameters = {
     glslVersion: GLSL3,
     vertexShader: marsVertexShader,
     fragmentShader: marsFragmentShader,
-    shadowSide: BackSide,
-    side: DoubleSide,
+    side: FrontSide,
     uniforms: {
-      /**
-       * The fragment shader has defined `diffuseTexture` as an "Uniform"
-       * qualifier. Initially we set as `null` as the `textureResource` is
-       * async, then use either `effect()` or conditional `@if` at the template.
-       */
-      diffuseTexture: {
-        value: null,
-        // value: this.marsTextures.value()?.map,
-      },
-      normalTexture: {
-        value: null,
-      },
-      bumpTexture: {
-        value: null,
-      },
+      diffuseTexture: { value: null },
+      normalTexture: { value: null },
+      bumpTexture: { value: null },
     },
   };
 
-  /** Add the animation to the Three-js loop with `beforeRender` */
   constructor() {
-    beforeRender(() => {
-      this.animate();
+    beforeRender(({ delta }) => {
+      this.animate(delta);
     });
   }
 
-  /**
-   * Perform all animation related to our sphere here.
-   *
-   * - A bit of rotation as every planet does. In this case, small rotation in
-   *   the Y axis.
-   */
-  private animate() {
-    const sphereMeshEl = this.meshRef().nativeElement;
-    /** Uncomment to enable planet rotation on its axis. */
-    // sphereMeshEl.rotateY(0.0004);
-    sphereMeshEl.rotateY(0.00007) // True rate of rotation in radians per sec
-  }
+  private animate(delta: number): void {
+    const marsGroupEl = this.marsGroupRef().nativeElement;
+    const loc = this.selectionService.selectedLocation();
 
-  /**
-   * This event is emitted when the element is attached or added to the
-   * parent. We can log the node (geometry) and the parent (mesh) for
-   * debbuging purposes.
-   * @param param0
-   */
-  onAttachSphere(event: NgtAfterAttach<SphereGeometry, Mesh>) {
-    // const { parent, node } = event;
-    // console.log('Sphere node: ', node);
-    // console.log('Parent: ', parent);
+    if (loc) {
+      const targetY = getTargetPlanetYRotation(loc.longitude_deg, loc.longitude);
+      const diff = normalizeAngleDelta(targetY - marsGroupEl.rotation.y);
+      marsGroupEl.rotation.y += diff * Math.min(1, 3 * delta);
+    } else {
+      marsGroupEl.rotateY(0.0042 * delta);
+    }
   }
 }

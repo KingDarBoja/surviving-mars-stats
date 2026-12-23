@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import type { ICellRendererAngularComp } from 'ag-grid-angular';
 import type { ICellRendererParams } from 'ag-grid-community';
 
+import { IconStatComponent } from '../../ui/atoms';
+
 export enum GameIcons {
   DUST_DEVIL = 'DUST_DEVIL',
   METEOR_SHOWER = 'METEOR_SHOWER',
@@ -33,49 +35,33 @@ const GameAssetIcons: Record<GameIcons, { desc: string; url: string }> = {
   },
   [GameIcons.RES_WATER]: {
     desc: 'Water',
-    // url: './icons/resources/res_water.png',
-    // url: './icons/resources/deposit_water.png',
     url: './icons/resources/deposit_decal_water.png',
   },
   [GameIcons.RES_CONCRETE]: {
     desc: 'Concrete',
-    // url: './icons/resources/res_concrete.png',
-    // url: './icons/resources/deposit_concrete.png',
     url: './icons/resources/deposit_decal_concrete.png',
   },
   [GameIcons.RES_METAL]: {
     desc: 'Metals',
-    // url: './icons/resources/res_metal.png',
-    // url: './icons/resources/deposit_subsurface_metals.png',
     url: './icons/resources/deposit_decal_metals.png',
   },
   [GameIcons.RES_RARE_METAL]: {
     desc: 'Rare Metals',
-    // url: './icons/resources/res_precious_metals.png',
-    // url: './icons/resources/deposit_rare_metals.png',
     url: './icons/resources/deposit_decal_rare_metals.png',
   },
 };
 
 @Component({
   selector: 'sms-resource-icon-renderer',
+  imports: [IconStatComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   template: `
-    <div class="resource-icon">
-      @if (value()) {
-        <img
-          [alt]="icon().desc"
-          [src]="icon().url"
-          [height]="24"
-        />
-        <span class="ml-2 font-medium">{{ value() }}</span>
-      }
-    </div>
+    <sms-icon-stat [iconUrl]="icon().url" [alt]="icon().desc" [value]="value()" />
   `,
 })
 export class ResourceIconRenderer implements ICellRendererAngularComp {
-  value = signal<number>(null);
+  value = signal<number | null>(null);
   icon = signal({ url: '', desc: '' });
 
   agInit(params: ICellRendererParams): void {
@@ -84,33 +70,9 @@ export class ResourceIconRenderer implements ICellRendererAngularComp {
 
   refresh(params: ICellRendererParams): boolean {
     this.value.set(params.value);
-    switch (params.colDef.context.iconName as GameIcons) {
-      case GameIcons.METEOR_SHOWER:
-        this.icon.set(GameAssetIcons.METEOR_SHOWER);
-        break;
-      case GameIcons.DUST_DEVIL:
-        this.icon.set(GameAssetIcons.DUST_DEVIL);
-        break;
-      case GameIcons.DUST_STORM:
-        this.icon.set(GameAssetIcons.DUST_STORM);
-        break;
-      case GameIcons.COLD_WAVE:
-        this.icon.set(GameAssetIcons.COLD_WAVE);
-        break;
-      case GameIcons.RES_CONCRETE:
-        this.icon.set(GameAssetIcons.RES_CONCRETE);
-        break;
-      case GameIcons.RES_WATER:
-        this.icon.set(GameAssetIcons.RES_WATER);
-        break;
-      case GameIcons.RES_METAL:
-        this.icon.set(GameAssetIcons.RES_METAL);
-        break;
-      case GameIcons.RES_RARE_METAL:
-        this.icon.set(GameAssetIcons.RES_RARE_METAL);
-        break;
-      default:
-        break;
+    const iconName = params.colDef?.context?.iconName as GameIcons | undefined;
+    if (iconName && iconName in GameAssetIcons) {
+      this.icon.set(GameAssetIcons[iconName]);
     }
     return true;
   }

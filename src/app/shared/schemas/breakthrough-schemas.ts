@@ -68,6 +68,12 @@ export type BreakthroughSourceLocaleSchema = {
   name_en: string;
   name_br: string;
   name_fr: string;
+  name_ge: string;
+  name_po: string;
+  name_ru: string;
+  name_sc: string;
+  name_sp: string;
+  name_tr: string;
 };
 
 export const BreakthroughMapping = {

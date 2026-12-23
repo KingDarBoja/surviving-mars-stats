@@ -1,30 +1,31 @@
 import { Route } from '@angular/router';
-import { VanillaLandingLocationComponent } from './pages/vanilla/vanilla.component';
-import { FaqComponent } from './pages/faq/faq.component';
-import { RelaunchedLandingLocationComponent } from './pages/relaunched/relaunched.component';
-import { WelcomeComponent } from './pages/welcome/welcome.component';
 
 export const appRoutes: Route[] = [
   {
     path: '',
-    component: WelcomeComponent,
+    loadComponent: () =>
+      import('./pages/welcome/welcome.component').then(
+        (m) => m.WelcomeComponent,
+      ),
   },
   {
     path: 'vanilla',
-    component: VanillaLandingLocationComponent,
+    loadComponent: () =>
+      import('./pages/vanilla/vanilla.component').then(
+        (m) => m.VanillaLandingLocationComponent,
+      ),
   },
   {
     path: 'relaunched',
-    component: RelaunchedLandingLocationComponent,
+    loadComponent: () =>
+      import('./pages/relaunched/relaunched.component').then(
+        (m) => m.RelaunchedLandingLocationComponent,
+      ),
   },
   {
     path: 'faq',
-    component: FaqComponent,
-  },
-  {
-    path: '',
-    redirectTo: '',
-    pathMatch: 'full',
+    loadComponent: () =>
+      import('./pages/faq/faq.component').then((m) => m.FaqComponent),
   },
   {
     path: '**',
