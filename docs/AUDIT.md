@@ -106,7 +106,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Direct navigation or hard refresh on `/surviving-mars-stats/vanilla`, `/relaunched`, or `/faq` returns GitHub Pages' HTTP 404 page instead of booting the Angular router.
 - **Recommended Fix**: Either add a build/post-build step that emits a GitHub Pages `404.html` SPA redirect (or copies `index.html` to `404.html` if acceptable for status codes), or switch to `withHashLocation()` in `provideRouter`.
 
-#### C-04: Unclosed `<ngt-group>` Tag in `PhobosComponent` Template
+#### C-04: Unclosed `<ngt-group>` Tag in `PhobosComponent` Template — **RESOLVED (Phase 1)**
+
+- **Status**: ✅ Resolved. Added closing `</ngt-group>` tag in `src/app/components/mars-scene/phobos-mesh.component.ts`.
 
 - **File**: `src/app/components/mars-scene/phobos-mesh.component.ts` (lines 20–29)
 - **Evidence**: Line 20 opens `<ngt-group #phobosOrbitGroup>` and the template terminates after `<ngt-mesh>` without a closing `</ngt-group>`.
@@ -635,7 +637,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 ### Phase 1 — Correctness & Stability (P0)
 
 - [x] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
-- [ ] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
+- [x] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
 - [ ] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
 - [ ] Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
 - [ ] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).

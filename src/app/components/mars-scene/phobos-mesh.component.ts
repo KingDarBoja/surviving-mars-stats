@@ -29,6 +29,7 @@ extend({
       <ngt-icosahedron-geometry *args="phobosGeoArgs" />
       <ngt-mesh-standard-material [parameters]="phobosMatParams" />
     </ngt-mesh> -->
+  </ngt-group>
   `,
 })
 export class PhobosComponent {
