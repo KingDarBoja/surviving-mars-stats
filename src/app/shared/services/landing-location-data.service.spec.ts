@@ -36,10 +36,32 @@ describe('LandingLocationDataService', () => {
       .spyOn(localeService, 'getBreakthroughLocale')
       .mockImplementation((name) => {
         const clean = String(name).trim();
+        const uniform = {
+          en: clean,
+          br: clean,
+          fr: clean,
+          ge: clean,
+          po: clean,
+          ru: clean,
+          sc: clean,
+          sp: clean,
+          tr: clean,
+        };
+        const empty = {
+          en: '',
+          br: '',
+          fr: '',
+          ge: '',
+          po: '',
+          ru: '',
+          sc: '',
+          sp: '',
+          tr: '',
+        };
         return {
           id: clean,
-          name_loc: { en: clean, br: clean, fr: clean },
-          desc_loc: { en: '', br: '', fr: '' },
+          name_loc: uniform,
+          desc_loc: empty,
         };
       });
   });
