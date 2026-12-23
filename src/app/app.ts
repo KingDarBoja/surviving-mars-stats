@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
-import { NavigationComponent } from './components/navigation/navigation.component';
+import { NavigationBarComponent } from './ui/organisms';
 
 /**
  * In order to render your scene graph properly, Angular Three needs to wait
@@ -10,7 +10,7 @@ import { NavigationComponent } from './components/navigation/navigation.componen
  * so `NgtCanvas` can render the content when it is ready.
  */
 @Component({
-  imports: [RouterModule, NavigationComponent],
+  imports: [RouterModule, NavigationBarComponent],
   standalone: true,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'app-root',

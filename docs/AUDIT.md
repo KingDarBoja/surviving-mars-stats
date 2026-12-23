@@ -214,7 +214,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Inconsistent animation speed, unnecessary GPU/CPU overhead, inaccurate normal lighting, and blank canvas on WebGL2-unsupported environments.
 - **Recommended Fix**: Multiply rotations by `state.delta`, set static tilt/scale declaratively via template bindings/inputs, switch Mars shader to `FrontSide`, fix `vec4(position, 1.0)` in `atmosphereVertex.glsl`, adopt proper TBN or standard PBR material, and add WebGL2 error fallback.
 
-#### M-03: Unmanaged RxJS Subscriptions
+#### M-03: Unmanaged RxJS Subscriptions — **RESOLVED (Phase 3 Step 3.4)**
+
+- **Status**: ✅ Resolved. `LandingLocationTableComponent` (`H-03`) and `NavigationBarComponent` (`Step 3.4`) both use `takeUntilDestroyed(this.destroyRef)`.
 
 - **Files**:
   - `src/app/components/landing-location/landing-location-table.component.ts` (lines 438–445)
@@ -236,7 +238,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Inconsistent UX, poor keyboard/screen-reader association for checkboxes, and hard-to-use long dropdown lists.
 - **Recommended Fix**: Place label text directly inside `<mat-checkbox>`, add search/filter inputs and consistent Clear/Reset controls, unify initial selection state, and safely access `filterParams?.operation`.
 
-#### M-05: Navigation, Routing, Storage, and Accessibility Defects
+#### M-05: Navigation, Routing, Storage, and Accessibility Defects — **RESOLVED (Phase 3 Step 3.4)**
+
+- **Status**: ✅ Resolved. Duplicate `''` route removed (`H-02`); `NavigationBarComponent` matches `event.urlAfterRedirects` path; `ThemeService` validates `localStorage` inside `try/catch`; mobile `<mat-menu>` includes theme toggle; `sms-brand-logo` wraps `<img>` inside `<a routerLink="./">`; FAQ external links include `rel="noopener noreferrer"` (Phase 1).
 
 - **Files**:
   - `src/app/app.routes.ts` (lines 24–28)
