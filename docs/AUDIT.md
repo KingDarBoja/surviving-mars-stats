@@ -260,7 +260,7 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Evidence**:
   - Only `App` and `ResourceIconRenderer` use `ChangeDetectionStrategy.OnPush`; the remaining 12 components use default change detection.
   - `src/styles.scss` calls `@include mat.theme(...)` twice (`html` and `html.dark-mode`), duplicating emitted theme CSS.
-  - When no row is selected, `landing-location-table.component.ts` loads `https://placehold.co/240x160` externally (breaks offline, introduces a third-party network request/privacy leak).
+  - ~~When no row is selected, `landing-location-table.component.ts` loads `https://placehold.co/240x160` externally (breaks offline, introduces a third-party network request/privacy leak).~~ **✅ Replaced by inline SVG in `sms-map-preview-image` (Phase 3 Step 3.2)**.
   - `app.config.ts` retains `console.log` startup logs.
 - **Impact**: Extra change-detection work in table/3D views, slightly bloated stylesheet, unnecessary external request, and noisy console output.
 - **Recommended Fix**: Adopt `ChangeDetectionStrategy.OnPush` across components, consolidate Material dark-theme emission (`color-scheme: dark` with `mat.theme` emitting light/dark variables once or using `theme-type`), replace `placehold.co` with a local SVG/CSS placeholder, and remove startup `console.log` calls.
