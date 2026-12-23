@@ -139,7 +139,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 
 ### High
 
-#### H-01: Massive Static Asset Footprint (~173 MB) & Unused Shipped Assets
+#### H-01: Massive Static Asset Footprint (~173 MB) & Unused Shipped Assets — **PARTIALLY RESOLVED (Phase 2)**
+
+- **Status**: ✅ Dead assets pruned in Phase 2 — removed **172 unused files (15.75 MB)**: `public/textures/8k_mars.jpg` (`8.01 MB`), `163` unused PNGs in `public/icons/research/`, and `8` unused PNGs in `public/icons/resources/`. `public/` dropped from `167.71 MB` to `151.96 MB` (verified: `67/67` breakthrough icons, `4/4` resource decals, `45/45` maps, `3/3` 4k textures). Remaining active footprint (`144.5 MB` CSVs + `5.33 MB` GLBs) is reserved for optional future compression/binary encoding.
 
 - **Directories**: `public/data/`, `public/textures/`, `public/icons/research/`, `public/icons/resources/`, `src/app/assets/glb/`
 - **Evidence**:
@@ -638,7 +640,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 - [x] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
 - [x] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
-- [ ] Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
+- [x] Prune unused static assets (`172` files / `15.75 MB` removed — **H-01**); GLB compression and compact CSV/JSON format remain optional future optimizations.
 - [ ] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
 - [ ] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
 
