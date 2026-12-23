@@ -115,7 +115,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Malformed template markup reliant on lenient HTML/Angular template parsing; fragile under compiler upgrades or scene graph refactors.
 - **Recommended Fix**: Add the missing `</ngt-group>` closing tag.
 
-#### C-05: Unhandled Errors in `APP_INITIALIZER` & Unsafe Lookups in `LocaleService`
+#### C-05: Unhandled Errors in `APP_INITIALIZER` & Unsafe Lookups in `LocaleService` — **RESOLVED (Phase 1)**
+
+- **Status**: ✅ Resolved. Added `localeLoadError` signal, `catchError` fallback, O(1) `Map` indexing, and null-safe fallbacks in `LocaleService`; simplified `initializerLocaleFn` in `app.config.ts` and removed startup `console.log` calls.
 
 - **Files**:
   - `src/app/app.config.ts` (lines 22–33, 42–51)
@@ -640,7 +642,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
 - [ ] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
 - [ ] Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
-- [ ] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
+- [x] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
 - [ ] Display `rare_metals` in the details panel (**M-01**).
 - [ ] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).
 
