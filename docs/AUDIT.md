@@ -184,15 +184,15 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Real null/undefined defects pass compilation silently — e.g., unguarded `.find()` results in `LocaleService`, `selectedLocation = signal<LandingLocationSchemaColumn>(undefined)`, `value = signal<number>(null)` in `ResourceIconRenderer`, and `any` models in custom filters.
 - **Recommended Fix**: Enable `"strict": true` (incrementally starting with `noImplicitAny` and `strictNullChecks`) and resolve surfaced type errors.
 
-#### H-05: Pre-Release 3D Packages & Phantom Direct Dependency (`ag-grid-community`)
+#### H-05: Outdated Platform Baseline, Pre-Release 3D Packages & Phantom Direct Dependency (`ag-grid-community`)
 
 - **File**: `package.json` (lines 25–43, 62)
 - **Evidence**:
-  - `angular-three`, `angular-three-soba`, and `angular-three-plugin` are pinned to the pre-release tag `4.0.0-next.115`.
+  - The workspace runs Angular `20.1.8` / Nx `21.4.0` (two major releases behind Angular `22.3.x` and three behind Nx `24.1.x` as of `2026-12-23`), with `angular-three`, `angular-three-soba`, and `angular-three-plugin` pinned to the pre-release tag `4.0.0-next.115` (stable `5.1.1` is available).
   - `ag-grid-community` is directly imported in 5 source files (`ui-table.component.ts`, `ui-table.register.ts`, `icons-renderer.component.ts`, `custom-array-filter.component.ts`, `custom-set-filter.component.ts`) but is **not** declared in `package.json` `dependencies` — it resolves solely as a transitive dependency of `ag-grid-angular`.
   - Note: Packages not directly imported in `src/` (`@monogrid/gainmap-js`, `@pmndrs/vanilla`, `camera-controls`, `hls.js`, `maath`, `meshline`, `stats-gl`, `three-custom-shader-material`, `three-mesh-bvh`, `troika-three-text`) are declared `peerDependencies` of `angular-three-soba`, and `ngxtension` is a declared `peerDependency` of `angular-three`. They should be kept aligned with those peer requirements rather than blindly removed.
-- **Impact**: Pre-release `next` builds can introduce breaking changes or regressions without stable semver guarantees. Missing direct declaration of `ag-grid-community` creates a version-skew risk under strict package managers (e.g., pnpm) or upgrades.
-- **Recommended Fix**: Add `ag-grid-community` explicitly to `package.json` matching `ag-grid-angular`, and plan an upgrade path off `4.0.0-next.115` to a stable `angular-three` v4 release when available.
+- **Impact**: Pre-release `next` builds can introduce breaking changes or regressions without stable semver guarantees. Falling behind major framework versions accumulates migration debt, and omitting `ag-grid-community` creates a version-skew risk under strict package managers (e.g., pnpm) or upgrades.
+- **Recommended Fix**: Add `ag-grid-community` explicitly to `package.json` matching `ag-grid-angular`, and execute the full **Angular 22 + Nx 24 + `angular-three` 5.1.1 + AG Grid 37** migration plan detailed in **Section 6**.
 
 #### H-06: Missing CI Quality Gates & Workflow Hardening
 
@@ -341,6 +341,7 @@ All checks executed during this audit were read-only:
 | **Locale Parity Check** | `BreakthroughMapping` (67 IDs) vs `bt_names.csv` & `bt_desc.csv` | 0 missing IDs in either locale CSV |
 | **Existing Dist Bundle** | `dist/surviving-mars-stats/browser/` | `main-PX2DFR43.js` 2,327.3 KB, `polyfills` 33.8 KB, `index.html` 26.0 KB, `styles` 22.1 KB, `favicon.ico` 14.7 KB |
 | **CI/Deploy Schema** | `.github/workflows/deploy.yml` & `angular-cli-ghpages/deploy/schema.json` | Verified `noBuild` defaults to `false` (deploy runs build) |
+| **Package Registry Audit** | Live `registry.npmjs.org` metadata for 35+ packages (`2026-12-23`) | Verified latest compatible targets: Angular `22.3.4` (`Material 22.3.5`, `CLI/Build 22.3.2`), Nx `24.1.1`, `angular-three`/`soba` `5.1.1`, AG Grid `37.0.0`, TypeScript `6.0.3` (`<6.1`), Three.js `0.187.0` (`<0.188`), `jest-preset-angular` `17.0.3`, `angular-cli-ghpages` `3.1.2` |
 
 ---
 
@@ -500,7 +501,124 @@ Execute the refactoring incrementally so the app stays green and deployable afte
 
 ---
 
-## 6. Prioritized Remediation Roadmap
+## 6. Dependency Update & Framework Migration Plan (Angular 22 + Nx 24)
+
+Target versions and peer constraints below were verified directly against `https://registry.npmjs.org/` on `2026-12-23`.
+
+### 6.1 Target Platform Baseline & Hard Compatibility Constraints
+
+Before updating any package, enforce these five compatibility guardrails from upstream `peerDependencies` and `engines`:
+
+1. **Node.js `>=24.15.0` (or `>=26.0.0`)**: Required by `@angular/core@22.3.4`, `@angular/cli@22.3.2`, and `@angular/build@22.3.2` (`^22.22.3 || ^24.15.0 || >=26.0.0`). Update `package.json` `engines.node` from `"24"` to `">=24.15.0"` and confirm `actions/setup-node@v4` in `.github/workflows/deploy.yml` resolves `>=24.15.0`.
+2. **TypeScript `~6.0.3` (do NOT upgrade to `7.x`)**: Latest npm TypeScript is `7.1.2`, but `@angular/build@22.3.2` and `@angular/compiler-cli@22.3.4` strictly require `typescript: ">=6.0 <6.1"`, `typescript-eslint@8.77.0` requires `<6.1.0`, and `nx@24.1.1` requires `^5.8.0 || ^6.0.0`. Pin to `~6.0.3`.
+3. **Three.js `~0.187.0` & `@types/three` `~0.187.0` (do NOT upgrade to `0.188.0`)**: Latest npm `three` is `0.188.0`, but `angular-three@5.1.1` and `angular-three-soba@5.1.1` enforce `three: ">=0.157.0 <0.188.0"`. Pin both to `~0.187.0` until `angular-three` widens its peer range.
+4. **`camera-controls` `^2.8.0` (do NOT upgrade to `3.x`)**: Latest npm `camera-controls` is `3.1.2`, but `angular-three-soba@5.1.1` requires `camera-controls: "^2.8.0"`. Stay on 2.x.
+5. **SWC Toolchain Minimums**: `nx@24.1.1` requires `@swc/core: "^1.15.8"` and `@swc-node/register: "^1.11.1"`, and `@swc/core@1.16.32` requires `@swc/helpers: ">=0.5.17"`. All three must upgrade together.
+
+### 6.2 Complete Package Upgrade Matrix
+
+#### Angular Core, Material & Runtime
+
+| Package | Current | Target | Peer / Compatibility Notes |
+| :--- | :--- | :--- | :--- |
+| `@angular/core`, `@angular/common`, `@angular/compiler`, `@angular/forms`, `@angular/platform-browser`, `@angular/platform-browser-dynamic`, `@angular/router` | `20.1.8` | `22.3.4` | Requires `rxjs ^6.5.3 \|\| ^7.4.0`, `zone.js ~0.15.0 \|\| ~0.16.0`, Node `^22.22.3 \|\| ^24.15.0 \|\| >=26` |
+| `@angular/material`, `@angular/cdk` | `20.1.7` | `22.3.5` | Matches `@angular/core ^22.0.0 \|\| ^23.0.0` |
+| `rxjs` | `~7.8.0` | `~7.8.2` | Stay on v7 (v9 is beta) |
+| `zone.js` | `~0.15.0` | `~0.16.4` | Supported by Angular 22 (zoneless can be evaluated later) |
+| `papaparse` | `^5.5.3` | `^5.7.2` | Minor/patch update |
+
+#### Nx Workspace, Angular Build & Compiler Toolchain
+
+| Package | Current | Target | Peer / Compatibility Notes |
+| :--- | :--- | :--- | :--- |
+| `nx`, `@nx/angular`, `@nx/devkit`, `@nx/eslint`, `@nx/eslint-plugin`, `@nx/jest`, `@nx/js`, `@nx/playwright`, `@nx/web`, `@nx/workspace` | `21.4.0` | `24.1.1` | `@nx/angular@24.1.1` supports Angular `20–22` (`>=20.0.0 <23.0.0`) |
+| `@angular/build`, `@angular/cli`, `@angular-devkit/core`, `@angular-devkit/schematics`, `@schematics/angular` | `20.1.6` / `~20.1.0` | `22.3.2` | Requires Node `>=24.15.0` (or `^22.22.3` / `>=26`), `typescript >=6.0 <6.1` |
+| `@angular/compiler-cli`, `@angular/language-service` | `20.1.8` | `22.3.4` | Matches `@angular/core`; requires `typescript >=6.0 <6.1` |
+| `typescript` | `~5.8.2` | `~6.0.3` | Strictly `<6.1`; do **not** install `7.1.2` |
+| `@swc/core` | `~1.5.7` | `^1.16.32` | Required by `nx@24.1.1` (`^1.15.8`) |
+| `@swc-node/register` | `~1.9.1` | `^1.12.1` | Required by `nx@24.1.1` (`^1.11.1`) |
+| `@swc/helpers` | `~0.5.11` | `~0.5.24` | Required by `@swc/core@1.16.32` (`>=0.5.17`) |
+| `tslib` | `^2.3.0` | `^2.9.1` | Matches `@angular/build` peer `^2.3.0` |
+| `angular-cli-ghpages` | `^2.0.3` | `^3.1.2` | Supports `@angular/cli >=18.0.0 <23.0.0` |
+| `@types/node` | `24.3.0` | `^24.x` | Keep aligned with Node 24 runtime (bump to `^26` only if moving to Node 26) |
+
+#### 3D Visualization Stack (`angular-three` v5 Stable)
+
+| Package | Current | Target | Peer / Compatibility Notes |
+| :--- | :--- | :--- | :--- |
+| `angular-three`, `angular-three-soba`, `angular-three-plugin` | `4.0.0-next.115` | `5.1.1` | Stable release; requires `@angular/core >=22.3.2 <23.0.0`, `three >=0.157.0 <0.188.0` |
+| `ngxtension` | `^5.1.0` | `^7.3.1` | Peer of `angular-three` (`>=3.0.0`); supports `@angular/core >=19.0.0` |
+| `three`, `@types/three` | `^0.178.0` / `^0.178.1` | `~0.187.0` | Strictly `<0.188.0`; do **not** install `0.188.0` |
+| `three-stdlib` | `^2.0.0` | `^2.36.1` | Within `soba` peer `^2.0.0` |
+| `three-custom-shader-material` | `~6.3.0` | `~6.4.0` | Within `soba` peer `>=5.5.0 <6.5.0` |
+| `three-mesh-bvh` | `~0.9.0` | `~0.10.1` | Within `soba` peer `>=0.5.0 <0.11.0` |
+| `troika-three-text` | `~0.52.0` | `~0.54.0` | Within `soba` peer `>=0.47.0 <0.55.0` |
+| `camera-controls` | `^2.8.0` | `^2.8.0` | **Hold on 2.x**; `soba@5.1.1` requires `^2.8.0` (do **not** install `3.1.2`) |
+| `maath` | `~0.10.0` | `~0.10.8` | Within `soba` peer `>=0.10.0 <0.11.0` |
+| `meshline` | `^3.1.0` | `^3.3.1` | Within `soba` peer `^3.1.0` |
+| `hls.js` | `^1.5.0` | `^1.7.5` | Within `soba` peer `>=1.5.0` |
+| `stats-gl` | `^2.0.0` | `^4.2.3` | Within `soba` peer `>=2.0.0` |
+| `@pmndrs/vanilla` | `^1.24.1` | `^1.25.0` | Within `soba` peer `^1.24.0` |
+| `@monogrid/gainmap-js` | `^3.0.0` | `^3.7.5` | Within `soba` peer `^3.0.0` |
+
+#### Data Grid (`ag-grid`)
+
+| Package | Current | Target | Peer / Compatibility Notes |
+| :--- | :--- | :--- | :--- |
+| `ag-grid-angular` | `^34.0.2` | `^37.0.0` | Requires `@angular/core >=21.0.0`, `@angular/common >=21.0.0` |
+| `ag-grid-community` | *(not declared)* | `^37.0.0` | **Add explicitly** to `package.json` `dependencies` (**H-05**) |
+
+#### Testing, Linting & Formatting
+
+| Package | Current | Target | Peer / Compatibility Notes |
+| :--- | :--- | :--- | :--- |
+| `jest`, `jest-environment-jsdom` | `30.0.5` | `30.5.2` | Compatible with `@nx/jest@24.1.1` (`^29 \|\| ^30`) |
+| `jest-util` | `30.0.5` | `30.5.1` | Align with Jest 30 minor |
+| `jest-preset-angular` | `15.0.0` | `17.0.3` | Supports `@angular/core >=20.0.0 <23.0.0`, `jest ^30`, `typescript >=5.8`, `jsdom >=26` |
+| `ts-jest` | `29.4.1` | `29.4.15` | Supports `typescript >=4.3 <7` |
+| `@playwright/test` | `^1.36.0` | `^1.66.1` | Satisfies `@nx/playwright@24.1.1` (`^1.36.0`) |
+| `eslint` | `^9.8.0` | `^10.17.0` | Supported by `nx`, `angular-eslint`, `typescript-eslint` (can stay `^9.x` during step 1, then bump) |
+| `@eslint/js` | `^9.8.0` | `^10.0.1` | Matches `eslint ^10.0.0` |
+| `angular-eslint` | `^20.0.0` | `^22.9.0` | Matches Angular 22; supports `eslint ^9 \|\| ^10` |
+| `typescript-eslint` | `^8.29.0` | `^8.77.0` | Supports `typescript >=4.8.4 <6.1.0` |
+| `eslint-config-prettier` | `^10.0.0` | `^10.2.0` | Compatible with ESLint 9 & 10 |
+| `eslint-plugin-playwright` | `^1.6.2` | `^2.12.3` | Compatible with ESLint 9 & 10 |
+| `prettier` | `^3.6.2` | `^3.10.3` | Formatting update |
+
+### 6.3 Recommended Step-by-Step Migration Procedure
+
+Upgrade major versions sequentially using Nx migrations rather than jumping 2–3 majors in a single edit:
+
+1. **Pre-flight**:
+   - Confirm Node `>=24.15.0` locally and in `.github/workflows/deploy.yml`, and update `package.json` `engines.node` to `">=24.15.0"`.
+   - Fix `src/app/app.spec.ts` (**C-01**) so the test suite serves as a regression safety net.
+   - Delete the leftover `migrations.json` file from the repository root (**L-02**).
+2. **Step Nx & Angular Across Majors**:
+   - `npx nx migrate 22` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `test`, `build`.
+   - `npx nx migrate 23` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `test`, `build`.
+   - `npx nx migrate 24.1.1` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` (confirm `@angular/*` reaches `22.3.4`, `@angular/material`/`cdk` `22.3.5`, `@angular/cli`/`build` `22.3.2`, `typescript` `~6.0.3`, `@swc/core` `^1.16.32`, `@swc-node/register` `^1.12.1`, `@swc/helpers` `~0.5.24`, `angular-eslint` `^22.9.0`, and `jest-preset-angular` `17.0.3`).
+   - Upgrade `angular-cli-ghpages` to `^3.1.2`.
+3. **Migrate 3D Stack (`angular-three` 4-next → 5.1.1)**:
+   - Upgrade `angular-three`, `angular-three-soba`, and `angular-three-plugin` to `5.1.1`, `ngxtension` to `^7.3.1`, `three` and `@types/three` to `~0.187.0`, and companion soba peer deps (holding `camera-controls` on `^2.8.0`).
+   - Review breaking API changes between `4.0.0-next.115` and `5.1.1` in `src/app/app.config.ts` (`provideNgtRenderer`), `src/app/components/landing-location/landing-location.component.ts` (`NgtCanvas`, `*canvasContent`), and `src/app/components/mars-scene/*.ts` (`beforeRender`, `extend`, `NgtArgs`, `textureResource`, `gltfResource`).
+4. **Migrate AG Grid (`34 → 37`), Testing & Linting**:
+   - Upgrade `ag-grid-angular` to `^37.0.0` and add `ag-grid-community` `^37.0.0` explicitly; review AG Grid 35/36/37 breaking changes in `ui-table.register.ts`, `ui-table.component.ts` (`themeMaterial`, `rowSelection`), `icons-renderer.component.ts`, and both custom filter components.
+   - Upgrade `jest`, `jest-environment-jsdom`, `jest-util`, `ts-jest`, `@playwright/test`, `eslint` v10 + `@eslint/js` v10 + `eslint-plugin-playwright` v2, and `prettier`.
+5. **Code & Config Verification Checklist**:
+   - Review Angular Material 20 → 22 M3 Sass API changes in `src/styles.scss` and `src/_mat-theme-colors.scss`.
+   - Modernize `tsconfig.spec.json`: `target: "es2016"` and `moduleResolution: "node10"` are legacy settings that may trigger TypeScript 6.0 deprecations or errors.
+   - Run `yarn nx run surviving-mars-stats:lint`, `yarn nx run surviving-mars-stats:test`, `yarn nx run surviving-mars-stats:build:production`, and `yarn nx run e2e:e2e`.
+   - Manually smoke-test `/`, `/vanilla`, `/relaunched`, `/faq`, dark/light mode switching, WebGL2 Mars/Phobos/Deimos rendering, and CSV loading/filtering.
+
+### 6.4 Optional Deferred Upgrades (Keep Separate from Core Migration)
+
+- **Tailwind CSS `^3.0.2` → `4.3.5`**: `@angular/build@22.3.2` still supports Tailwind v3 (`^2.0.0 || ^3.0.0 || ^4.0.0`). Defer Tailwind v4's CSS-first rewrite (`@import "tailwindcss";`, `@tailwindcss/postcss`, replacing `tailwind.config.js` and `preflight: false` handling) to a dedicated PR.
+- **Zoneless Angular (`provideZonelessChangeDetection`)**: Angular 22 supports zoneless change detection; evaluate only after completing `OnPush` adoption (**M-06**) and confirming compatibility with `angular-three@5.1.1` and `ag-grid-angular@37.0.0`.
+- **Vitest Test Runner**: `@angular/build@22.3.2` supports Vitest (`^4.0.8 || ^5.0.0`), though Jest 30 + `jest-preset-angular@17.0.3` remains fully supported if keeping Jest.
+
+---
+
+## 7. Prioritized Remediation Roadmap
 
 ### Phase 1 — Correctness & Stability (P0)
 
@@ -511,13 +629,13 @@ Execute the refactoring incrementally so the app stays green and deployable afte
 5. Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
 6. Display `rare_metals` in the details panel (**M-01**) and add `rel="noopener noreferrer"` to external links (**M-05**).
 
-### Phase 2 — Performance, Type Safety & CI (P1)
+### Phase 2 — Platform Upgrade, Performance, Type Safety & CI (P1)
 
-1. Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
-2. Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
-3. Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
-4. Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
-5. Declare `ag-grid-community` explicitly in `package.json` (**H-05**).
+1. Execute the sequential **Angular 22 + Nx 24 + `angular-three` 5.1.1 + AG Grid 37** migration (**H-05**, **Section 6**), explicitly declaring `ag-grid-community` and keeping `typescript ~6.0.3`, `three ~0.187.0`, and `camera-controls ^2.8.0`.
+2. Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
+3. Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
+4. Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
+5. Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
 6. Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
 
 ### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
@@ -527,4 +645,4 @@ Execute the refactoring incrementally so the app stays green and deployable afte
 3. Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
 4. Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
 5. Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
-6. Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), remove `migrations.json`, and rewrite `README.md` (**M-06**, **L-02**).
+6. Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
