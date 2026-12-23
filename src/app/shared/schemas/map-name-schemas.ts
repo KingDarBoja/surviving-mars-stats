@@ -16,8 +16,8 @@ export enum SurvivingMarsMapName {
   BlankBigCliffsCMix_01 = 'BlankBigCliffsCMix_01',
   BlankBigCliffsCMix_02 = 'BlankBigCliffsCMix_02',
   BlankBigCrater_01 = 'BlankBigCrater_01',
-  BlankBigCraterCMix_01 = 'BlankBigCraterCMix_01',
-  BlankBigCraterCMix_02 = 'BlankBigCraterCMix_02',
+  BlankBigCratersCMix_01 = 'BlankBigCratersCMix_01',
+  BlankBigCratersCMix_02 = 'BlankBigCratersCMix_02',
   BlankBigHeartCMix_03 = 'BlankBigHeartCMix_03',
   BlankBigTerraceCMix_01 = 'BlankBigTerraceCMix_01',
   BlankBigTerraceCMix_02 = 'BlankBigTerraceCMix_02',
@@ -68,9 +68,9 @@ export const SurvivingMarsMapNameI18N = {
   [SurvivingMarsMapName.BlankBigCliffsCMix_01]: 'Big Cliffs Mix 01',
   [SurvivingMarsMapName.BlankBigCliffsCMix_02]: 'Big Cliffs Mix 02',
   [SurvivingMarsMapName.BlankBigCrater_01]: 'Big Crater 01',
-  [SurvivingMarsMapName.BlankBigCraterCMix_01]: 'Big Crater Mix 01',
-  [SurvivingMarsMapName.BlankBigCraterCMix_02]: 'Big Crater Mix 02',
-  [SurvivingMarsMapName.BlankBigHeartCMix_03]: 'Big Hear Mix 03',
+  [SurvivingMarsMapName.BlankBigCratersCMix_01]: 'Big Crater Mix 01',
+  [SurvivingMarsMapName.BlankBigCratersCMix_02]: 'Big Crater Mix 02',
+  [SurvivingMarsMapName.BlankBigHeartCMix_03]: 'Big Heart Mix 03',
   [SurvivingMarsMapName.BlankBigTerraceCMix_01]: 'Big Terrace Mix 01',
   [SurvivingMarsMapName.BlankBigTerraceCMix_02]: 'Big Terrace Mix 02',
   [SurvivingMarsMapName.BlankBigTerraceCMix_03]: 'Big Terrace Mix 03',
@@ -97,3 +97,17 @@ export const SurvivingMarsMapNameI18N = {
   [SurvivingMarsMapName.BlankUnderground_03]: 'Underground 03',
   [SurvivingMarsMapName.BlankUnderground_04]: 'Underground 04',
 } as const;
+
+const UNDERGROUND_MAPS: ReadonlySet<SurvivingMarsMapId> = new Set([
+  SurvivingMarsMapName.BlankUnderground_01,
+  SurvivingMarsMapName.BlankUnderground_02,
+  SurvivingMarsMapName.BlankUnderground_03,
+  SurvivingMarsMapName.BlankUnderground_04,
+]);
+
+export function getSurvivingMarsMapImagePath(
+  mapId: SurvivingMarsMapId,
+): string {
+  const ext = UNDERGROUND_MAPS.has(mapId) ? 'jpg' : 'png';
+  return `images/maps/${mapId}.${ext}`;
+}

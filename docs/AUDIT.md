@@ -76,7 +76,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
   - Update `e2e/src/example.spec.ts` to assert actual headings/routes (and add smoke checks for `/vanilla`, `/relaunched`, and `/faq`).
   - Add targeted unit tests for `LocaleService`, `CustomSetFilterComponent`, `CustomArrayFilterComponent`, and row-formatting logic.
 
-#### C-02: Schema-to-CSV & Map Image Mismatches (84 Affected Rows per CSV, 6 Broken Map Image Paths)
+#### C-02: Schema-to-CSV & Map Image Mismatches (84 Affected Rows per CSV, 6 Broken Map Image Paths) — **RESOLVED (Phase 1)**
+
+- **Status**: ✅ Resolved. Renamed `BlankBigCraterCMix_01`/`02` to `BlankBigCratersCMix_01`/`02`, fixed `'Big Heart Mix 03'`, and added `getSurvivingMarsMapImagePath()` in `map-name-schemas.ts` (used by `landing-location-table.component.ts`). Verified 45/45 images exist and 0 unknown map names across all 8 CSVs.
 
 - **Files**:
   - `src/app/shared/schemas/map-name-schemas.ts` (lines 19–20, 75)
@@ -632,12 +634,13 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 ### Phase 1 — Correctness & Stability (P0)
 
-- [ ] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
+- [x] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
 - [ ] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
 - [ ] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
 - [ ] Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
 - [ ] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
-- [ ] Display `rare_metals` in the details panel (**M-01**) and add `rel="noopener noreferrer"` to external links (**M-05**).
+- [ ] Display `rare_metals` in the details panel (**M-01**).
+- [ ] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).
 
 ### Phase 2 — Performance, Type Safety & CI (P1)
 

@@ -29,6 +29,7 @@ import {
 } from '../../shared/schemas';
 import { LocaleService } from '../../shared/services';
 import {
+  getSurvivingMarsMapImagePath,
   SurvivingMarsBreakthroughVersions,
   SurvivingMarsMapNameI18N,
   type SurvivingMarsMapId,
@@ -124,7 +125,7 @@ type LandingLocationColDef =
               <img
                 class="sms-image"
                 [alt]="selLoc.map_name_view"
-                [src]="'images/maps/' + selLoc.map_name + '.png'"
+                [src]="getMapImagePath(selLoc.map_name)"
               />
             } @else {
               <!-- Placeholder image -->
@@ -319,6 +320,7 @@ export class LandingLocationTableComponent {
 
   readonly breakthroughIcon = BreakthroughIcon;
   readonly gameVersions = Object.values(SurvivingMarsBreakthroughVersions);
+  protected readonly getMapImagePath = getSurvivingMarsMapImagePath;
 
   rowData = signal<LandingLocationSchemaColumn[]>([]);
   readonly colDefs: LandingLocationColDef[] = [
