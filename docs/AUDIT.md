@@ -271,7 +271,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Impact**: Extra change-detection work in table/3D views, slightly bloated stylesheet, unnecessary external request, and noisy console output.
 - **Recommended Fix**: Adopt `ChangeDetectionStrategy.OnPush` across components, consolidate Material dark-theme emission (`color-scheme: dark` with `mat.theme` emitting light/dark variables once or using `theme-type`), replace `placehold.co` with a local SVG/CSS placeholder, and remove startup `console.log` calls.
 
-#### M-07: Monolithic UI Structure & Lack of Atomic Component Granularity
+#### M-07: Monolithic UI Structure & Lack of Atomic Component Granularity — **RESOLVED (Phase 3 Step 3.5)**
+
+- **Status**: ✅ Resolved. Completed full Brad Frost Atomic Design migration: `core/services/` (`ThemeService`, `LandingLocationSelectionService`), `shared/services/` (`LandingLocationDataService` + Web Worker, 9-locale `LocaleService`), `ui/atoms/` (7 primitives + inline SVG fallback), `ui/molecules/` (6 molecules + upgraded AG Grid filters), `ui/organisms/` (`NavigationBar`, `LocationSummaryCard`, `BreakthroughListCard`), `ui/templates/` (`AppShellTemplate`, `ContentPageTemplate`, `LandingExplorerTemplate`), and smart `OnPush` lazy pages. Removed monolithic `navigation` and `landing-location` components.
 
 - **Files**:
   - `src/app/components/landing-location/landing-location-table.component.ts` (610 lines)
@@ -643,7 +645,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 ### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
 
-- [ ] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
+- [x] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
 - [ ] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, TBN or PBR, `w = 1.0`), and add WebGL2 fallback (**M-02**).
 - [ ] Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
 - [ ] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).

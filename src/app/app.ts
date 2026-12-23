@@ -1,28 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
-import { NavigationBarComponent } from './ui/organisms';
+import { AppShellTemplateComponent } from './ui/templates';
 
-/**
- * In order to render your scene graph properly, Angular Three needs to wait
- * until it finishes setting up the context (i.e: store) before rendering. This
- * is where `NgtCanvasContent` directive comes in. It acts purely as an anchor
- * so `NgtCanvas` can render the content when it is ready.
- */
 @Component({
-  imports: [RouterModule, NavigationBarComponent],
+  imports: [RouterModule, AppShellTemplateComponent],
   standalone: true,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'app-root',
   styleUrl: './app.scss',
   template: `
-    <sms-navigation-bar />
-
-    <div class="container mx-auto py-4">
-      <div class="p-4 mx-4 sms-border">
-        <router-outlet></router-outlet>
-      </div>
-    </div>
+    <sms-app-shell-template>
+      <router-outlet />
+    </sms-app-shell-template>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

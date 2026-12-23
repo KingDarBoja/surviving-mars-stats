@@ -1,33 +1,19 @@
-<section class="flex flex-col gap-2">
-  <div class="">
-    <h3>About this website</h3>
-    <p>
-      This site is dedicated for those Surviving Mars players that want to be
-      able to locate a landing area of their preference. You can perform any
-      filtering and sorting using the table tools and also display the landing
-      location details such as topography, difficulty, breakthrough
-      technologies, etc.
-    </p>
-  </div>
+<sms-content-page-template>
+  <sms-faq-section title="About this website">
+    This site is dedicated for those Surviving Mars players that want to be able
+    to locate a landing area of their preference. You can perform any filtering
+    and sorting using the table tools and also display the landing location
+    details such as topography, difficulty, breakthrough technologies, etc.
+  </sms-faq-section>
 
-  <hr class="w-full" />
+  <sms-faq-section title="Source data">
+    Specially thanks to ChoGGi for providing all the CSV files for each version
+    of the game (including DLCs). You can find those in this
+    <sms-external-link [href]="sourceDataRepo">GitHub repository</sms-external-link>.
+  </sms-faq-section>
 
-  <div class="">
-    <h3>Source data</h3>
-    <p>
-      Specially thanks to ChoGGi for providing all the CSV files for each
-      version of the game (including DLCs). You can find those in this
-      <a [href]="sourceDataRepo" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
-    </p>
-  </div>
-
-  <hr class="w-full" />
-
-  <div class="">
-    <h3>How do I report a bug?</h3>
-    <p>
-      You can report those on the <a [href]="githubRepo" target="_blank" rel="noopener noreferrer">GitHub
-      repository</a>.
-    </p>
-  </div>
-</section>
+  <sms-faq-section title="How do I report a bug?" [showDivider]="false">
+    You can report those on the
+    <sms-external-link [href]="githubRepo">GitHub repository</sms-external-link>.
+  </sms-faq-section>
+</sms-content-page-template>
