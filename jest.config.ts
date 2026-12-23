@@ -13,6 +13,12 @@ module.exports = {
     ],
   },
   transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
+  moduleNameMapper: {
+    '(.*)/csv-worker\\.factory$':
+      '<rootDir>/src/test-mocks/csv-worker.factory.mock.ts',
+    '^\\./csv-worker\\.factory$':
+      '<rootDir>/src/test-mocks/csv-worker.factory.mock.ts',
+  },
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',
     'jest-preset-angular/build/serializers/ng-snapshot',

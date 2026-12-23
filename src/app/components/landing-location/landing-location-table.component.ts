@@ -1,10 +1,17 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatSelectChange, MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { BehaviorSubject, map, of, switchMap, tap } from 'rxjs';
-import Papa from 'papaparse';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSelectChange, MatSelectModule } from '@angular/material/select';
+import { BehaviorSubject, catchError, of, switchMap, tap } from 'rxjs';
 
 import {
   UiTableComponent,
@@ -18,85 +25,19 @@ import {
 } from '../../shared/ui-table';
 import {
   BreakthroughIcon,
-  LandingLocationTopography,
-  NamedLocation,
-  SurvivingMarsBreakthroughVersionValue,
-  SurvivingMarsNamedLocationMapping,
-  type Topography,
-  type BreakthroughLocaleSchema,
-  type BreakthroughName,
-  type LandingLocationSchema,
-} from '../../shared/schemas';
-import { LocaleService } from '../../shared/services';
-import {
   getSurvivingMarsMapImagePath,
+  LandingLocationTopography,
   SurvivingMarsBreakthroughVersions,
   SurvivingMarsMapNameI18N,
-  type SurvivingMarsMapId,
+  SurvivingMarsNamedLocationMapping,
+  type BreakthroughLocaleSchema,
+  type SurvivingMarsBreakthroughVersionValue,
 } from '../../shared/schemas';
-
-type LandingLocationSchemaColumn = {
-  /** */
-  coordinates: string;
-  /** Formatted as in-game. */
-  coordinates_view: string;
-  /** */
-  latitude_deg: number;
-  /** */
-  latitude: 'N' | 'S';
-  /** */
-  longitude_deg: number;
-  /** */
-  longitude: 'W' | 'E';
-  /** */
-  topography: Topography;
-  /** */
-  difficulty: number;
-  /** */
-  altitude: number;
-  /** In degrees */
-  temperature: number;
-  /* These are summaries that is displayed when the group is closed. */
-  sum_resources: number;
-  sum_disasters: number;
-  /** */
-  metals: number;
-  rare_metals: number;
-  concrete: number;
-  water: number;
-  dust_devils: number;
-  dust_storm: number;
-  meteors: number;
-  cold_waves: number;
-  /** These are fixed enum string. */
-  map_name: SurvivingMarsMapId;
-  /**
-   * English map name.
-   *
-   * @TODO implement transloco for switching languages.
-   */
-  map_name_view: string;
-  /** These can be empty or a fixed enum string. */
-  named_location: NamedLocation | null;
-  /* --------- ALL BREAKTHROUGHS --------- */
-  breakthroughs: BreakthroughLocaleSchema[];
-  breakthroughs_view: string[];
-  // breakthroughs_group: {
-  //   breakthrough_1: BreakthroughLocaleSchema;
-  //   breakthrough_2: BreakthroughLocaleSchema;
-  //   breakthrough_3: BreakthroughLocaleSchema;
-  //   breakthrough_4: BreakthroughLocaleSchema;
-  //   breakthrough_5: BreakthroughLocaleSchema;
-  //   breakthrough_6: BreakthroughLocaleSchema;
-  //   breakthrough_7: BreakthroughLocaleSchema;
-  //   breakthrough_8: BreakthroughLocaleSchema;
-  //   breakthrough_9: BreakthroughLocaleSchema;
-  //   breakthrough_10: BreakthroughLocaleSchema;
-  //   breakthrough_11: BreakthroughLocaleSchema;
-  //   breakthrough_12: BreakthroughLocaleSchema;
-  //   breakthrough_13: BreakthroughLocaleSchema;
-  // };
-};
+import {
+  LandingLocationDataService,
+  LocaleService,
+  type LandingLocationSchemaColumn,
+} from '../../shared/services';
 
 type LandingLocationColDef =
   | ColDef<LandingLocationSchemaColumn>
@@ -106,7 +47,9 @@ type LandingLocationColDef =
   standalone: true,
   selector: 'sms-landing-location-table',
   imports: [
+    MatButtonModule,
     MatFormFieldModule,
+    MatProgressBarModule,
     MatSelectModule,
     FormsModule,
     ReactiveFormsModule,
@@ -119,7 +62,6 @@ type LandingLocationColDef =
       <div class="col-span-5 md:col-span-2 sms-border">
         <h3 class="m-0 p-2 text-center sms-header">Map Name</h3>
         <div class="flex flex-col gap-1 items-center justify-center p-4">
-          <!-- Image goes here -->
           <div class="landing-map">
             @if (selLoc) {
               <img
@@ -128,7 +70,6 @@ type LandingLocationColDef =
                 [src]="getMapImagePath(selLoc.map_name)"
               />
             } @else {
-              <!-- Placeholder image -->
               <img
                 class="sms-image"
                 [alt]="'placeholder map'"
@@ -289,14 +230,38 @@ type LandingLocationColDef =
       </div>
     </section>
 
-    <mat-form-field>
-      <mat-label>Select game version</mat-label>
-      <mat-select (selectionChange)="selectedGV($event)">
-        @for (gameVersion of gameVersions; track gameVersion.id) {
-          <mat-option [value]="gameVersion">{{ gameVersion.label }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+    <div class="flex flex-wrap items-center gap-4 mb-2">
+      <mat-form-field>
+        <mat-label>Select game version</mat-label>
+        <mat-select
+          [value]="selectedVersion()"
+          [disabled]="loading()"
+          (selectionChange)="selectedGV($event)"
+        >
+          @for (gameVersion of gameVersions; track gameVersion.id) {
+            <mat-option [value]="gameVersion">{{
+              gameVersion.label
+            }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (loadError(); as errorMessage) {
+        <div
+          class="flex items-center gap-3 px-3 py-2 sms-border text-sm"
+          role="alert"
+        >
+          <span>{{ errorMessage }}</span>
+          <button mat-stroked-button type="button" (click)="retryLoad()">
+            Retry
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" class="mb-2" />
+    }
 
     <sms-ui-table
       gridId="landing-location-table"
@@ -322,14 +287,30 @@ type LandingLocationColDef =
   ],
 })
 export class LandingLocationTableComponent {
-  private readonly http = inject(HttpClient);
+  private readonly dataService = inject(LandingLocationDataService);
   private readonly localeService = inject(LocaleService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly breakthroughIcon = BreakthroughIcon;
   readonly gameVersions = Object.values(SurvivingMarsBreakthroughVersions);
   protected readonly getMapImagePath = getSurvivingMarsMapImagePath;
 
-  rowData = signal<LandingLocationSchemaColumn[]>([]);
+  readonly rowData = signal<LandingLocationSchemaColumn[]>([]);
+  readonly selectedLocation = signal<LandingLocationSchemaColumn | undefined>(
+    undefined,
+  );
+  readonly selectedVersion = signal<SurvivingMarsBreakthroughVersionValue>(
+    SurvivingMarsBreakthroughVersions.BASE,
+  );
+  readonly loading = signal(false);
+  readonly loadError = signal<string | null>(null);
+
+  private readonly _selectedGameVersion$ =
+    new BehaviorSubject<SurvivingMarsBreakthroughVersionValue>(
+      SurvivingMarsBreakthroughVersions.BASE,
+    );
+  private _gridStreamInitialized = false;
+
   readonly colDefs: LandingLocationColDef[] = [
     {
       minWidth: 140,
@@ -344,7 +325,6 @@ export class LandingLocationTableComponent {
       headerName: 'Named Location',
       filter: { component: CustomSetFilterComponent },
       filterParams: {
-        /** @TODO provide translation object. */
         options: Object.keys(SurvivingMarsNamedLocationMapping),
       },
     },
@@ -365,9 +345,9 @@ export class LandingLocationTableComponent {
       filter: { component: CustomArrayFilterComponent },
       filterParams: {
         operation: 'AND',
-        options: Object.values(
-          this.localeService.getAllBreakthroughLocales(),
-        ).map((x) => x.name_loc.en),
+        options: Object.values(this.localeService.getAllBreakthroughLocales())
+          .filter((x): x is BreakthroughLocaleSchema => Boolean(x))
+          .map((x) => x.name_loc.en),
       },
       valueFormatter: (params) => (params.value as string[]).join(', '),
     },
@@ -510,42 +490,31 @@ export class LandingLocationTableComponent {
     },
   ];
 
-  selectedLocation = signal<LandingLocationSchemaColumn>(undefined);
-  private readonly _selectedGameVersion$ =
-    new BehaviorSubject<SurvivingMarsBreakthroughVersionValue>(undefined);
-
-  private readonly _mapLocation$ = this._selectedGameVersion$
-    .asObservable()
-    .pipe(
-      switchMap((gameVersion) => {
-        if (gameVersion) {
-          return this.http
-            .get(gameVersion.path, {
-              responseType: 'text',
-            })
-            .pipe(
-              map((csvData) => this.parseCSV<LandingLocationSchema>(csvData)),
-            );
-        }
-        return of([] as LandingLocationSchema[]);
-      }),
-    );
-
-  private readonly parseCSV = <T>(csvData: string): T[] => {
-    const csv = Papa.parse<T>(csvData, {
-      skipEmptyLines: true,
-      header: true,
-      dynamicTyping: true, // Automatically convert numbers and booleans
-    });
-    return csv.data;
-  };
-
   gridReady() {
-    return this._mapLocation$
+    if (this._gridStreamInitialized) {
+      return;
+    }
+    this._gridStreamInitialized = true;
+
+    this._selectedGameVersion$
       .pipe(
-        tap((locationRows) => {
-          this.rowData.set(this.formatRows(locationRows));
+        switchMap((gameVersion) => {
+          this.loading.set(true);
+          this.loadError.set(null);
+          return this.dataService.loadVersion(gameVersion).pipe(
+            catchError(() => {
+              this.loadError.set(
+                'Failed to load landing location data. Please try again.',
+              );
+              return of([] as LandingLocationSchemaColumn[]);
+            }),
+          );
         }),
+        tap((rows) => {
+          this.rowData.set(rows);
+          this.loading.set(false);
+        }),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe();
   }
@@ -557,64 +526,11 @@ export class LandingLocationTableComponent {
   selectedGV({
     value,
   }: MatSelectChange<SurvivingMarsBreakthroughVersionValue>) {
+    this.selectedVersion.set(value);
     this._selectedGameVersion$.next(value);
   }
 
-  private formatRows(jsonRows: LandingLocationSchema[]) {
-    return jsonRows.map<LandingLocationSchemaColumn>((jr) => {
-      const formattedLat = jr['Latitude °'].toString().padStart(2, '0');
-      const formattedLong = jr['Longitude °'].toString().padStart(3, '0');
-      const btNames: BreakthroughName[] = [];
-      for (let index = 1; index <= 20; index++) {
-        const br = jr[`Breakthrough ${index}`] as BreakthroughName | undefined;
-        /** Make sure we push only existing breakthrough columns. */
-        if (br) {
-          btNames.push(br);
-        }
-      }
-      /** Map the breakthrough name into the id + locales. */
-      const btLocales = btNames.map((btName) =>
-        this.localeService.getBreakthroughLocale(btName),
-      );
-      return {
-        // coordinates: jr.Coordinates,
-        coordinates: `${formattedLat}${jr.Latitude}:${formattedLong}${jr.Longitude}`,
-        coordinates_view: `${jr['Latitude °']}${jr.Latitude}${jr['Longitude °']}${jr.Longitude}`,
-        latitude_deg: jr['Latitude °'],
-        latitude: jr.Latitude,
-        longitude_deg: jr['Longitude °'],
-        longitude: jr.Longitude,
-        topography: jr.Topography,
-        difficulty: jr['Difficulty Challenge'],
-        altitude: jr.Altitude,
-        temperature: jr.Temperature,
-        metals: jr.Metals,
-        rare_metals: jr['Rare Metals'],
-        concrete: jr.Concrete,
-        water: jr.Water,
-        dust_devils: jr['Dust Devils'],
-        dust_storm: jr['Dust Storms'],
-        meteors: jr.Meteors,
-        cold_waves: jr['Cold Waves'],
-        map_name: jr['Map Name'],
-        map_name_view: SurvivingMarsMapNameI18N[jr['Map Name']],
-        named_location: jr['Named Location']
-          ? (jr['Named Location'].trim() as NamedLocation)
-          : null,
-        /* Additional fields. */
-        breakthroughs: btLocales,
-        breakthroughs_view: btLocales.map((x) => x.name_loc.en),
-        // breakthroughs_group: btLocales.reduce(
-        //   (dict, locale, index) => {
-        //     dict[`breakthrough_${index + 1}`] = locale;
-        //     return dict;
-        //   },
-        //   {} as LandingLocationSchemaColumn['breakthroughs_group'],
-        // ),
-        sum_disasters:
-          jr['Dust Storms'] + jr['Dust Devils'] + jr.Meteors + jr['Cold Waves'],
-        sum_resources: jr.Metals + jr.Concrete + jr.Water + jr['Rare Metals'],
-      };
-    });
+  retryLoad() {
+    this._selectedGameVersion$.next(this.selectedVersion());
   }
 }

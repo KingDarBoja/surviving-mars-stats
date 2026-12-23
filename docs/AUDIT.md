@@ -163,16 +163,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
 - **Status**: ✅ Resolved. Converted all 4 routes in `src/app/app.routes.ts` to lazy `loadComponent` (also removing the duplicate `''` redirect route), moved `registerAgGridModules()` into `src/app/shared/ui-table/ui-table.component.ts`, and tightened production initial budgets in `project.json` to `1.5mb` warning / `2mb` error.
 - **Result**: Initial bundle dropped from **`2.91 MB`** (**`638.55 kB`** transfer) to **`1.40 MB`** (**`313.51 kB`** transfer), with zero budget warnings. Lazy chunks: `vanilla-component` `1.53 MB` (`333.47 kB` transfer), `faq-component` `1.57 kB`, `welcome-component` `829 B`, `relaunched-component` `356 B`. (Remaining initial weight is mostly `three` via root `provideNgtRenderer()`.)
 
-#### H-03: Synchronous Main-Thread CSV Parsing, No Caching, and Missing Loading/Error States
+#### H-03: Synchronous Main-Thread CSV Parsing, No Caching, and Missing Loading/Error States — **RESOLVED (Phase 2)**
 
-- **File**: `src/app/components/landing-location/landing-location-table.component.ts` (lines 418–485)
-- **Evidence**:
-  - `Papa.parse` runs synchronously on the main thread (no `worker: true`) for 15–21 MB CSV files (50,901 rows).
-  - `formatRows()` synchronously transforms all 50,901 rows and performs up to ~660k (`13 × 50,901`) or ~1.02M (`20 × 50,901`) `LocaleService.getBreakthroughLocale()` lookups per load.
-  - `_mapLocation$` does not cache results per version (`shareReplay` / `Map`), so toggling between game versions re-downloads and re-parses the full file.
-  - There is no loading indicator, no `catchError` handler/error state, and no default game version selected on load (the table starts completely empty).
-- **Impact**: Noticeable UI freezes when loading a dataset, poor perceived responsiveness, repeated bandwidth consumption, and silent failures on network errors.
-- **Recommended Fix**: Move CSV parsing to a Web Worker (PapaParse `worker: true` or custom worker), cache parsed datasets by `SurvivingMarsBreakthroughVersionId`, add loading/error signals and UI feedback, and consider preselecting a sensible default version or displaying a clear empty-state prompt.
+- **Status**: ✅ Resolved (also completes **M-07** Step 1). Extracted `LandingLocationDataService` (`src/app/shared/services/landing-location-data.service.ts`) with a dedicated Web Worker (`csv-parser.worker.ts`, `worker-DAPWGGZN.js` `19.78 kB` / `6.69 kB` transfer), per-version `shareReplay` caching with error eviction, typed breakthrough keys, and unit tests (`landing-location-data.service.spec.ts`). Refactored `LandingLocationTableComponent` to use `takeUntilDestroyed`, default `BASE` selection, indeterminate loading bar, and error banner with Retry.
 
 #### H-04: TypeScript Strict Mode Disabled
 
@@ -644,7 +637,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 ### Phase 2 — Performance, Type Safety & CI (P1)
 
 - [x] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
-- [ ] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
+- [x] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
 - [ ] Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
 - [ ] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
 - [ ] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
