@@ -97,7 +97,9 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
   - Fix `'Big Hear Mix 03'` to `'Big Heart Mix 03'`.
   - Add a schema-to-CSV/asset integrity check script to CI.
 
-#### C-03: Missing GitHub Pages SPA Routing Fallback
+#### C-03: Missing GitHub Pages SPA Routing Fallback — **RESOLVED (Phase 1)**
+
+- **Status**: ✅ Resolved. Enabled `withHashLocation()` in `provideRouter(appRoutes, withHashLocation())` inside `src/app/app.config.ts` so deep links and refreshes on `/vanilla`, `/relaunched`, and `/faq` never 404 on GitHub Pages.
 
 - **Files**:
   - `src/app/app.config.ts` (line 39)
@@ -641,7 +643,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 - [x] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
 - [x] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
 - [ ] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
-- [ ] Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
+- [x] Add GitHub Pages SPA fallback (`withHashLocation()` in `app.config.ts`) (**C-03**).
 - [x] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
 - [ ] Display `rare_metals` in the details panel (**M-01**).
 - [ ] Add `rel="noopener noreferrer"` to FAQ external links (**M-05**).

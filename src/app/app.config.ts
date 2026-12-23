@@ -5,7 +5,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withHashLocation } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
 import { provideNgtRenderer } from 'angular-three/dom';
@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes),
+    provideRouter(appRoutes, withHashLocation()),
     provideHttpClient(withXhr()),
     provideNgtRenderer(),
     provideAppInitializer(() => {
