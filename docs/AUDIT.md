@@ -158,23 +158,10 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
   - Compress GLB models with Draco or Meshopt and consider WebP/AVIF for textures and map previews.
   - Evaluate compact binary/JSON/dictionary-encoded formats (or split/indexed shards) for the 8 map datasets so clients avoid downloading 15–21 MB of repetitive text strings.
 
-#### H-02: Oversized Eagerly Loaded Initial JS Bundle (2.27 MB Raw)
+#### H-02: Oversized Eagerly Loaded Initial JS Bundle (2.27 MB Raw) — **RESOLVED (Phase 2)**
 
-- **Files**:
-  - `src/app/app.routes.ts` (lines 1–24)
-  - `project.json` (lines 33–45)
-  - `dist/surviving-mars-stats/browser/`
-- **Evidence**:
-  - Current production build output in `dist/surviving-mars-stats/browser/`:
-    - `main-PX2DFR43.js`: **2,327.3 KB**
-    - `polyfills-B6TNHZQ6.js`: **33.8 KB**
-    - `index.html`: **26.0 KB**
-    - `styles-REVENOFU.css`: **22.1 KB**
-    - `favicon.ico`: **14.7 KB**
-  - `app.routes.ts` statically imports all 4 page components instead of using lazy `loadComponent`, bundling Three.js, `angular-three`, `angular-three-soba`, AG Grid, and PapaParse into the initial chunk even on `/` and `/faq`.
-  - `project.json` raised the initial bundle budget to `1mb` warning / `3mb` error to suppress default Angular budget errors.
-- **Impact**: Slow initial page load and parse/compile time on mobile and low-bandwidth connections.
-- **Recommended Fix**: Convert routes in `app.routes.ts` to `loadComponent`, isolate `provideNgtRenderer()` / AG Grid module registration if possible to the lazy `/vanilla` feature, and tighten budgets back toward Angular defaults.
+- **Status**: ✅ Resolved. Converted all 4 routes in `src/app/app.routes.ts` to lazy `loadComponent` (also removing the duplicate `''` redirect route), moved `registerAgGridModules()` into `src/app/shared/ui-table/ui-table.component.ts`, and tightened production initial budgets in `project.json` to `1.5mb` warning / `2mb` error.
+- **Result**: Initial bundle dropped from **`2.91 MB`** (**`638.55 kB`** transfer) to **`1.40 MB`** (**`313.51 kB`** transfer), with zero budget warnings. Lazy chunks: `vanilla-component` `1.53 MB` (`333.47 kB` transfer), `faq-component` `1.57 kB`, `welcome-component` `829 B`, `relaunched-component` `356 B`. (Remaining initial weight is mostly `three` via root `provideNgtRenderer()`.)
 
 #### H-03: Synchronous Main-Thread CSV Parsing, No Caching, and Missing Loading/Error States
 
@@ -270,7 +257,7 @@ Findings are grouped by severity (`Critical`, `High`, `Medium`, `Low`).
   - `src/app/components/navigation/navigation.component.html` (lines 4–10, 44–57)
   - `src/app/pages/faq/faq.component.html` (lines 18, 28)
 - **Evidence**:
-  - `app.routes.ts` contains an unreachable duplicate route `{ path: '', redirectTo: '', pathMatch: 'full' }` directly after `{ path: '', component: WelcomeComponent }`.
+  - ~~`app.routes.ts` contains an unreachable duplicate route `{ path: '', redirectTo: '', pathMatch: 'full' }` directly after `{ path: '', component: WelcomeComponent }`.~~ **✅ Fixed in Phase 2 (`H-02`)**.
   - `navigation.component.ts` compares `event.url === '/relaunched'`, which misses URLs with query parameters/fragments or redirects; `event.urlAfterRedirects` (path-only) is safer.
   - `navigation.component.ts` calls `localStorage.getItem`/`setItem` without `try/catch` and casts the stored value with `as Theme` without validation.
   - `navigation.component.html` omits the light/dark theme toggle from the mobile `<mat-menu>`, and places `routerLink="./"` directly on an `<img>` instead of wrapping it in an `<a>` element (not keyboard focusable).
@@ -352,6 +339,7 @@ All checks executed during this audit were read-only:
 | **Post-Migration Lint** | `yarn nx run surviving-mars-stats:lint --output-style=static` | Pass — `0 errors, 22 warnings` (7 pre-existing + 15 temporary `prefer-on-push` warnings tracked for **M-06**) |
 | **Post-Migration Build** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass — `main-WQFFEMPO.js` `2.85 MB`, `polyfills` `36.59 kB`, `styles` `22.64 kB` (`2.91 MB` initial / `638.55 kB` transfer; near `3 MB` error budget — reinforces **H-02**) |
 | **Post-Phase 1 Unit Tests** | `yarn nx run surviving-mars-stats:test --output-style=static` | Pass — `5/5 suites, 12/12 tests passed` (`2.65s`) |
+| **Post-H-02 Lazy Bundle** | `yarn nx run surviving-mars-stats:build:production --output-style=static` | Pass (0 budget warnings) — initial **`1.40 MB`** (`313.51 kB` transfer), lazy `vanilla` `1.53 MB` (`333.47 kB` transfer) |
 
 ---
 
@@ -655,7 +643,7 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 ### Phase 2 — Performance, Type Safety & CI (P1)
 
-- [ ] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
+- [x] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
 - [ ] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
 - [ ] Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
 - [ ] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).

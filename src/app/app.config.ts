@@ -11,11 +11,7 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { provideNgtRenderer } from 'angular-three/dom';
 
 import { appRoutes } from './app.routes';
-import { registerAgGridModules } from './shared/ui-table/ui-table.register';
 import { LocaleService } from './shared/services';
-
-/** Register AG-Grid Modules by calling this function. */
-registerAgGridModules();
 
 /** Pre-load locale data on APP INIT. */
 function initializerLocaleFn() {

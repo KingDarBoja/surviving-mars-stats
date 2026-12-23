@@ -18,7 +18,12 @@ import type {
   GridApi,
 } from 'ag-grid-community';
 
+import { registerAgGridModules } from './ui-table.register';
+
 export type { ColDef, ColGroupDef } from 'ag-grid-community';
+
+/** Register AG-Grid modules lazily when the table chunk loads. */
+registerAgGridModules();
 
 @Component({
   standalone: true,
