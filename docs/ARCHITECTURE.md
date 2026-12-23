@@ -148,7 +148,9 @@ flowchart LR
 
 - `MarsCanvasComponent` performs a `webgl2` capability check and renders `<ngt-canvas>` when supported or an accessible fallback card otherwise.
 - `MarsScene` applies Mars's `-25.2°` axial tilt declaratively; `MarsAtmosphereMeshComponent` applies `[scale]="[1.25, 1.25, 1.25]"` declaratively with corrected GLSL3 `vec4(position, 1.0)`.
-- `MarsMeshComponent` uses `FrontSide` shading and wraps the planet sphere + coordinate marker sphere inside a rotating `<ngt-group>`. Selecting a table row updates `LandingLocationSelectionService`, places a marker via `latLonToCartesian()`, and smoothly interpolates longitude toward the camera (`getTargetPlanetYRotation()`). When cleared, Mars resumes idle delta-timed rotation.
+- `MarsMeshComponent` uses `FrontSide` shading and wraps the planet sphere + `MarsHexMarkerComponent` inside a rotating `<ngt-group>`. Selecting a table row updates `LandingLocationSelectionService`, computes the marker position via `latLonToCartesian()` and surface-normal orientation via `getSurfaceNormalQuaternion()`, and smoothly interpolates longitude toward the camera (`getTargetPlanetYRotation()`). When cleared, Mars resumes idle delta-timed rotation.
+- `MarsHexMarkerComponent` renders a pointy-top hexagonal landing marker tangent to the Martian surface (translucent hex fill, crisp hex outline ring, delta-timed pulsing outer hex halo, and central beacon dot) along with a 3D-projected `NgtsHTML` badge displaying the selected coordinates and map name.
+- `MarsCanvasComponent` isolates the WebGL2 viewport (`isolation: isolate`) and renders a collapsible in-scene Map Name HUD panel reusing `LocationSummaryCardComponent` in compact mode so all localized map stats, resources, and disasters remain visible directly within the scene.
 - `PhobosComponent` and `DeimosComponent` load NASA GLB models with delta-scaled orbital/self rotations.
 
 ---
