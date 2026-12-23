@@ -587,28 +587,26 @@ Before updating any package, enforce these five compatibility guardrails from up
 
 ### 6.3 Recommended Step-by-Step Migration Procedure
 
-Upgrade major versions sequentially using Nx migrations rather than jumping 2–3 majors in a single edit:
+Upgrade major versions sequentially using Nx migrations rather than jumping 2–3 majors in a single edit. Because Phase 0 runs before Phase 1 (**C-01** unit tests are repaired right after migration), `lint` and `build:production` serve as the Phase 0 verification gates:
 
-1. **Pre-flight**:
-   - Confirm Node `>=24.15.0` locally and in `.github/workflows/deploy.yml`, and update `package.json` `engines.node` to `">=24.15.0"`.
-   - Fix `src/app/app.spec.ts` (**C-01**) so the test suite serves as a regression safety net.
-   - Delete the leftover `migrations.json` file from the repository root (**L-02**).
-2. **Step Nx & Angular Across Majors**:
-   - `npx nx migrate 22` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `test`, `build`.
-   - `npx nx migrate 23` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `test`, `build`.
-   - `npx nx migrate 24.1.1` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` (confirm `@angular/*` reaches `22.3.4`, `@angular/material`/`cdk` `22.3.5`, `@angular/cli`/`build` `22.3.2`, `typescript` `~6.0.3`, `@swc/core` `^1.16.32`, `@swc-node/register` `^1.12.1`, `@swc/helpers` `~0.5.24`, `angular-eslint` `^22.9.0`, and `jest-preset-angular` `17.0.3`).
-   - Upgrade `angular-cli-ghpages` to `^3.1.2`.
-3. **Migrate 3D Stack (`angular-three` 4-next → 5.1.1)**:
-   - Upgrade `angular-three`, `angular-three-soba`, and `angular-three-plugin` to `5.1.1`, `ngxtension` to `^7.3.1`, `three` and `@types/three` to `~0.187.0`, and companion soba peer deps (holding `camera-controls` on `^2.8.0`).
-   - Review breaking API changes between `4.0.0-next.115` and `5.1.1` in `src/app/app.config.ts` (`provideNgtRenderer`), `src/app/components/landing-location/landing-location.component.ts` (`NgtCanvas`, `*canvasContent`), and `src/app/components/mars-scene/*.ts` (`beforeRender`, `extend`, `NgtArgs`, `textureResource`, `gltfResource`).
-4. **Migrate AG Grid (`34 → 37`), Testing & Linting**:
-   - Upgrade `ag-grid-angular` to `^37.0.0` and add `ag-grid-community` `^37.0.0` explicitly; review AG Grid 35/36/37 breaking changes in `ui-table.register.ts`, `ui-table.component.ts` (`themeMaterial`, `rowSelection`), `icons-renderer.component.ts`, and both custom filter components.
-   - Upgrade `jest`, `jest-environment-jsdom`, `jest-util`, `ts-jest`, `@playwright/test`, `eslint` v10 + `@eslint/js` v10 + `eslint-plugin-playwright` v2, and `prettier`.
-5. **Code & Config Verification Checklist**:
-   - Review Angular Material 20 → 22 M3 Sass API changes in `src/styles.scss` and `src/_mat-theme-colors.scss`.
-   - Modernize `tsconfig.spec.json`: `target: "es2016"` and `moduleResolution: "node10"` are legacy settings that may trigger TypeScript 6.0 deprecations or errors.
-   - Run `yarn nx run surviving-mars-stats:lint`, `yarn nx run surviving-mars-stats:test`, `yarn nx run surviving-mars-stats:build:production`, and `yarn nx run e2e:e2e`.
-   - Manually smoke-test `/`, `/vanilla`, `/relaunched`, `/faq`, dark/light mode switching, WebGL2 Mars/Phobos/Deimos rendering, and CSV loading/filtering.
+- [x] **Step 0.1 — Pre-flight**:
+  - Confirm Node `>=24.15.0` locally (`v24.19.0`) and in `.github/workflows/deploy.yml`, and update `package.json` `engines.node` to `">=24.15.0"`.
+  - Delete the leftover `migrations.json` file from the repository root (**L-02**).
+  - Reorder roadmap so Platform & Dependency Migration executes as **Phase 0** ahead of Phase 1.
+- [ ] **Step 0.2 — Hop Nx `21.4.0 → 22`**:
+  - `npx nx migrate 22` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `build:production`.
+- [ ] **Step 0.3 — Hop Nx `22 → 23`**:
+  - `npx nx migrate 23` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` → verify `lint`, `build:production`.
+- [ ] **Step 0.4 — Hop Nx `23 → 24.1.1` & Angular `22.3.x`**:
+  - `npx nx migrate 24.1.1` → `yarn install` → `npx nx migrate --run-migrations` → remove `migrations.json` (confirm `@angular/*` reaches `22.3.4`, `@angular/material`/`cdk` `22.3.5`, `@angular/cli`/`build` `22.3.2`, `typescript` `~6.0.3`, `@swc/core` `^1.16.32`, `@swc-node/register` `^1.12.1`, `@swc/helpers` `~0.5.24`, `angular-eslint` `^22.9.0`, and `jest-preset-angular` `17.0.3`).
+  - Upgrade `angular-cli-ghpages` to `^3.1.2`, modernize `tsconfig.spec.json` if required by TypeScript 6.0, and check Material 22 Sass APIs.
+- [ ] **Step 0.5 — Migrate 3D Stack (`angular-three` 4-next → 5.1.1)**:
+  - Upgrade `angular-three`, `angular-three-soba`, and `angular-three-plugin` to `5.1.1`, `ngxtension` to `^7.3.1`, `three` and `@types/three` to `~0.187.0`, and companion soba peer deps (holding `camera-controls` on `^2.8.0`).
+  - Review breaking API changes between `4.0.0-next.115` and `5.1.1` in `src/app/app.config.ts` (`provideNgtRenderer`), `src/app/components/landing-location/landing-location.component.ts` (`NgtCanvas`, `*canvasContent`), and `src/app/components/mars-scene/*.ts` (`beforeRender`, `extend`, `NgtArgs`, `textureResource`, `gltfResource`).
+- [ ] **Step 0.6 — Migrate AG Grid (`34 → 37`), Testing & Linting**:
+  - Upgrade `ag-grid-angular` to `^37.0.0` and add `ag-grid-community` `^37.0.0` explicitly; review AG Grid 35/36/37 breaking changes in `ui-table.register.ts`, `ui-table.component.ts` (`themeMaterial`, `rowSelection`), `icons-renderer.component.ts`, and both custom filter components.
+  - Upgrade `jest`, `jest-environment-jsdom`, `jest-util`, `ts-jest`, `@playwright/test`, `eslint` v10 + `@eslint/js` v10 + `eslint-plugin-playwright` v2, and `prettier`.
+  - Verify `yarn nx run surviving-mars-stats:lint` and `yarn nx run surviving-mars-stats:build:production` (run `test` & `e2e` after fixing **C-01** in Phase 1).
 
 ### 6.4 Optional Deferred Upgrades (Keep Separate from Core Migration)
 
@@ -620,29 +618,37 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 
 ## 7. Prioritized Remediation Roadmap
 
+### Phase 0 — Platform & Dependency Migration (First Priority)
+
+- [x] **0.1** Pre-flight: reorder roadmap, remove root `migrations.json`, set `engines.node` to `>=24.15.0`
+- [ ] **0.2** Hop Nx `21.4.0 → 22` and run Nx migrations
+- [ ] **0.3** Hop Nx `22 → 23` and run Nx migrations
+- [ ] **0.4** Hop Nx `23 → 24.1.1`, Angular `22.3.x`, Material `22.3.5`, CLI/Build `22.3.2`, TypeScript `~6.0.3`, SWC, `angular-cli-ghpages` `^3.1.2`
+- [ ] **0.5** Upgrade 3D stack to stable `angular-three` / `soba` / `plugin` `5.1.1`, `three` `~0.187.0`, `ngxtension` `^7.3.1` (hold `camera-controls` `^2.8.0`)
+- [ ] **0.6** Upgrade AG Grid (`ag-grid-angular` + explicit `ag-grid-community` `^37.0.0`), Jest `30.5.x` / `jest-preset-angular` `17.0.3`, Playwright `^1.66.1`, ESLint / `angular-eslint` `^22.9.0`, Prettier
+
 ### Phase 1 — Correctness & Stability (P0)
 
-1. Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
-2. Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
-3. Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
-4. Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
-5. Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
-6. Display `rare_metals` in the details panel (**M-01**) and add `rel="noopener noreferrer"` to external links (**M-05**).
+- [ ] Fix `BlankBigCratersCMix_01` / `BlankBigCratersCMix_02`, `'Big Heart Mix 03'`, and `.jpg` underground map image paths (**C-02**).
+- [ ] Add the missing closing `</ngt-group>` tag in `PhobosComponent` (**C-04**).
+- [ ] Fix `src/app/app.spec.ts` and `e2e/src/example.spec.ts` and add core unit tests for `LocaleService` and filters (**C-01**).
+- [ ] Add GitHub Pages SPA fallback (`404.html` or `withHashLocation()`) (**C-03**).
+- [ ] Add error handling / null guards to `APP_INITIALIZER` and `LocaleService` (**C-05**).
+- [ ] Display `rare_metals` in the details panel (**M-01**) and add `rel="noopener noreferrer"` to external links (**M-05**).
 
-### Phase 2 — Platform Upgrade, Performance, Type Safety & CI (P1)
+### Phase 2 — Performance, Type Safety & CI (P1)
 
-1. Execute the sequential **Angular 22 + Nx 24 + `angular-three` 5.1.1 + AG Grid 37** migration (**H-05**, **Section 6**), explicitly declaring `ag-grid-community` and keeping `typescript ~6.0.3`, `three ~0.187.0`, and `camera-controls ^2.8.0`.
-2. Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
-3. Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
-4. Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
-5. Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
-6. Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
+- [ ] Convert routes to `loadComponent` and re-tighten bundle budgets (**H-02**).
+- [ ] Extract `LandingLocationDataService` with Web Worker CSV parsing, per-version caching, loading/error states, and a sensible default selection (**H-03**, **M-07** step 1).
+- [ ] Prune unused static assets (~16 MB immediate savings), compress GLBs, and evaluate compact binary/JSON/chunked data delivery (**H-01**).
+- [ ] Add a PR/push CI workflow running `lint`, `test`, and `build` before deploy; scope `permissions` to the deploy job (**H-06**).
+- [ ] Enable `"strict": true` in `tsconfig.json` and resolve surfaced nullability errors (**H-04**).
 
 ### Phase 3 — Architecture, Atomic UI, UX & 3D Evolution (P2)
 
-1. Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
-2. Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, TBN or PBR, `w = 1.0`), and add WebGL2 fallback (**M-02**).
-3. Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
-4. Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
-5. Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
-6. Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
+- [ ] Execute the **Atomic Design** UI refactoring (**M-07**, Section 5 steps 2–5): `ui/atoms/` → `ui/molecules/` → `ui/organisms/` → `ui/templates/` → lazy-loaded `pages/`.
+- [ ] Switch 3D animations to `state.delta`, set static transforms once, optimize Mars material/shader (`FrontSide`, TBN or PBR, `w = 1.0`), and add WebGL2 fallback (**M-02**).
+- [ ] Connect 3D Mars coordinate markers/camera focus to selected AG Grid row via a shared signal store/service.
+- [ ] Add `takeUntilDestroyed()` to subscriptions (**M-03**), enforce `ChangeDetectionStrategy.OnPush` across all UI components (**M-06**), and clean up the 7 ESLint warnings (**L-01**).
+- [ ] Complete custom filter UX/a11y (search box, checkbox labels, consistent Clear/Reset), mobile theme toggle, and `<a>`-wrapped logo (**M-04**, **M-05**).
+- [ ] Complete multi-language i18n support for all 9 CSV locales, replace `placehold.co`, align `prefix` (`sms`), and rewrite `README.md` (**M-06**, **L-02**).
