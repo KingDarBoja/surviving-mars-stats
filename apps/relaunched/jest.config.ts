@@ -19,7 +19,7 @@ module.exports = {
       '<rootDir>/../../libs/shared-data/src/relaunched/index.ts',
     '^@sms/shared-ui$': '<rootDir>/../../libs/shared-ui/src/index.ts',
     '^@sms/shared-ui/table$': '<rootDir>/../../libs/shared-ui/src/table/index.ts',
-    '^@sms/mars-scene$': '<rootDir>/../../libs/mars-scene/src/index.ts',
+    '^@sms/mars-scene$': '<rootDir>/src/test-mocks/mars-scene.mock.ts',
     '(.*)/csv-worker\\.factory$':
       '<rootDir>/../../libs/shared-data/src/test-mocks/csv-worker.factory.mock.ts',
     '^\\./csv-worker\\.factory$':

@@ -29,11 +29,12 @@ import {
 } from '@sms/shared-data/relaunched';
 import {
   EmptyStateComponent,
-  LandingExplorerTemplateComponent,
   LocationSummaryCardComponent,
   MapPreviewImageComponent,
   PanelHeaderComponent,
   StatusBadgeComponent,
+  TabStripComponent,
+  type TabStripItem,
 } from '@sms/shared-ui';
 import {
   CustomSetFilterComponent,
@@ -71,156 +72,189 @@ function normalizeTopography(value: string | null | undefined): Topography {
     MatButtonModule,
     MatProgressBarModule,
     MarsCanvasComponent,
-    LandingExplorerTemplateComponent,
     LocationSummaryCardComponent,
     MapPreviewImageComponent,
     PanelHeaderComponent,
     StatusBadgeComponent,
+    TabStripComponent,
     EmptyStateComponent,
     UiTableComponent,
   ],
   selector: 'sms-relaunched-coordinates',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sms-landing-explorer-template>
-      <sms-mars-canvas slot="scene" />
+    <section class="flex flex-col gap-6">
+      <div class="w-full">
+        <sms-mars-canvas />
+      </div>
 
-      <sms-location-summary-card
-        slot="summary"
-        [location]="mappedSelection()"
-      />
-
-      <div slot="breakthroughs" class="sms-hud-panel h-full flex flex-col">
-        <sms-panel-header
-          title="Eligible Blank Maps"
-          [badge]="eligibleMaps().length ? eligibleMaps().length + ' MAPS' : null"
+      <div class="flex flex-col gap-4">
+        <sms-tab-strip
+          [tabs]="tabs()"
+          [activeTab]="activeTab()"
+          (tabChange)="onTabChange($event)"
         />
 
-        @if (selectedSpots().length > 0) {
-          <div class="spots-bar px-3 py-2 flex flex-wrap items-center gap-2">
-            <span class="spots-label text-xs uppercase font-bold tracking-wider">
-              Landing Spots:
-            </span>
-            @for (spot of selectedSpots(); track spot.id) {
-              <sms-status-badge
-                [label]="spot.display_name || spot.id"
-                tone="gold"
-              />
-            }
-          </div>
-        }
+        <div
+          role="tabpanel"
+          data-testid="coordinates-tab-panel"
+          [hidden]="activeTab() !== 'coordinates'"
+        >
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <div class="xl:col-span-4 min-w-0">
+              <sms-location-summary-card [location]="mappedSelection()" />
+            </div>
 
-        <div class="eligible-list flex-1 overflow-y-auto p-3 flex flex-col gap-2">
-          @if (selectedCoord()) {
-            @for (item of eligibleMaps(); track item.id) {
-              <button
-                type="button"
-                class="eligible-map-row"
-                [class.eligible-map-row--active]="item.id === activeMapId()"
-                (click)="selectBlankMap(item.id)"
-              >
-                <div class="thumb-wrap">
-                  @if (item.hasPreview) {
-                    <sms-map-preview-image
-                      [mapId]="item.previewId"
-                      [alt]="item.displayName"
-                      [compact]="true"
-                    />
-                  } @else {
-                    <span class="no-preview text-xs uppercase">No Preview</span>
-                  }
-                </div>
-                <div class="flex-1 min-w-0 text-left flex flex-col gap-1">
+            <div class="xl:col-span-8 min-w-0 flex flex-col gap-3">
+              <div class="flex flex-col gap-2">
+                <div
+                  class="sms-hud-panel px-3 py-2.5 flex flex-wrap items-center justify-between gap-3"
+                >
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="map-name font-bold text-sm truncate">
-                      {{ item.displayName }}
+                    <sms-status-badge
+                      label="RELAUNCHED COORDINATES"
+                      tone="gold"
+                    />
+                    <span class="controls-note text-xs">
+                      Compact lossless extract from map_coordinates.json +
+                      maps.json
                     </span>
-                    @if (item.id === activeMapId()) {
-                      <sms-status-badge label="ACTIVE" tone="gold" />
-                    }
                   </div>
-                  <div class="flex flex-wrap items-center gap-2 text-xs map-meta">
-                    <span>{{ item.id }}</span>
-                    <span>•</span>
-                    <span>{{ item.topography }}</span>
-                    @if (item.challengeRating !== null) {
-                      <span>•</span>
-                      <span>Challenge {{ item.challengeRating }}</span>
+
+                  <div class="flex items-center gap-2">
+                    @if (loading()) {
+                      <sms-status-badge
+                        label="HYDRATING 50,901 SITES"
+                        tone="gold"
+                      />
+                    } @else if (loadError()) {
+                      <button
+                        mat-stroked-button
+                        type="button"
+                        (click)="loadAll()"
+                      >
+                        Retry
+                      </button>
+                    } @else {
+                      <sms-status-badge [label]="rowCountBadge()" tone="cyan" />
                     }
                   </div>
                 </div>
-              </button>
-            } @empty {
-              <sms-empty-state
-                title="No Eligible Blank Maps"
-                message="This coordinate does not reference any blank map templates."
-              />
-            }
-          } @else {
-            <div class="flex items-center justify-center h-full p-6 text-center">
-              <sms-empty-state
-                title="Awaiting Coordinate Lock"
-                message="Select a coordinate row in the telemetry table below to inspect eligible blank maps and landing spots."
+
+                @if (loading()) {
+                  <mat-progress-bar mode="indeterminate" />
+                }
+
+                @if (loadError(); as err) {
+                  <sms-empty-state
+                    title="Failed to Load Coordinates"
+                    [message]="err"
+                    [error]="true"
+                    [showRetry]="true"
+                    (retry)="loadAll()"
+                  />
+                }
+              </div>
+
+              <sms-ui-table
+                gridId="relaunched-coordinates-table"
+                [rowData]="rowData()"
+                [colDefs]="colDefs"
+                (rowSelected)="onCoordinateSelected($event)"
               />
             </div>
-          }
-        </div>
-      </div>
-
-      <div slot="controls" class="flex flex-col gap-2">
-        <div
-          class="sms-hud-panel px-3 py-2.5 flex flex-wrap items-center justify-between gap-3"
-        >
-          <div class="flex flex-wrap items-center gap-2">
-            <sms-status-badge label="RELAUNCHED COORDINATES" tone="gold" />
-            <span class="controls-note text-xs">
-              Compact lossless extract from map_coordinates.json + maps.json
-            </span>
           </div>
+        </div>
 
-          <div class="flex items-center gap-2">
-            @if (loading()) {
-              <sms-status-badge label="HYDRATING 50,901 SITES" tone="gold" />
-            } @else if (loadError()) {
-              <button mat-stroked-button type="button" (click)="loadAll()">
-                Retry
-              </button>
+        @if (activeTab() === 'eligible-maps') {
+          <div
+            role="tabpanel"
+            data-testid="eligible-maps-tab-panel"
+            class="sms-hud-panel flex flex-col"
+          >
+            <sms-panel-header
+              title="Eligible Blank Maps"
+              [badge]="
+                eligibleMaps().length ? eligibleMaps().length + ' MAPS' : null
+              "
+            />
+
+            @if (selectedSpots().length > 0) {
+              <div class="spots-bar px-3 py-2 flex flex-wrap items-center gap-2">
+                <span
+                  class="spots-label text-xs uppercase font-bold tracking-wider"
+                >
+                  Landing Spots:
+                </span>
+                @for (spot of selectedSpots(); track spot.id) {
+                  <sms-status-badge
+                    [label]="spot.display_name || spot.id"
+                    tone="gold"
+                  />
+                }
+              </div>
+            }
+
+            @if (selectedCoord()) {
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 p-3"
+              >
+                @for (item of eligibleMaps(); track item.id) {
+                  <article class="eligible-map-card">
+                    <div class="thumb-wrap">
+                      @if (item.hasPreview) {
+                        <sms-map-preview-image
+                          [mapId]="item.previewId"
+                          [alt]="item.displayName"
+                          [compact]="true"
+                        />
+                      } @else {
+                        <span class="no-preview text-xs uppercase">
+                          No Preview
+                        </span>
+                      }
+                    </div>
+                    <div class="flex-1 min-w-0 text-left flex flex-col gap-1">
+                      <span class="map-name font-bold text-sm truncate">
+                        {{ item.displayName }}
+                      </span>
+                      <div
+                        class="flex flex-wrap items-center gap-2 text-xs map-meta"
+                      >
+                        <span>{{ item.id }}</span>
+                        <span>•</span>
+                        <span>{{ item.topography }}</span>
+                        @if (item.challengeRating !== null) {
+                          <span>•</span>
+                          <span>Challenge {{ item.challengeRating }}</span>
+                        }
+                      </div>
+                    </div>
+                  </article>
+                } @empty {
+                  <div class="col-span-full">
+                    <sms-empty-state
+                      title="No Eligible Blank Maps"
+                      message="This coordinate does not reference any blank map templates."
+                    />
+                  </div>
+                }
+              </div>
             } @else {
-              <sms-status-badge [label]="rowCountBadge()" tone="cyan" />
+              <div class="p-6">
+                <sms-empty-state
+                  title="Awaiting Coordinate Lock"
+                  message="Select a coordinate row in the Map & Coordinates tab to inspect eligible blank maps and landing spots."
+                />
+              </div>
             }
           </div>
-        </div>
-
-        @if (loading()) {
-          <mat-progress-bar mode="indeterminate" />
-        }
-
-        @if (loadError(); as err) {
-          <sms-empty-state
-            title="Failed to Load Coordinates"
-            [message]="err"
-            [error]="true"
-            [showRetry]="true"
-            (retry)="loadAll()"
-          />
         }
       </div>
-
-      <sms-ui-table
-        slot="table"
-        gridId="relaunched-coordinates-table"
-        [rowData]="rowData()"
-        [colDefs]="colDefs"
-        (rowSelected)="onCoordinateSelected($event)"
-      />
-    </sms-landing-explorer-template>
+    </section>
   `,
   styles: [
     `
-      .eligible-list {
-        height: 440px;
-      }
-
       .spots-bar {
         border-bottom: 1px solid var(--sms-border-subtle);
         background-color: var(--sms-bg-surface-elevated);
@@ -231,28 +265,16 @@ function normalizeTopography(value: string | null | undefined): Topography {
         color: var(--sms-accent-gold);
       }
 
-      .eligible-map-row {
+      .eligible-map-card {
         display: flex;
         align-items: center;
         gap: 12px;
         width: 100%;
-        padding: 8px 10px;
-        cursor: pointer;
+        padding: 10px 12px;
         border: 1px solid var(--sms-border);
         border-radius: 2px;
         background-color: var(--sms-bg-surface-elevated);
         color: var(--sms-text-primary);
-        transition: border-color 140ms ease, background-color 140ms ease;
-
-        &:hover {
-          border-color: var(--sms-accent-cyan);
-        }
-      }
-
-      .eligible-map-row--active {
-        border-color: var(--sms-accent-gold);
-        border-left-width: 3px;
-        background-color: var(--sms-accent-gold-soft);
       }
 
       .thumb-wrap {
@@ -296,9 +318,21 @@ export class RelaunchedCoordinatesPageComponent {
   protected readonly selectedCoord = signal<
     RelaunchedCoordinateRow | undefined
   >(undefined);
-  protected readonly activeMapId = signal<string | null>(null);
+  protected readonly activeTab = signal<'coordinates' | 'eligible-maps'>(
+    'coordinates',
+  );
   protected readonly loading = signal(false);
   protected readonly loadError = signal<string | null>(null);
+
+  protected readonly tabs = computed<readonly TabStripItem[]>(() => [
+    { id: 'coordinates', label: 'Map & Coordinates', icon: 'public' },
+    {
+      id: 'eligible-maps',
+      label: 'Eligible Blank Maps',
+      icon: 'map',
+      count: this.selectedCoord() ? this.eligibleMaps().length : undefined,
+    },
+  ]);
 
   protected readonly rowCountBadge = computed(
     () => `${this.rowData().length.toLocaleString()} SITES INDEXED`,
@@ -342,10 +376,10 @@ export class RelaunchedCoordinatesPageComponent {
     if (!coord) {
       return undefined;
     }
-    const chosenId = this.activeMapId() ?? coord.eligible_blank_maps[0] ?? '';
-    const mapMeta = this.mapsById().get(chosenId);
-    const knownId: SurvivingMarsMapId = isKnownMapId(chosenId)
-      ? chosenId
+    const defaultMapId = coord.eligible_blank_maps[0] ?? '';
+    const mapMeta = this.mapsById().get(defaultMapId);
+    const knownId: SurvivingMarsMapId = isKnownMapId(defaultMapId)
+      ? defaultMapId
       : SurvivingMarsMapName.BlankBig_01;
 
     return {
@@ -370,9 +404,9 @@ export class RelaunchedCoordinatesPageComponent {
       meteors: coord.meteors,
       cold_waves: coord.cold_waves,
       map_name: knownId,
-      map_name_view: isKnownMapId(chosenId)
-        ? SurvivingMarsMapNameI18N[chosenId]
-        : chosenId || '---',
+      map_name_view: isKnownMapId(defaultMapId)
+        ? SurvivingMarsMapNameI18N[defaultMapId]
+        : defaultMapId || '---',
       named_location: (coord.locale_name || null) as NamedLocation | null,
       breakthroughs: [],
       breakthroughs_view: [],
@@ -547,12 +581,12 @@ export class RelaunchedCoordinatesPageComponent {
     coord: RelaunchedCoordinateRow | undefined,
   ): void {
     this.selectedCoord.set(coord);
-    this.activeMapId.set(coord?.eligible_blank_maps[0] ?? null);
     this.selectionService.selectLocation(this.mappedSelection());
   }
 
-  protected selectBlankMap(mapId: string): void {
-    this.activeMapId.set(mapId);
-    this.selectionService.selectLocation(this.mappedSelection());
+  protected onTabChange(tabId: string): void {
+    this.activeTab.set(
+      tabId === 'eligible-maps' ? 'eligible-maps' : 'coordinates',
+    );
   }
 }
