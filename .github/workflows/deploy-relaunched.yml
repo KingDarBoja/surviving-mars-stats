@@ -8,7 +8,13 @@ on:
       - 'apps/relaunched/**'
       - 'libs/shared-ui/**'
       - 'libs/shared-data/**'
+      - 'libs/mars-scene/**'
+      - 'public/relaunched/**'
+      - 'public/textures/**'
+      - 'public/images/maps/**'
       - 'public/icons/official/**'
+      - 'public/icons/disasters/**'
+      - 'public/icons/resources/**'
       - 'public/data/locale/**'
       - 'package.json'
       - 'yarn.lock'
@@ -41,7 +47,7 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Lint and test Relaunched graph
-        run: yarn nx run-many -t lint test --projects=relaunched,shared-ui,shared-data
+        run: yarn nx run-many -t lint test --projects=relaunched,shared-ui,shared-data,mars-scene
 
   deploy-relaunched:
     needs: verify

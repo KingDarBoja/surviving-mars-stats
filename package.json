@@ -12,7 +12,8 @@
     "build:vanilla": "nx build vanilla --configuration=production",
     "build:relaunched": "nx build relaunched --configuration=production",
     "test": "nx run-many -t test",
-    "lint": "nx run-many -t lint"
+    "lint": "nx run-many -t lint",
+    "sync:relaunched": "node tools/scripts/sync-relaunched-assets.mjs"
   },
   "engines": {
     "node": ">=24.15.0"

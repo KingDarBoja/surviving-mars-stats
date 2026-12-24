@@ -32,11 +32,40 @@
           },
           {
             "glob": "**/*",
+            "input": "public/icons/disasters",
+            "output": "icons/disasters"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/icons/resources",
+            "output": "icons/resources"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/images/maps",
+            "output": "images/maps"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/textures",
+            "output": "textures"
+          },
+          {
+            "glob": "**/*",
             "input": "public/data/locale",
             "output": "data/locale"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/relaunched",
+            "output": "relaunched"
           }
         ],
         "styles": ["apps/relaunched/src/styles.scss"],
+        "loader": {
+          ".glsl": "text",
+          ".glb": "file"
+        },
         "allowedCommonJsDependencies": ["papaparse"]
       },
       "configurations": {
@@ -51,8 +80,8 @@
           "budgets": [
             {
               "type": "initial",
-              "maximumWarning": "800kb",
-              "maximumError": "1.2mb"
+              "maximumWarning": "1.6mb",
+              "maximumError": "2mb"
             },
             {
               "type": "anyComponentStyle",

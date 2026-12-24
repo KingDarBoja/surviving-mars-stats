@@ -1,0 +1,1925 @@
+{
+  "schema_version": "1.0.0",
+  "landing_spots": [
+    {
+      "id": "XantheAlpha",
+      "group": null,
+      "display_name": "Xanthe Alpha",
+      "quickstart": false,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "2N35W",
+      "lat": -2,
+      "lon": -35,
+      "altitude_m": -4392,
+      "temperature_c": -3,
+      "locale_id": 57,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 145,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 73,
+          "rating": 2
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 33,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 5,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "BlueSunAccumulatedMoney",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "BlueSunAccumulatedMoney",
+      "coord_id": "50S83W",
+      "lat": 50,
+      "lon": -83,
+      "altitude_m": 2071,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 219,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 89,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "BlueSunExportedRareMetals",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "BlueSunExportedRareMetals",
+      "coord_id": "24N179E",
+      "lat": -24,
+      "lon": 179,
+      "altitude_m": -3237,
+      "temperature_c": -60,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 110,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 206,
+          "rating": 4
+        },
+        "water": {
+          "raw": 60,
+          "rating": 1
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 43,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 212,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 152,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "BlueSunUpgradedMoholeMine",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "BlueSunUpgradedMoholeMine",
+      "coord_id": "45S141E",
+      "lat": 45,
+      "lon": 141,
+      "altitude_m": 2995,
+      "temperature_c": -15,
+      "locale_id": 56,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 60,
+          "rating": 1
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 97,
+          "rating": 3
+        },
+        "dust_storms": {
+          "raw": 182,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 85,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "BrazilArcologies",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "BrazilArcologies",
+      "coord_id": "4S97W",
+      "lat": 4,
+      "lon": -97,
+      "altitude_m": 6226,
+      "temperature_c": -3,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 35,
+          "rating": 1
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 125,
+          "rating": 3
+        },
+        "dust_storms": {
+          "raw": 219,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 6,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "BrazilConnectedDomes",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "BrazilConnectedDomes",
+      "coord_id": "23N167E",
+      "lat": -23,
+      "lon": 167,
+      "altitude_m": -2314,
+      "temperature_c": -72,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 51,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 219,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "BrazilSpecialists",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "BrazilSpecialists",
+      "coord_id": "55N15W",
+      "lat": -55,
+      "lon": -15,
+      "altitude_m": -4622,
+      "temperature_c": -86,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 73,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 31,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 219,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "ChinaLivingQuarters",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "ChinaLivingQuarters",
+      "coord_id": "28N141W",
+      "lat": -28,
+      "lon": -141,
+      "altitude_m": -1737,
+      "temperature_c": -57,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 56,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 219,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 145,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "ChinaReachedPopulation",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "ChinaReachedPopulation",
+      "coord_id": "32S27W",
+      "lat": 32,
+      "lon": -27,
+      "altitude_m": 1148,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 108,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 74,
+          "rating": 2
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 81,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 37,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "ChinaSevenWonders",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "ChinaSevenWonders",
+      "coord_id": "10N76E",
+      "lat": -10,
+      "lon": 76,
+      "altitude_m": 456,
+      "temperature_c": -15,
+      "locale_id": 22,
+      "locale_name": "Terra Sabaea",
+      "resources": {
+        "metals": {
+          "raw": 182,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 146,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 75,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 1,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 110,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "EuropeAnalyzedAllAnomalies",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "EuropeAnalyzedAllAnomalies",
+      "coord_id": "22S36E",
+      "lat": 22,
+      "lon": 36,
+      "altitude_m": 3456,
+      "temperature_c": -1,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 101,
+          "rating": 3
+        },
+        "dust_storms": {
+          "raw": 73,
+          "rating": 2
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "EuropeResearchedTechs",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "EuropeResearchedTechs",
+      "coord_id": "1S51W",
+      "lat": 1,
+      "lon": -51,
+      "altitude_m": 1263,
+      "temperature_c": -1,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 73,
+          "rating": 2
+        },
+        "water": {
+          "raw": 146,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 82,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "EuropeScientists",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "EuropeScientists",
+      "coord_id": "1S137W",
+      "lat": 1,
+      "lon": -137,
+      "altitude_m": 109,
+      "temperature_c": -1,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 72,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 219,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "IndiaDomePopulation",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "IndiaDomePopulation",
+      "coord_id": "23N1W",
+      "lat": -23,
+      "lon": -1,
+      "altitude_m": -3007,
+      "temperature_c": -57,
+      "locale_id": 7,
+      "locale_name": "Arabia Terra",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 147,
+          "rating": 4
+        },
+        "water": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 45,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 152,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 146,
+          "rating": 4
+        },
+        "cold_waves": {
+          "raw": 145,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "IndiaFusionGenerators",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "IndiaFusionGenerators",
+      "coord_id": "6S85W",
+      "lat": 6,
+      "lon": -85,
+      "altitude_m": 5649,
+      "temperature_c": -1,
+      "locale_id": 28,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 103,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 73,
+          "rating": 2
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 120,
+          "rating": 3
+        },
+        "dust_storms": {
+          "raw": 219,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "IndiaHighPopulation",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "IndiaHighPopulation",
+      "coord_id": "5S72E",
+      "lat": 5,
+      "lon": 72,
+      "altitude_m": 3225,
+      "temperature_c": -15,
+      "locale_id": 22,
+      "locale_name": "Terra Sabaea",
+      "resources": {
+        "metals": {
+          "raw": 110,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 140,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 99,
+          "rating": 3
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "JapanDepletedUndergroundDeposits",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "JapanDepletedUndergroundDeposits",
+      "coord_id": "3S31E",
+      "lat": 3,
+      "lon": 31,
+      "altitude_m": 2071,
+      "temperature_c": -15,
+      "locale_id": 7,
+      "locale_name": "Arabia Terra",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 73,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 89,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 158,
+          "rating": 4
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "JapanLaunchedRocket",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "JapanLaunchedRocket",
+      "coord_id": "2S79E",
+      "lat": 2,
+      "lon": 79,
+      "altitude_m": 1494,
+      "temperature_c": -15,
+      "locale_id": 22,
+      "locale_name": "Terra Sabaea",
+      "resources": {
+        "metals": {
+          "raw": 182,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 146,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 84,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 7,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "JapanResearchedBreakthroughs",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "JapanResearchedBreakthroughs",
+      "coord_id": "2N8W",
+      "lat": -2,
+      "lon": -8,
+      "altitude_m": -1737,
+      "temperature_c": -1,
+      "locale_id": 45,
+      "locale_name": "Opportunity Landing Area",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 73,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 56,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 124,
+          "rating": 3
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "NewArkChurchManyMartianborns",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "NewArkChurchManyMartianborns",
+      "coord_id": "18N171W",
+      "lat": -18,
+      "lon": -171,
+      "altitude_m": -2660,
+      "temperature_c": -43,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 219,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 48,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 219,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "NewArkChurchMartianborns",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "NewArkChurchMartianborns",
+      "coord_id": "6S119W",
+      "lat": 6,
+      "lon": -119,
+      "altitude_m": 10611,
+      "temperature_c": -15,
+      "locale_id": 67,
+      "locale_name": "Arsai Mons",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 163,
+          "rating": 4
+        },
+        "dust_storms": {
+          "raw": 171,
+          "rating": 4
+        },
+        "meteors": {
+          "raw": 0,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "NewArkChurchNoImigration",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "NewArkChurchNoImigration",
+      "coord_id": "30N147E",
+      "lat": -30,
+      "lon": 147,
+      "altitude_m": 456,
+      "temperature_c": -72,
+      "locale_id": 15,
+      "locale_name": "Elysium Mons",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 108,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 75,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 123,
+          "rating": 3
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "RussiaExportedRareMetals",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "RussiaExportedRareMetals",
+      "coord_id": "3S102E",
+      "lat": 3,
+      "lon": 102,
+      "altitude_m": 1956,
+      "temperature_c": -1,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 146,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 84,
+          "rating": 2
+        },
+        "water": {
+          "raw": 146,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 88,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 84,
+          "rating": 2
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "RussiaProducedConcrete",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "RussiaProducedConcrete",
+      "coord_id": "21N122E",
+      "lat": -21,
+      "lon": 122,
+      "altitude_m": -3468,
+      "temperature_c": -58,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 182,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 41,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 109,
+          "rating": 3
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 147,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "RussiaWorkshopVariety",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "RussiaWorkshopVariety",
+      "coord_id": "40N95E",
+      "lat": -40,
+      "lon": 95,
+      "altitude_m": -4161,
+      "temperature_c": -72,
+      "locale_id": 10,
+      "locale_name": "Utopia Planitia",
+      "resources": {
+        "metals": {
+          "raw": 182,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 255,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 35,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 123,
+          "rating": 3
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceYAdvancedResources",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "SpaceYAdvancedResources",
+      "coord_id": "21N58E",
+      "lat": -21,
+      "lon": 58,
+      "altitude_m": 2187,
+      "temperature_c": -15,
+      "locale_id": 7,
+      "locale_name": "Arabia Terra",
+      "resources": {
+        "metals": {
+          "raw": 108,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 90,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 123,
+          "rating": 3
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceYMoneyFromTourists",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "SpaceYMoneyFromTourists",
+      "coord_id": "7S50E",
+      "lat": 7,
+      "lon": 50,
+      "altitude_m": 2648,
+      "temperature_c": -15,
+      "locale_id": 21,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 73,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 94,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceYResearchedTechs",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "SpaceYResearchedTechs",
+      "coord_id": "10S36E",
+      "lat": 10,
+      "lon": 36,
+      "altitude_m": 2764,
+      "temperature_c": -15,
+      "locale_id": 2,
+      "locale_name": "South Cap",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 108,
+          "rating": 3
+        },
+        "water": {
+          "raw": 73,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 95,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 146,
+          "rating": 4
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "USAConstructedWonder",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "USAConstructedWonder",
+      "coord_id": "27N56W",
+      "lat": -27,
+      "lon": -56,
+      "altitude_m": -1968,
+      "temperature_c": -72,
+      "locale_id": 40,
+      "locale_name": "Viking 1 Landing Area",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 220,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 54,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 42,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "USAFounderStage",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "USAFounderStage",
+      "coord_id": "11S78E",
+      "lat": 11,
+      "lon": 78,
+      "altitude_m": 1263,
+      "temperature_c": -15,
+      "locale_id": 22,
+      "locale_name": "Terra Sabaea",
+      "resources": {
+        "metals": {
+          "raw": 109,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 36,
+          "rating": 1
+        },
+        "water": {
+          "raw": 120,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 82,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "USAManyDomesAndColonists",
+      "group": "Challenges",
+      "display_name": null,
+      "quickstart": false,
+      "map": null,
+      "challenge_id": "USAManyDomesAndColonists",
+      "coord_id": "46N19E",
+      "lat": -46,
+      "lon": 19,
+      "altitude_m": -3353,
+      "temperature_c": -72,
+      "locale_id": 7,
+      "locale_name": "Arabia Terra",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 72,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 42,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "AoniaAlpha",
+      "group": "Default",
+      "display_name": "Aonia Alpha",
+      "quickstart": true,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "37S129W",
+      "lat": 37,
+      "lon": -129,
+      "altitude_m": 2533,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 145,
+          "rating": 4
+        },
+        "water": {
+          "raw": 255,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 93,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "ArabiaAlpha",
+      "group": "Default",
+      "display_name": "Arabia Alpha",
+      "quickstart": false,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "46N19E",
+      "lat": -46,
+      "lon": 19,
+      "altitude_m": -3353,
+      "temperature_c": -72,
+      "locale_id": 7,
+      "locale_name": "Arabia Terra",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 72,
+          "rating": 2
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 42,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "CimmeriaAlpha",
+      "group": "Default",
+      "display_name": "Cimmeria Alpha",
+      "quickstart": true,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "31S126E",
+      "lat": 31,
+      "lon": 126,
+      "altitude_m": 2071,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 218,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 89,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 6,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 79,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "ElysiumAlpha",
+      "group": "Default",
+      "display_name": "Elysium Alpha",
+      "quickstart": false,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "7N171E",
+      "lat": -7,
+      "lon": 171,
+      "altitude_m": -2776,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 98,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 220,
+          "rating": 4
+        },
+        "water": {
+          "raw": 110,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 47,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "ElysiumBeta",
+      "group": "Default",
+      "display_name": "Elysium Beta",
+      "quickstart": false,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "2N176E",
+      "lat": -2,
+      "lon": 176,
+      "altitude_m": -2776,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 146,
+          "rating": 4
+        },
+        "concrete": {
+          "raw": 254,
+          "rating": 4
+        },
+        "water": {
+          "raw": 109,
+          "rating": 3
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 47,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "MagraritiferAlpha",
+      "group": "Default",
+      "display_name": "Margaritifer Alpha",
+      "quickstart": false,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "3S22W",
+      "lat": 3,
+      "lon": -22,
+      "altitude_m": -1737,
+      "temperature_c": -1,
+      "locale_id": 57,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 109,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 146,
+          "rating": 4
+        },
+        "water": {
+          "raw": 146,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 56,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 109,
+          "rating": 3
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "MarinerisAlpha",
+      "group": "Default",
+      "display_name": "Marineris Alpha",
+      "quickstart": true,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "13S65W",
+      "lat": 13,
+      "lon": -65,
+      "altitude_m": -6007,
+      "temperature_c": -1,
+      "locale_id": 27,
+      "locale_name": "Valles Marineris",
+      "resources": {
+        "metals": {
+          "raw": 109,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 73,
+          "rating": 2
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 19,
+          "rating": 1
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 0,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "SirenumAlpha",
+      "group": "Default",
+      "display_name": "Sirenum Alpha",
+      "quickstart": true,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "21S143W",
+      "lat": 21,
+      "lon": -143,
+      "altitude_m": 2071,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 73,
+          "rating": 2
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 146,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 89,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 0,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 36,
+          "rating": 1
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    },
+    {
+      "id": "SirenumBeta",
+      "group": "Default",
+      "display_name": "Sirenum Beta",
+      "quickstart": true,
+      "map": null,
+      "challenge_id": null,
+      "coord_id": "30S173E",
+      "lat": 30,
+      "lon": 173,
+      "altitude_m": 1494,
+      "temperature_c": -15,
+      "locale_id": 0,
+      "locale_name": "Colony Site",
+      "resources": {
+        "metals": {
+          "raw": 139,
+          "rating": 3
+        },
+        "concrete": {
+          "raw": 109,
+          "rating": 3
+        },
+        "water": {
+          "raw": 182,
+          "rating": 4
+        }
+      },
+      "threats": {
+        "dust_devils": {
+          "raw": 84,
+          "rating": 2
+        },
+        "dust_storms": {
+          "raw": 36,
+          "rating": 1
+        },
+        "meteors": {
+          "raw": 73,
+          "rating": 2
+        },
+        "cold_waves": {
+          "raw": 36,
+          "rating": 1
+        }
+      },
+      "source_dlc": "base"
+    }
+  ]
+}
