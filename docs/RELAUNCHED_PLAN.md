@@ -1,6 +1,6 @@
 # Implementation Plan — Surviving Mars: Relaunched Multi-Page App
 
-> **Status:** Approved decisions recorded — **standing by** for additional JSON exports (e.g., Specializations) from `SurvivingMarsRelaunchedAssetExtractor` before implementation starts.
+> **Status:** **Completed** on `feat/game-ui-standalone-apps` — all 12 lazy routes, asset sync pipeline, compacted coordinates worker, interactive hexagonal Tech Tree, and 9 encyclopedia catalog pages (including `/specializations`) are implemented and verified.
 > **Branch:** `feat/game-ui-standalone-apps`
 > **Source Data:** `D:\Surviving_Mars_Modding\SurvivingMarsRelaunchedAssetExtractor\output\`
 > **Target App:** `apps/relaunched` + shared libraries `libs/shared-data`, `libs/shared-ui`, `libs/mars-scene`

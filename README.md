@@ -10,7 +10,7 @@ An **Nx 24 / Angular 22** monorepo hosting **standalone Surviving Mars landing l
 | :--- | :---: | :--- | :--- | :--- |
 | `apps/portal` | `http://localhost:4200/` | `/surviving-mars-stats/` | `.github/workflows/deploy-portal.yml` | Mission Control Hub linking both editions |
 | `apps/vanilla` | `http://localhost:4201/` | `/surviving-mars-stats/vanilla/` | `.github/workflows/deploy-vanilla.yml` | Standalone Vanilla explorer (50,901 sites, 3D Mars globe, AG Grid) |
-| `apps/relaunched` | `http://localhost:4202/` | `/surviving-mars-stats/relaunched/` | `.github/workflows/deploy-relaunched.yml` | Standalone Relaunched edition shell (obsidian/copper HUD palette) |
+| `apps/relaunched` | `http://localhost:4202/` | `/surviving-mars-stats/relaunched/` | `.github/workflows/deploy-relaunched.yml` | Full Relaunched explorer (50,901 sites, hexagonal Tech Tree, 9 database pages) |
 
 ## Shared Libraries
 

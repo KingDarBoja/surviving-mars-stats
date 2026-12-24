@@ -58,12 +58,12 @@ import { environment } from '../../../environments/environment';
 
         <sms-edition-card
           title="Surviving Mars: Relaunched"
-          subtitle="Remastered Edition Frontend"
-          description="Dedicated standalone frontend shell styled with the cooler, desaturated obsidian and Martian-copper Relaunched HUD palette. Ready to ingest Relaunched coordinate CSV datasets as soon as they become available."
+          subtitle="Remastered Edition Explorer & Database"
+          description="Full standalone Relaunched explorer with 50,901 map coordinates, 3D Mars globe, interactive in-game hexagonal Tech Tree, and 9 browsable game database views powered by extracted game assets."
           logoUrl="icons/official/relaunched_logo_base.png"
-          badgeLabel="STANDBY // PREPARING"
+          badgeLabel="LIVE // FULL DATABASE"
           badgeTone="cyan"
-          ctaLabel="Open Relaunched"
+          ctaLabel="Launch Relaunched"
           [href]="relaunchedUrl"
           [highlights]="relaunchedHighlights"
           accent="relaunched"
@@ -100,9 +100,9 @@ export class PortalWelcomeComponent {
   ];
 
   protected readonly relaunchedHighlights: readonly string[] = [
-    'Independent standalone bundle and GitHub Pages deployment',
-    'Desaturated obsidian & copper Relaunched UI theme tokens',
-    'Shared Atomic Design shell ready for dataset drop-in',
-    'Dark mission-control default with aerospace light mode toggle',
+    '50,901 compacted map coordinates joined with 144 map templates',
+    'Interactive cosmic SVG hexagonal Tech Tree with wishlist & search',
+    'Achievements, Buildings, Factions, Laws, Sponsors & Milestones',
+    'Resources, Commanders, Maps, and Colonist Specializations',
   ];
 }

@@ -27,9 +27,11 @@ surviving-mars-stats/
 │   ├── vanilla/                     # Full Vanilla Explorer (port 4201, baseHref /surviving-mars-stats/vanilla/)
 │   └── relaunched/                  # Relaunched Standby App (port 4202, baseHref /surviving-mars-stats/relaunched/)
 ├── libs/
-│   ├── shared-data/                 # @sms/shared-data (schemas, services, CSV worker, ThemeService)
-│   ├── shared-ui/                   # @sms/shared-ui (SCSS HUD tokens, Atomic UI, AG Grid v37 table)
+│   ├── shared-data/                 # @sms/shared-data (+ /relaunched secondary entry point & worker)
+│   ├── shared-ui/                   # @sms/shared-ui (+ /table secondary entry point, Atomic UI)
 │   └── mars-scene/                  # @sms/mars-scene (WebGL2 3D Mars, atmosphere, Phobos, Deimos)
+├── tools/scripts/
+│   └── sync-relaunched-assets.mjs   # Deterministic sync from SurvivingMarsRelaunchedAssetExtractor
 ├── e2e/                             # Playwright multi-app E2E suite (ports 4200, 4201, 4202)
 ├── public/                          # Shared static assets (CSVs, locale dictionaries, maps, icons, textures)
 ├── docs/
