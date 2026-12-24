@@ -1,0 +1,685 @@
+{
+  "schema_version": "1.0.0",
+  "milestones": [
+    {
+      "SortKey": 1000,
+      "base_score": 100,
+      "bonus_score": 300,
+      "bonus_score_expiration": 30,
+      "description": "Scan sectors to reveal Anomalies. You can then scan these Anomalies using an RC Explorer.",
+      "display_name": "Scan an Anomaly",
+      "group": "Default",
+      "id": "ScanAnomaly",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AnomalyAnalyzed",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, anomaly)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        },
+        {
+          "class": "MsgReaction",
+          "Event": "PlanetaryAnomalyAnalyzed",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, anomaly)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 2000,
+      "base_score": 100,
+      "bonus_score": 300,
+      "bonus_score_expiration": 30,
+      "description": "Refuel a Rocket and launch it. You may need Fuel Refineries and Water Water.",
+      "display_name": "Launch a Rocket from Mars",
+      "group": "Default",
+      "id": "ReturnRocket",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "RocketLaunched",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, rocket)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 3000,
+      "base_score": 100,
+      "bonus_score": 300,
+      "bonus_score_expiration": 30,
+      "description": "Scan sectors to find Water deposits.",
+      "display_name": "Find Water on Mars",
+      "group": "Default",
+      "id": "FindWater",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "WaterDepositRevealed",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, deposit)\n\t\t\t\tlocal map = deposit:GetMap()\n\t\t\t\tif map and (map == MainMap or map == UndergroundMap) then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 4000,
+      "base_score": 100,
+      "bonus_score": 600,
+      "bonus_score_expiration": 60,
+      "description": "Construct any Dome on Mars. You will need a lot of Concrete Concrete for the construction.",
+      "display_name": "Construct a Dome",
+      "group": "Default",
+      "id": "ConstructDome",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ConstructionComplete",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, bld)\n\t\t\t\tif bld:IsKindOf(\"Dome\") then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 500,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 5000,
+      "base_score": 100,
+      "bonus_score": 800,
+      "bonus_score_expiration": 80,
+      "description": "Land a Passenger Rocket on Mars containing colonists. Your colonists will need a functioning Dome with enough living space in it.",
+      "display_name": "First human on Mars",
+      "group": "Default",
+      "id": "FirstHumanOnMars",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ColonistArrived",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, colonist)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 6000,
+      "base_score": 300,
+      "bonus_score_expiration": 100,
+      "description": "Increase the Dome <stat_icon('Comfort')> Comfort up to the Birth threshold so colonists feel safe enough to give birth. You will need Dome Services to increase <stat_icon('Comfort')> Comfort.",
+      "display_name": "First Martianborn",
+      "id": "Martianborn",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ColonistBorn",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, colonist, event)\n\t\t\t\tif event == \"born\" then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 7000,
+      "base_score": 300,
+      "bonus_score_expiration": 100,
+      "description": "Build and staff Farm buildings to produce Food Food.",
+      "display_name": "Produce Food",
+      "group": "Default",
+      "id": "ProduceFood",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "FoodProduced",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, building, amount, resource)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 8000,
+      "base_score": 300,
+      "bonus_score_expiration": 100,
+      "description": "You can reveal Breakthrough technologies by scanning Anomalies, sending Rockets to Planetary Anomalies, or from certain story events.",
+      "display_name": "Research a Breakthrough",
+      "group": "Default",
+      "id": "ResearchBreakthrough",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TechResearched",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, tech_id, research, first_time)\n\t\t\t\tif g_BreakthroughsResearched > 0 then \n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 500,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 9000,
+      "base_score": 300,
+      "bonus_score": 2000,
+      "bonus_score_expiration": 200,
+      "description": "Complete all Sponsor Goals. You can check what they are in the  Mission Profile screen.",
+      "display_name": "All Sponsor Goals",
+      "group": "Default",
+      "id": "SponsorGoals",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "MissionEvaluationDone",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 2500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 10000,
+      "base_score": 300,
+      "bonus_score": 2000,
+      "bonus_score_expiration": 200,
+      "description": "Scan all Sectors on the surface of Mars. You can speed up scanning by strategically placing Sensor Towers.",
+      "display_name": "Scan all Sectors",
+      "group": "Default",
+      "id": "ScanAllSectors",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "SectorScanned",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, status, sector, old_status)\n\t\t\t\tif MilestoneCompleted[self.id] ~= nil then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tlocal n = const.SectorCount\n\t\t\t\tlocal scanned = true\n\t\t\t\tfor x = 1, n do\n\t\t\t\t\tif not scanned then break end\n\t\t\t\t\tfor y = 1, n do\n\t\t\t\t\t\tif MainCity.MapSectors[x][y].status == \"unexplored\" then\n\t\t\t\t\t\t\tscanned = false\n\t\t\t\t\t\t\tbreak\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\tif scanned then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 2500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 11000,
+      "base_score": 300,
+      "bonus_score": 2000,
+      "bonus_score_expiration": 200,
+      "description": "Reach a population of 100 Colonists.",
+      "display_name": "100 Colonists",
+      "group": "Default",
+      "id": "Population100",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "PopulationHighWatermark",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tif g_PopulationHighWatermark >= 100 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 1000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 12000,
+      "base_score": 500,
+      "bonus_score": 3000,
+      "bonus_score_expiration": 300,
+      "description": "Reach a population of 500 Colonists.",
+      "display_name": "500 Colonists",
+      "group": "Default",
+      "id": "Population500",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "PopulationHighWatermark",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tif g_PopulationHighWatermark >= 500 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 2500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 13000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 500,
+      "description": "Reach a population of 1000 Colonists.",
+      "display_name": "1000 Colonists",
+      "group": "Default",
+      "id": "Population1000",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "PopulationHighWatermark",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tif g_PopulationHighWatermark >= 1000 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 5000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 14000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 500,
+      "description": "Construct a Mega Dome. You will need to research the Gravity Engineering tech.",
+      "display_name": "Construct a Mega Dome",
+      "group": "Default",
+      "id": "ConstructMegaDome",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ConstructionComplete",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, bld)\n\t\t\t\tif bld:IsKindOf(\"DomeMega\") then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 2500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 15000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 500,
+      "description": "Construct an Artificial Sun, Geoscape Dome, Mohole Mine, Omega Telescope, Capital City, Project Morpheus, Space Elevator, or The Excavator. You will need the respective techs researched first.",
+      "display_name": "Construct a Wonder",
+      "group": "Default",
+      "id": "ConstructWonder",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ConstructionComplete",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, bld)\n\t\t\t\tif BuildingTemplates[bld.class] and BuildingTemplates[bld.class].wonder then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 5000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 16000,
+      "bonus_score": 3000,
+      "bonus_score_expiration": 300,
+      "description": "Have 40% of your colonists work in Workshops.",
+      "display_name": "40% Workers in Workshops",
+      "group": "Default",
+      "id": "WorkersInWorkshops",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewWorkshift",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, workshift)\n\t\t\t\tif MilestoneCompleted[self.id] ~= nil then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\t\n\t\t\t\tlocal current_percent = UIColony and UIColony:GetWorkshopWorkersPercent() or 0\n\t\t\t\tif current_percent >= 40 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 10000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 20000,
+      "base_score": 200,
+      "bonus_score": 500,
+      "bonus_score_expiration": 50,
+      "description": "Send a Rocket to complete one of the Special Projects that appear in the Planetary View.",
+      "display_name": "Complete a Special Project",
+      "group": "Default",
+      "id": "SpecialProject",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "SpecialProjectCompleted",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, project_id)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "reward_research": 500,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 21000,
+      "base_score": 200,
+      "bonus_score": 500,
+      "bonus_score_expiration": 250,
+      "description": "Research the Adapted Vegetation tech and have a Forestation Plant with Plant Type set to a Tree. Trees require high <icon_TemperatureTP_alt> Temperature and <icon_WaterTP_alt> Water terraforming progress.",
+      "display_name": "Plant a Tree on the surface of Mars",
+      "group": "Default",
+      "id": "PlantTree",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "VegetationPlanted",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, plant)\n\t\t\t\tif plant == \"Tree\" then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 22000,
+      "base_score": 300,
+      "bonus_score": 500,
+      "bonus_score_expiration": 120,
+      "description": "Research the Lake Crafting tech and construct a Lake.",
+      "display_name": "Dig a Lake",
+      "group": "Default",
+      "id": "BuildLake",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ConstructionComplete",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, bld)\n\t\t\t\tif bld:IsKindOf(\"LandscapeLake\") then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 500,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 23000,
+      "bonus_score": 4000,
+      "bonus_score_expiration": 120,
+      "description": "Have <tp_threshold('LiquidWater')> terraforming progress.",
+      "display_name": "Liquid Water on the surface of Mars",
+      "group": "Default",
+      "id": "LiquidWater",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "WaterPhysicalStateChange",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, frozen)\n\t\t\t\tif not frozen then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 1250,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 24000,
+      "base_score": 300,
+      "bonus_score": 500,
+      "bonus_score_expiration": 200,
+      "description": "Have <tp_threshold('RainStart')> terraforming progress.",
+      "display_name": "First Rainfall",
+      "group": "Default",
+      "id": "FirstRainfall",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "RainDisasterStart",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, map, rain_type)\n\t\t\t\tif rain_type == \"normal\" then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 2500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 25000,
+      "base_score": 700,
+      "bonus_score": 2000,
+      "bonus_score_expiration": 300,
+      "description": "Have <tp_threshold('AtmosphereBreathable')> terraforming progress.",
+      "display_name": "Breathable Atmosphere",
+      "group": "Default",
+      "id": "BreathableAtmosphere",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "BreathableAtmosphereChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, breathable, map)\n\t\t\t\tif breathable then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 2500,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 26000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 400,
+      "description": "Research, construct and maintain Carbonate Processors and complete Special Projects to achieve maximum <icon_AtmosphereTP_alt> Atmosphere terraforming progress.",
+      "display_name": "100% Atmosphere terraforming",
+      "group": "Default",
+      "id": "Atmosphere",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TerraformParamChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, name, new_value, old_value)\n\t\t\t\tif GetTerraformParamPct(\"Atmosphere\") == 100 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 5000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 27000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 300,
+      "description": "Research, construct and maintain GHG Factories and Core Heat Convectors and complete Special Projects to achieve maximum <icon_TemperatureTP_alt> Temperature terraforming progress.",
+      "display_name": "100% Temperature terraforming",
+      "group": "Default",
+      "id": "Temperature",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TerraformParamChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, name, new_value, old_value)\n\t\t\t\tif GetTerraformParamPct(\"Temperature\") == 100 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 5000,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 28000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 500,
+      "description": "Research, construct and fill Lakes and complete Special Projects to achieve maximum <icon_WaterTP_alt> Water terraforming progress.",
+      "display_name": "100% Water terraforming",
+      "group": "Default",
+      "id": "Water",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TerraformParamChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, name, new_value, old_value)\n\t\t\t\tif GetTerraformParamPct(\"Water\") == 100 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 5000,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 29000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 700,
+      "description": "Research and complete Seed Vegetation special projects to achieve maximum <icon_VegetationTP_alt> Vegetation terraforming progress.",
+      "display_name": "100% Vegetation terraforming",
+      "group": "Default",
+      "id": "Vegetation",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TerraformParamChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, name, new_value, old_value)\n\t\t\t\tif GetTerraformParamPct(\"Vegetation\") == 100 then\n\t\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoTerraforming\")\n\t\tend"
+        }
+      },
+      "reward_research": 5000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 40000,
+      "bonus_score": 5000,
+      "bonus_score_expiration": 400,
+      "description": "Achieve Full Independence for the colony. You will need to enact the Independence law and then complete all sponsor requirements.",
+      "display_name": "Martian Independence",
+      "group": "Default",
+      "id": "Independence",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "MartianIndependence",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tCompleteMilestone(self.id, true)\n\t\t\tend"
+          }
+        }
+      ],
+      "prerequisite": {
+        "class": "ScriptProgram",
+        "Params": "self",
+        "eval": {
+          "$type": "lua_function",
+          "source": "function (self)\n\t\t\treturn not IsGameRuleActive(\"NoPolitics\")\n\t\tend"
+        }
+      },
+      "reward_research": 5000,
+      "trigger_fireworks": true,
+      "source_dlc": "base"
+    }
+  ]
+}

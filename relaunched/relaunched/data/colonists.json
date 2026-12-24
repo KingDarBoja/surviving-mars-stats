@@ -1,0 +1,993 @@
+{
+  "schema_version": "1.0.0",
+  "specializations": [
+    {
+      "id": "none",
+      "display_name": "No specialization",
+      "display_name_plural": "No specialization",
+      "display_name_capital": "NO SPECIALIZATION",
+      "description": "A brave citizen of Mars, ready to tame the final frontier.",
+      "trait_description": "Colonists with no specialization will perform worse at jobs that require specialized workers.",
+      "icon": "UI/IconsRemaster/Colonists/Malenone.tga",
+      "sort_key": 1000,
+      "add_interest": null,
+      "remove_interest": null,
+      "default_interests": [
+        "interestSocial",
+        "interestRelaxation",
+        "interestShopping"
+      ],
+      "workplaces": [],
+      "source_dlc": "base"
+    },
+    {
+      "id": "scientist",
+      "display_name": "Scientist",
+      "display_name_plural": "Scientists",
+      "display_name_capital": "SCIENTIST",
+      "description": "A trained scientist, eager to discover the mysteries of the Cosmos.",
+      "trait_description": "A science specialist trained to work in research buildings.",
+      "icon": "UI/IconsRemaster/Colonists/Femalescientist.tga",
+      "sort_key": 2000,
+      "add_interest": "interestGaming",
+      "remove_interest": "interestShopping",
+      "default_interests": [
+        "interestSocial",
+        "interestRelaxation",
+        "interestGaming"
+      ],
+      "workplaces": [
+        "LowGLab",
+        "ReconCenter",
+        "ResearchLab",
+        "ScienceInstitute"
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "engineer",
+      "display_name": "Engineer",
+      "display_name_plural": "Engineers",
+      "display_name_capital": "ENGINEER",
+      "description": "A trained engineer, building a better future for humanity.",
+      "trait_description": "An engineer trained to work in factories.",
+      "icon": "UI/IconsRemaster/Colonists/Femaleengineer.tga",
+      "sort_key": 3000,
+      "add_interest": "interestDining",
+      "remove_interest": "interestSocial",
+      "default_interests": [
+        "interestRelaxation",
+        "interestShopping",
+        "interestDining"
+      ],
+      "workplaces": [
+        "ArcSmelter",
+        "DroneFactory",
+        "ElectronicsFactory",
+        "ElectronicsFactory_Small",
+        "FoodPackagingPlant",
+        "FoodProcessingPlant",
+        "FusionReactor",
+        "MachinePartsFactory",
+        "MachinePartsFactory_Small",
+        "PolymerPlant",
+        "SolventExtractor"
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "security",
+      "display_name": "Officer",
+      "display_name_plural": "Officers",
+      "display_name_capital": "OFFICER",
+      "description": "A trained security officer, protecting our Utopia.",
+      "trait_description": "A security officer trained to work in security buildings.",
+      "icon": "UI/IconsRemaster/Colonists/Femalesecurity.tga",
+      "sort_key": 4000,
+      "add_interest": "interestExercise",
+      "remove_interest": "interestShopping",
+      "default_interests": [
+        "interestSocial",
+        "interestRelaxation",
+        "interestExercise"
+      ],
+      "workplaces": [
+        "EarthEmbassy",
+        "MinistryEconomy",
+        "MinistryInternalAffairs",
+        "MinistryResearch",
+        "MinistryTechnology",
+        "MinistryWelfare",
+        "SecretPolice",
+        "SecurityPostCCP1",
+        "SecurityStation"
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "geologist",
+      "display_name": "Geologist",
+      "display_name_plural": "Geologists",
+      "display_name_capital": "GEOLOGIST",
+      "description": "A trained geologist, securing vital resources for the Colony.",
+      "trait_description": "A geology specialist trained to work in extractor buildings.",
+      "icon": "UI/IconsRemaster/Colonists/Malegeologist.tga",
+      "sort_key": 5000,
+      "add_interest": "interestDrinking",
+      "remove_interest": "interestRelaxation",
+      "default_interests": [
+        "interestSocial",
+        "interestShopping",
+        "interestDrinking"
+      ],
+      "workplaces": [
+        "BottomlessPitResearchCenter",
+        "MetalsExtractor",
+        "MicroGExtractor",
+        "MicroGExtractorExoticMinerals",
+        "MicroGExtractorMetals",
+        "MicroGExtractorRareMetals",
+        "PreciousMetalsExtractor",
+        "StripMine",
+        "UndergroundDigger"
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "medic",
+      "display_name": "Medic",
+      "display_name_plural": "Medics",
+      "display_name_capital": "MEDIC",
+      "description": "A trained medic, facing new challenges on the red planet.",
+      "trait_description": "A medical specialist trained to work in medical buildings.",
+      "icon": "UI/IconsRemaster/Colonists/Femalemedic.tga",
+      "sort_key": 6000,
+      "add_interest": "interestLuxury",
+      "remove_interest": "interestRelaxation",
+      "default_interests": [
+        "interestSocial",
+        "interestShopping",
+        "interestLuxury"
+      ],
+      "workplaces": [
+        "CloningVats",
+        "HospitalCCP1",
+        "Infirmary",
+        "MedicalCenter",
+        "MedicalPostCCP1"
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "botanist",
+      "display_name": "Botanist",
+      "display_name_plural": "Botanists",
+      "display_name_capital": "BOTANIST",
+      "description": "A trained botanist, dreaming of a green Mars.",
+      "trait_description": "A botany specialist trained to work on farms.",
+      "icon": "UI/IconsRemaster/Colonists/Malebotanist.tga",
+      "sort_key": 7000,
+      "add_interest": "interestLuxury",
+      "remove_interest": "interestSocial",
+      "default_interests": [
+        "interestRelaxation",
+        "interestShopping",
+        "interestLuxury"
+      ],
+      "workplaces": [
+        "Farm",
+        "FarmInsect",
+        "FarmSmall",
+        "FarmSmallUnderground",
+        "FarmUnderground",
+        "FungalFarm",
+        "FungalFarm_Asteroid",
+        "HydroponicFarm"
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Tourist",
+      "display_name": "Tourist",
+      "display_name_plural": "Tourists",
+      "display_name_capital": "TOURIST",
+      "description": null,
+      "trait_description": "Looking for an otherworldly holiday. Doesn't work. Grants Funding and new applicants when successfully returning to Earth, based on their Comfort and Morale. Leaves at first opportunity after 5 Sols.",
+      "icon": "UI/IconsRemaster/Colonists/Malenone.tga",
+      "sort_key": 9000,
+      "add_interest": "interestGambling",
+      "remove_interest": null,
+      "default_interests": [
+        "interestSocial",
+        "interestRelaxation",
+        "interestShopping",
+        "interestGambling"
+      ],
+      "workplaces": [],
+      "source_dlc": "base"
+    }
+  ],
+  "age_groups": [
+    {
+      "id": "Child",
+      "display_name": "Child",
+      "description": "Too young to work but can study at a School",
+      "trait_description": "Children are too young to work and use many of the buildings in the Colony. They can go to School and use certain special buildings such as the Playground and Nursery.",
+      "min_age_sols": 0,
+      "next_age_group": "Youth",
+      "applicant_weight": 0,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Youth",
+      "display_name": "Youth",
+      "description": "Too young to work but can be trained to become a specialist at an University.",
+      "trait_description": "A young Colonist, able to work in all buildings.",
+      "min_age_sols": 6,
+      "next_age_group": "Adult",
+      "applicant_weight": 15,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Adult",
+      "display_name": "Adult",
+      "description": "An adult Colonist",
+      "trait_description": "An adult Colonist, able to work in all buildings.",
+      "min_age_sols": 11,
+      "next_age_group": "Middle Aged",
+      "applicant_weight": 60,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Middle Aged",
+      "display_name": "Middle Aged",
+      "description": "A middle aged Colonist approaching retirement",
+      "trait_description": "A middle aged Colonist, approaching retirement, but still able to work in all buildings.",
+      "min_age_sols": 31,
+      "next_age_group": "Senior",
+      "applicant_weight": 20,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Senior",
+      "display_name": "Senior",
+      "description": "A senior Colonist retired from active duty",
+      "trait_description": "A senior Colonist, too old to work.",
+      "min_age_sols": 61,
+      "next_age_group": null,
+      "applicant_weight": 5,
+      "source_dlc": "base"
+    }
+  ],
+  "interests": [
+    {
+      "id": "interestSocial",
+      "display_name": "Social",
+      "is_base_interest": true
+    },
+    {
+      "id": "interestRelaxation",
+      "display_name": "Relaxation",
+      "is_base_interest": true
+    },
+    {
+      "id": "interestExercise",
+      "display_name": "Exercise",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestGaming",
+      "display_name": "Gaming",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestShopping",
+      "display_name": "Shopping",
+      "is_base_interest": true
+    },
+    {
+      "id": "interestLuxury",
+      "display_name": "Luxury",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestDrinking",
+      "display_name": "Drinking",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestGambling",
+      "display_name": "Gambling",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestPlaying",
+      "display_name": "Playing",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestDining",
+      "display_name": "Dining",
+      "is_base_interest": false
+    },
+    {
+      "id": "interestSafari",
+      "display_name": "Safari",
+      "is_base_interest": false
+    },
+    {
+      "id": "needFood",
+      "display_name": "Food",
+      "is_base_interest": false
+    },
+    {
+      "id": "needMedical",
+      "display_name": "Medical Checks",
+      "is_base_interest": false
+    }
+  ],
+  "work_types": [
+    {
+      "id": "Corporate",
+      "group": "Work Type",
+      "explanation": "Corporate job",
+      "comfort": -5,
+      "health": -5,
+      "morale": -5,
+      "sanity": -5,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Hazardous",
+      "group": null,
+      "explanation": "Hazardous work",
+      "health": -15,
+      "sanity": -5,
+      "source_dlc": "alan"
+    },
+    {
+      "id": "Mental",
+      "group": null,
+      "explanation": "Mental work",
+      "sanity": -10,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Physical",
+      "group": null,
+      "explanation": "Physical work",
+      "health": -10,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Skilled",
+      "group": null,
+      "explanation": "Skilled work",
+      "health": -5,
+      "sanity": -5,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Social",
+      "group": null,
+      "explanation": "Social work",
+      "comfort": -10,
+      "sanity": -5,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Vocation",
+      "group": "Work Type",
+      "explanation": "Vocation",
+      "comfort": 5,
+      "morale": 5,
+      "source_dlc": "base"
+    }
+  ],
+  "stats_impacts": {
+    "rest": [
+      {
+        "id": "MoraleComfortHigh",
+        "explanation": "Living in luxury (High Comfort)",
+        "morale": 10,
+        "sort_key": -1000,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.stat_comfort >= g_Consts.HighStatLevel end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MoraleComfortLow",
+        "explanation": "I can't live like this (Low Comfort)",
+        "morale": -10,
+        "sort_key": -1000,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.stat_comfort < g_Consts.LowStatLevel end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MoraleHealthHigh",
+        "explanation": "As healthy as a bull (High Health)",
+        "morale": 10,
+        "sort_key": -1000,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.stat_health >= g_Consts.HighStatLevel end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MoraleHealthLow",
+        "explanation": "Struggling to survive (Low Health)",
+        "morale": -20,
+        "sort_key": -1000,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.stat_health < g_Consts.LowStatLevel end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MoraleSanityHigh",
+        "explanation": "One with the universe (High Sanity)",
+        "morale": 10,
+        "sort_key": -1000,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.stat_sanity >= g_Consts.HighStatLevel end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MoraleSanityLow",
+        "explanation": "Severely stressed (Low Sanity)",
+        "morale": -20,
+        "sort_key": -1000,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.stat_sanity < g_Consts.LowStatLevel end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "Food",
+        "explanation": "Had a meal at <LastMealBuilding>",
+        "sort_key": -500,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.last_meal_ingredients ~= 0 and colonist:HasEatenInLastDay() end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal mask = colonist.last_meal_ingredients\n\t\tif mask == 0 then return end\n\t\tlocal bits = MealIngredientBits()\n\t\tfor _, ingredient_id in ipairs(MealIngredientIds) do\n\t\t\tif (mask & bits[ingredient_id]) ~= 0 then\n\t\t\t\tlocal ingredient = Resources[ingredient_id]\n\t\t\t\tfor _, stat in ipairs(ColonistTargetStatList) do\n\t\t\t\t\tlocal amount = ingredient[stat]\n\t\t\t\t\tif (amount or 0) ~= 0 then\n\t\t\t\t\t\tout[stat] = (out[stat] or 0) + amount\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "BlandFood",
+        "explanation": "Had a meal without delicacies at <LastMealBuilding>",
+        "morale": -10,
+        "sort_key": -450,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence)\n\t\treturn colonist.last_meal_ingredients == 0 and colonist:HasEatenInLastDay()\n\tend"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "ExcellentService",
+        "explanation": "Excellent Service at <LastMealBuilding>",
+        "comfort": 5,
+        "sort_key": -440,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.last_meal_service > 0 and colonist:HasEatenInLastDay() end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "PoorService",
+        "explanation": "Poor Service at <LastMealBuilding>",
+        "comfort": -5,
+        "sort_key": -440,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.last_meal_service < 0 and colonist:HasEatenInLastDay() end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "CoffeeEnthusiast",
+        "explanation": "Coffee Enthusiast",
+        "comfort": 10,
+        "sort_key": -400,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence)\n\t\treturn colonist.traits.CoffeeEnthusiast\n\tend"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal value = self.Comfort\n\t\tlocal satisfied = colonist.dome and colonist.dome:HasWorkingCoffeeService()\n\t\tout.Comfort = (out.Comfort or 0) + (satisfied and value or -value)\n\tend"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "TheCultureButter",
+        "explanation": "The heirloom starter in the Butter",
+        "comfort": 5,
+        "sort_key": -390,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence)\n\t\treturn g_TheCultureButterBonus and colonist.last_meal_ingredients ~= 0 and (colonist.last_meal_ingredients & (MealIngredientBits().Butter or 0)) ~= 0\n\tend"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "Introvert",
+        "explanation": "My Dome feels overcrowded (Loner Trait)",
+        "sort_key": -2,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.traits.Introvert and colonist.dome and #colonist.dome.labels.Colonist > 30 end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Comfort = (out.Comfort or 0) - TraitPresets.Introvert.param * 1000\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "DoubleRations",
+        "explanation": "Double Rations",
+        "sort_key": -1,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return ActiveLaws.Policy_Rationing_DoubleRations and colonist:HasEatenInLastDay() end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_Rationing_DoubleRations:GetParameterValue(\"Morale\")\n\tend"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "ReducedRations",
+        "explanation": "Reduced Rations",
+        "sort_key": -1,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return ActiveLaws.Policy_Rationing_ReducedRations and colonist:HasEatenInLastDay() end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Comfort = (out.Comfort or 0) + ActiveLaws.Policy_Rationing_ReducedRations:GetParameterValue(\"Comfort\")\n\tend"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "BiomeEngineering",
+        "explanation": "<DomeFarmsCount> Farms (Biome Engineering Tech)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return IsTechResearched(\"BiomeEngineering\") and colonist:GetDomeFarmsCount() > 0 end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Comfort = (out.Comfort or 0) + colonist:GetDomeFarmsCount() * Techs.BiomeEngineering:GetParameterValue(\"param1\") * const.Scale.Stat\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "FounderPrivilege",
+        "explanation": "Founder Privilege (Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return ActiveLaws.FounderPrivilege and colonist.traits.Founder end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Comfort = (out.Comfort or 0) + ActiveLaws.FounderPrivilege:GetParameterValue(\"comfort_increase\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "GymBroBanned",
+        "explanation": "Won't live under the Animal Products Ban",
+        "comfort": -100,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.traits.GymBro and ActiveLaws.Policy_AnimalProductsBan end"
+        },
+        "source_dlc": "norman"
+      },
+      {
+        "id": "InspiringArchitecture",
+        "explanation": "Spire (Inspiring Architecture Tech)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist.dome and colonist.dome:HasSpire() and IsTechResearched(\"InspiringArchitecture\") end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + Techs.InspiringArchitecture:GetParameterValue(\"param1\") * const.Scale.Stat\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "NoResidence",
+        "explanation": "No residence",
+        "comfort": -20,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return not residence and not colonist.traits.Rugged end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "NonWorker",
+        "explanation": "Not working",
+        "morale": -20,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return not colonist.workplace and colonist:CanWork() end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "RapidSleep",
+        "explanation": "Rapid sleep",
+        "sanity": 5,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return UIColony:IsTechResearched(\"RapidSleep\") end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "TouristOverstay",
+        "explanation": "Tourist overstay <TouristOverstaySols> sols",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist:IsTouristOverStaying() end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) - Min(colonist:GetTouristOverstaySols() * g_Consts.MoraleOverstay, 100 * const.Scale.Stat)\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "TrainTravel",
+        "explanation": "Traveled by Train",
+        "comfort": -6,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return colonist:GetTrainCommuteHours() > 0 end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Comfort = (out.Comfort or 0) + self.Comfort * colonist:GetTrainCommuteHours()\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "UniversalBasicIncomeAdequate",
+        "explanation": "Adequate (UBI Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return ActiveLaws.Policy_UniversalBasicIncome_Adequate and not colonist.traits.Tourist end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_UniversalBasicIncome_Adequate:GetParameterValue(\"morale_increase\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "UniversalBasicIncomeGenerous",
+        "explanation": "Generous (UBI Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, residence) return ActiveLaws.Policy_UniversalBasicIncome_Generous and not colonist.traits.Tourist end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal law = ActiveLaws.Policy_UniversalBasicIncome_Generous\n\t\tout.Morale = (out.Morale or 0) + law:GetParameterValue(\"morale_increase\")\n\t\tout.Comfort = (out.Comfort or 0) + law:GetParameterValue(\"comfort_increase\")\n\tend"
+        },
+        "source_dlc": "base"
+      }
+    ],
+    "work_end": [
+      {
+        "id": "DustRegulationsProtection",
+        "explanation": "Dust Protection (Dust Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_DustRegulations_Protection and UIColony:IsInLabel(\"DustGenerator\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_DustRegulations_Protection:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "alan"
+      },
+      {
+        "id": "ErgonomicWorkplace",
+        "explanation": "Ergonomic workplace",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return workplace.work_comfort_gain > 0 end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal workplace = colonist.workplace\n\t\tout.Comfort = (out.Comfort or 0) + workplace.work_comfort_gain\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "FactoryLaborDemanding",
+        "explanation": "Production Mandate (Factory Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_FactoryLabor_Demanding and UIColony:IsInLabel(\"LaborFactory\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal law = ActiveLaws.Policy_FactoryLabor_Demanding\n\t\tout.Health = (out.Health or 0) + law:GetParameterValue(\"worker_health\")\n\t\tout.Sanity = (out.Sanity or 0) + law:GetParameterValue(\"worker_sanity\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "FactoryLaborMinistryIncentives",
+        "explanation": "Ministry Incentives (Factory Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_FactoryLabor_MinistryIncentives and UIColony:IsInLabel(\"LaborFactory\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_FactoryLabor_MinistryIncentives:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "FarmLaborDemanding",
+        "explanation": "Production Mandate (Farm Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_FarmLabor_Demanding and UIColony:IsInLabel(\"LaborFarming\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal law = ActiveLaws.Policy_FarmLabor_Demanding\n\t\tout.Health = (out.Health or 0) + law:GetParameterValue(\"worker_health\")\n\t\tout.Sanity = (out.Sanity or 0) + law:GetParameterValue(\"worker_sanity\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "FarmLaborMinistryIncentives",
+        "explanation": "Ministry Incentives (Farm Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_FarmLabor_MinistryIncentives and UIColony:IsInLabel(\"LaborFarming\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_FarmLabor_MinistryIncentives:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "HeavyWorkload",
+        "explanation": "Heavy workload",
+        "health": -6,
+        "sanity": -6,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return not colonist.traits.Workaholic and workplace.overtime end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal law = table.find_value(ActiveLaws, \"policy\", \"HeavyWorkload\")\n\t\tlocal health = law and law:GetParameterValue(\"worker_health\") or self.Health\n\t\tlocal sanity = law and law:GetParameterValue(\"worker_sanity\") or self.Sanity\n\t\tlocal sanity_protection = colonist.workplace.work_sanity_protection\n\t\tif sanity_protection > 0 then\n\t\t\tsanity = MulDivRound(sanity, 100 - sanity_protection, 100)\n\t\tend\n\t\tout.Health = (out.Health or 0) + health\n\t\tout.Sanity = (out.Sanity or 0) + sanity\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MiningDemanding",
+        "explanation": "Production Mandate (Mining Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_Mining_Demanding and UIColony:IsInLabel(\"LaborMining\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal law = ActiveLaws.Policy_Mining_Demanding\n\t\tout.Health = (out.Health or 0) + law:GetParameterValue(\"worker_health\")\n\t\tout.Sanity = (out.Sanity or 0) + law:GetParameterValue(\"worker_sanity\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "MiningMinistryIncentives",
+        "explanation": "Ministry Incentives (Mining Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_Mining_MinistryIncentives and UIColony:IsInLabel(\"LaborMining\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_Mining_MinistryIncentives:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "NightShift",
+        "explanation": "Night shift",
+        "comfort": -10,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return work_shift == 3 and not ActiveLaws.Policy_NightWork_Pay end"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "OutsideDome",
+        "explanation": "Workplace outside dome",
+        "comfort": -10,
+        "sanity": -5,
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return not workplace.parent_dome and not GetAtmosphereBreathable(workplace:GetMap()) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tif IsKindOf(colonist.residence, \"MicroGHabitatBase\") then return end\n\t\tout.Comfort = (out.Comfort or 0) + self.Comfort\n\t\tlocal martianborn_resilience = colonist.city and colonist.city.colony:IsTechResearched(\"MartianbornResilience\")\n\t\tif not (martianborn_resilience and colonist.traits.Martianborn) then\n\t\t\tout.Sanity = (out.Sanity or 0) + self.Sanity\n\t\tend\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "ResearchLaborDemanding",
+        "explanation": "Production Mandate (Research Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_ResearchLabor_Demanding and UIColony:IsInLabel(\"LaborResearch\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tlocal law = ActiveLaws.Policy_ResearchLabor_Demanding\n\t\tout.Health = (out.Health or 0) + law:GetParameterValue(\"worker_health\")\n\t\tout.Sanity = (out.Sanity or 0) + law:GetParameterValue(\"worker_sanity\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "ResearchLaborMinistryIncentives",
+        "explanation": "Ministry Incentives (Research Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_ResearchLabor_MinistryIncentives and UIColony:IsInLabel(\"LaborResearch\", workplace) end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_ResearchLabor_MinistryIncentives:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "base"
+      },
+      {
+        "id": "RobotUseFullAutomation",
+        "explanation": "Human Work Guarantee (Robots Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_RobotUse_FullAutomation and IsKindOf(workplace, \"Workplace\") and not workplace:HasAnyRobotShift() and ColonyHasRobotOnlyWorkplace() end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_RobotUse_FullAutomation:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "alan"
+      },
+      {
+        "id": "RobotUseTeams",
+        "explanation": "Human-Robot Teams (Robots Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_RobotUse_Teams and IsKindOf(workplace, \"Workplace\") and workplace:IsHumanRobotTeam() end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Morale = (out.Morale or 0) + ActiveLaws.Policy_RobotUse_Teams:GetParameterValue(\"worker_morale\")\n\tend"
+        },
+        "source_dlc": "alan"
+      },
+      {
+        "id": "ServicesTipping",
+        "explanation": "Tipping (Services Law)",
+        "condition": {
+          "$type": "lua_function",
+          "source": "function (self, colonist, workplace, work_shift) return ActiveLaws.Policy_Services_Tipping and IsKindOf(workplace, \"ServiceWorkplace\") end"
+        },
+        "apply_stats": {
+          "$type": "lua_function",
+          "source": "function (self, out, colonist, ...)\n\t\tout.Comfort = (out.Comfort or 0) + ActiveLaws.Policy_Services_Tipping:GetParameterValue(\"worker_comfort\")\n\tend"
+        },
+        "source_dlc": "base"
+      }
+    ]
+  },
+  "death_reasons": [
+    {
+      "id": "DustSickness",
+      "display_name": "Dust Sickness"
+    },
+    {
+      "id": "Old age",
+      "display_name": "Old age"
+    },
+    {
+      "id": "StatusEffect_Dehydrated",
+      "display_name": "Dehydration"
+    },
+    {
+      "id": "StatusEffect_Freezing",
+      "display_name": "Hypothermia"
+    },
+    {
+      "id": "StatusEffect_Malnourished",
+      "display_name": "Starvation"
+    },
+    {
+      "id": "StatusEffect_Starving",
+      "display_name": "Starvation"
+    },
+    {
+      "id": "StatusEffect_Suffocating",
+      "display_name": "Suffocation"
+    },
+    {
+      "id": "StoryBit",
+      "display_name": "Extenuating circumstances"
+    },
+    {
+      "id": "could not find dome",
+      "display_name": "Spacesuit out of Oxygen"
+    },
+    {
+      "id": "could not reach dome",
+      "display_name": "Spacesuit out of Oxygen"
+    },
+    {
+      "id": "fuel explosion",
+      "display_name": "Fuel explosion"
+    },
+    {
+      "id": "lighting strike",
+      "display_name": "Struck by lightning"
+    },
+    {
+      "id": "low health",
+      "display_name": "Low Health"
+    },
+    {
+      "id": "meteor",
+      "display_name": "Meteor impact"
+    },
+    {
+      "id": "put them to work",
+      "display_name": "Working senior"
+    },
+    {
+      "id": "rogue drone",
+      "display_name": "Killed by a rogue machine"
+    },
+    {
+      "id": "sinkhole",
+      "display_name": "Sinkhole"
+    },
+    {
+      "id": "suicide",
+      "display_name": "Suicide (low Sanity)"
+    },
+    {
+      "id": "suicide_story",
+      "display_name": "Suicide (story event)"
+    }
+  ]
+}
