@@ -24,4 +24,13 @@ describe('App', () => {
     expect(compiled.querySelector('sms-navigation-bar')).not.toBeNull();
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
+
+  it('should run in a zoneless test environment without Zone.js', async () => {
+    expect('Zone' in globalThis).toBe(false);
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('sms-navigation-bar')).not.toBeNull();
+    expect(compiled.querySelector('router-outlet')).not.toBeNull();
+  });
 });

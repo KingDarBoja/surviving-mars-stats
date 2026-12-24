@@ -344,6 +344,7 @@ All checks executed during this audit were read-only:
 | **Post-Phase 2 Strict Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — 0 TS errors (`strict: true`), `6/6 suites, 15/15 tests` (`1.91s`), `0` lint errors, initial `1.40 MB` (`314.59 kB` transfer) + `worker` `19.79 kB` |
 | **Final Post-Phase 3 Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — **0 TS errors**, **`9/9 suites, 28/28 tests`**, **`0 errors, 0 warnings`**, initial `1.55 MB` (`1.6mb` warn budget), CSS `15.19 kB` (`-33%`) |
 | **Post-Hex Marker & In-Scene Panel Verification** | `tsc --noEmit` (`app`/`spec`/`worker`) + `test` + `lint` + `build:production` | Pass — **0 TS errors**, **`11/11 suites, 35/35 tests`**, **`0 errors, 0 warnings`**, initial `1.55 MB` (`341.58 kB` transfer), lazy `vanilla` `1.42 MB`, CSS `16.45 kB` |
+| **Post-Zoneless Migration Verification** | `tsc --noEmit` (`app`/`spec`/`worker`/`e2e`) + `test` (`setupZonelessTestEnv`) + `lint` (`app`/`e2e`) + `build:production` + Playwright Chromium E2E | Pass — **0 TS errors**, **`11/11 suites, 36/36 tests`**, **`0 errors, 0 warnings`**, initial **`1.51 MB`** (`329.43 kB` transfer, **`0` polyfills chunk**), lazy `vanilla` `1.42 MB` (`317.29 kB` transfer), `csv-parser-worker` `19.79 kB` (`6.69 kB` transfer), CSS `16.45 kB`, Playwright Chromium **`3/3 passed`** (`window.Zone === undefined`, AG Grid Web Worker load, row selection -> `.scene-info-panel`) |
 
 ---
 
@@ -619,7 +620,11 @@ Upgrade major versions sequentially using Nx migrations rather than jumping 2–
 ### 6.4 Optional Deferred Upgrades (Keep Separate from Core Migration)
 
 - **Tailwind CSS `^3.0.2` → `4.3.5`**: `@angular/build@22.3.2` still supports Tailwind v3 (`^2.0.0 || ^3.0.0 || ^4.0.0`). Defer Tailwind v4's CSS-first rewrite (`@import "tailwindcss";`, `@tailwindcss/postcss`, replacing `tailwind.config.js` and `preflight: false` handling) to a dedicated PR.
-- **Zoneless Angular (`provideZonelessChangeDetection`)**: Angular 22 supports zoneless change detection; evaluate only after completing `OnPush` adoption (**M-06**) and confirming compatibility with `angular-three@5.1.1` and `ag-grid-angular@37.0.0`.
+- **Zoneless Angular (`provideZonelessChangeDetection`) — ✅ Completed**:
+  - Switched `src/app/app.config.ts` from `provideZoneChangeDetection({ eventCoalescing: true })` to `provideZonelessChangeDetection()`.
+  - Removed `"polyfills": ["zone.js"]` from `project.json` and `"zone.js"` from `package.json` (`yarn.lock` updated; `polyfills-*.js` chunk eliminated).
+  - Migrated Jest to `setupZonelessTestEnv` in `src/test-setup.ts` and added zoneless runtime assertions in `src/app/app.spec.ts` and `e2e/src/example.spec.ts`.
+  - Verified full compatibility with `angular-three@5.1.1` and `ag-grid-angular@37.0.0` (`11/11` Jest suites / `36/36` tests, `3/3` Playwright Chromium E2E tests, `0` TS/lint errors).
 - **Vitest Test Runner**: `@angular/build@22.3.2` supports Vitest (`^4.0.8 || ^5.0.0`), though Jest 30 + `jest-preset-angular@17.0.3` remains fully supported if keeping Jest.
 
 ---

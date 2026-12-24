@@ -16,7 +16,7 @@
 | :--- | :--- | :--- |
 | **Workspace & Build** | `nx`, `@nx/angular`, `@angular/build`, `@angular/cli` | `24.1.1` / `22.3.2` |
 | **Runtime & Framework** | `@angular/core`, `@angular/common`, `@angular/router`, `@angular/forms`, `@angular/platform-browser` | `22.3.4` |
-| **Async & Change Detection** | `rxjs`, `zone.js` | `~7.8.2` / `~0.16.4` |
+| **Async & Change Detection** | `rxjs`, Angular Zoneless (`provideZonelessChangeDetection`) | `~7.8.2` / `22.3.4` |
 | **UI & Styling** | `@angular/material`, `@angular/cdk`, `tailwindcss` | `22.3.5` / `^3.0.2` |
 | **Data Grid** | `ag-grid-angular` + explicit `ag-grid-community` | `^37.0.0` |
 | **3D Rendering** | `three`, `angular-three`, `angular-three-soba`, `angular-three-plugin` | `~0.187.0` / `5.1.1` |
@@ -81,7 +81,7 @@ surviving-mars-stats/
 ```mermaid
 flowchart TD
     GHP["GitHub Pages Static Host"] --> Assets["Static Assets (JS, CSS, Worker, CSV, PNG/JPG, GLB)"]
-    Assets --> Browser["Browser Runtime (Angular 22 SPA, OnPush)"]
+    Assets --> Browser["Browser Runtime (Angular 22 SPA, Zoneless + OnPush)"]
 
     subgraph Shell["App Shell (<sms-root> -> AppShellTemplate)"]
         Nav["NavigationBarComponent (ThemeService + LocaleService)"]
@@ -158,7 +158,7 @@ flowchart LR
 ## 8. Theming, Build & CI/CD
 
 - **Theming**: Single `@include mat.theme(...)` on `html` emitting Material 3 `light-dark(...)` tokens; `html.dark-mode` sets `color-scheme: dark;` and `body[data-ag-theme-mode]` syncs AG Grid v37 (`styles`: `15.19 kB`).
-- **Build Budgets**: Lazy routes keep initial bundle at `~1.55 MB` (`1.6mb` warning / `2mb` error), lazy `vanilla` chunk at `~1.39 MB`, and `csv-parser-worker` at `19.79 kB`.
+- **Build Budgets**: Lazy routes keep initial bundle at `~1.51 MB` (`1.6mb` warning / `2mb` error, `0` polyfills chunk), lazy `vanilla` chunk at `~1.42 MB`, `csv-parser-worker` at `19.79 kB`, and CSS at `16.45 kB`.
 - **CI/CD**:
   - `.github/workflows/ci.yml`: Runs `lint`, `test`, and `build:production` on PRs and pushes to `main` (`contents: read`, Yarn cache).
   - `.github/workflows/deploy.yml`: Runs a `verify` gate job before `build-and-deploy` (`contents: write`) publishes via `angular-cli-ghpages` (`^3.1.2`).

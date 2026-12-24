@@ -15,7 +15,7 @@ A client-side **Surviving Mars** landing location explorer featuring an interact
 
 ## Tech Stack
 
-- **Angular 22.3** (standalone components, signals, `OnPush`) & **Nx 24.1**
+- **Angular 22.3** (standalone components, signals, `OnPush`, zoneless) & **Nx 24.1**
 - **Angular Material 22.3** (M3) & **Tailwind CSS 3**
 - **AG Grid 37** (`ag-grid-angular` + `ag-grid-community`)
 - **Three.js 0.187** & **angular-three 5.1.1** (stable)
