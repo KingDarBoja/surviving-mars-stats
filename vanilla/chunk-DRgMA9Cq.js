@@ -1,0 +1,1 @@
+import{Gt as D,Rr as le,Rt as A,Ut as C,zn as RE,zt as AE}from"./main-WOUAQFRZ.js";var s=class n{static ɵfac=function(e){return new(e||n)};static ɵcmp=A({type:n,selectors:[[`sms-vanilla-faq`]],decls:2,vars:0,template:function(e,c){e&1&&(C(0,`sms-content-page-template`),le(1,`sms-faq-content`),D())},dependencies:[RE,AE],encapsulation:2})};export{s as VanillaFaqPageComponent};

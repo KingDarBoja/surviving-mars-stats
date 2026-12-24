@@ -1,0 +1,3325 @@
+{
+  "schema_version": "1.0.0",
+  "sponsors": [
+    {
+      "id": "random",
+      "display_name": "Random",
+      "effect": "Chooses a random Mission Sponsor.",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": -1,
+      "challenge_mod": null,
+      "funding_millions": null,
+      "cargo_kg": null,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": null,
+      "default_logo": null,
+      "faction": null,
+      "default_founding_faction": null,
+      "black_market_resource": null,
+      "black_market_price_millions": null,
+      "planetary_events_fee_millions": null,
+      "goals": [],
+      "effects": [],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Independent",
+      "display_name": "Independence",
+      "effect": null,
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": true,
+      "sort_key": null,
+      "challenge_mod": null,
+      "funding_millions": null,
+      "cargo_kg": null,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": null,
+      "default_logo": null,
+      "faction": null,
+      "default_founding_faction": null,
+      "black_market_resource": null,
+      "black_market_price_millions": null,
+      "planetary_events_fee_millions": null,
+      "goals": [
+        "IndependenceResearches",
+        "EnactLaws",
+        "ProduceAdvancedResources",
+        "ColonistsNeeds",
+        "BuildingsVolume"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "IMM",
+      "display_name": "International Mars Mission",
+      "effect": "•  Zeus Rocket - increased rocket payload (<cargo> kg)\n•  Advanced Stirling Generator - generates power and can protect from Cold Waves\n•  Colonists never get Earthsick\n•  Food supply from Passenger Rockets increased (x5)\n•  Rockets synthesize Fuel\n•  Start with a Self-Sufficient Dome prefab\n•  Bonus Tech: Stirling Generator - generates power",
+      "flavor_text": "Recommended for first-time players",
+      "difficulty": "Very Easy",
+      "recommendation": "(Recommended)",
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 1001,
+      "challenge_mod": null,
+      "funding_millions": 30000,
+      "cargo_kg": 70000,
+      "initial_rockets": 4,
+      "initial_applicants": 200,
+      "research_points": 300,
+      "default_logo": "IMM",
+      "faction": "IMM",
+      "default_founding_faction": "MarsDemocraticParty",
+      "black_market_resource": "Polymers",
+      "black_market_price_millions": 6,
+      "planetary_events_fee_millions": 500,
+      "goals": [
+        "Colonists",
+        "ChildBorn",
+        "OneOfEachFactory",
+        "GenerateDailyRP",
+        "MartianbornEducate"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 4000,
+          "Label": "Consts",
+          "Prop": "FoodPerRocketPassenger"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Prefab": "SelfSufficientDome"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "NASA",
+      "display_name": "USA",
+      "effect": "•  Zeus Rocket - increased rocket payload (<cargo> kg)\n•  Advanced Orbital Probe - scans five sectors\n•  Megamall - service building that satisfies most interests\n•  Periodic additional funding",
+      "flavor_text": null,
+      "difficulty": "Easy",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 2001,
+      "challenge_mod": 40,
+      "funding_millions": 8000,
+      "cargo_kg": 70000,
+      "initial_rockets": 3,
+      "initial_applicants": null,
+      "research_points": 300,
+      "default_logo": "USA",
+      "faction": "NASA",
+      "default_founding_faction": "MarsDemocraticParty",
+      "black_market_resource": "MachineParts",
+      "black_market_price_millions": 7,
+      "planetary_events_fee_millions": 500,
+      "goals": [
+        "AnalyzeAnomalies",
+        "CompleteTechs",
+        "GenerateDailyRP",
+        "CompleteBreakthroughs",
+        "DeepScanSectors"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 500,
+          "Label": "Consts",
+          "Prop": "SponsorFundingPerInterval"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 18,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "BlueSun",
+      "display_name": "Blue Sun Corporation",
+      "effect": "•  RC Harvester - transporter rover that can harvest concrete from regolith deposits\n•  Corporate Office - employs workers and generates funding\n•  Can spend funding to attract more Applicants\n•  Additional Rockets are significantly cheaper\n•  Probes can discover deep Rare Metal deposits\n•  Bonus Tech: Deep Metal Extraction (can extract deep metals and deep rare metals deposits)",
+      "flavor_text": null,
+      "difficulty": "Easy",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 3001,
+      "challenge_mod": 50,
+      "funding_millions": 10000,
+      "cargo_kg": 50000,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": null,
+      "default_logo": "BlueSun",
+      "faction": "BlueSun",
+      "default_founding_faction": "ProsperityForMars",
+      "black_market_resource": "PreciousMetals",
+      "black_market_price_millions": 10,
+      "planetary_events_fee_millions": 2000,
+      "goals": [
+        "SpendFunding",
+        "ExportProfit",
+        "MultipleBuildings",
+        "ColonistsWithTrait",
+        "GenerateFundingTimed"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "DeepMetalExtraction"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 8,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "CNSA",
+      "display_name": "China",
+      "effect": "•  RC Generator - RC Commander that can generate power as a solar panel\n•  Tai-chi Garden - small exercising garden, visitors may become Fit\n•  Passenger Rockets carry 10 additional Colonists\n•  Applicants are generated twice as fast",
+      "flavor_text": null,
+      "difficulty": "Easy",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 4001,
+      "challenge_mod": 60,
+      "funding_millions": 8000,
+      "cargo_kg": 50000,
+      "initial_rockets": 3,
+      "initial_applicants": 200,
+      "research_points": 200,
+      "default_logo": "China",
+      "faction": "China",
+      "default_founding_faction": "UnitedColonistFront",
+      "black_market_resource": "Food",
+      "black_market_price_millions": 3,
+      "planetary_events_fee_millions": 1500,
+      "goals": [
+        "ProduceResource",
+        "ColonistsEducate",
+        "Colonists",
+        "ColonistsNeeds",
+        "WorkingDomes"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": -50,
+          "Prop": "ApplicantGenerationInterval"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 10,
+          "Label": "Consts",
+          "Prop": "MaxColonistsPerRocket"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 14,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "ISRO",
+      "display_name": "India",
+      "effect": "•  RC Constructor - transporter rover that can construct buildings\n•  Metals Refinery - slowly converts Waste Rock into Metals\n•  All building costs reduced by 20%\n•  Bonus Tech: Low-G Engineering (unlocks Medium Dome)",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 5001,
+      "challenge_mod": 90,
+      "funding_millions": 7000,
+      "cargo_kg": 50000,
+      "initial_rockets": 3,
+      "initial_applicants": 150,
+      "research_points": null,
+      "default_logo": "India",
+      "faction": "India",
+      "default_founding_faction": "WorkersParty",
+      "black_market_resource": "Concrete",
+      "black_market_price_millions": 2,
+      "planetary_events_fee_millions": 400,
+      "goals": [
+        "ConstructDomeTimmed",
+        "ProduceResource",
+        "BuildingsVolume",
+        "DomeSpires",
+        "ConvertWasteRock"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "LowGEngineering"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": -20,
+          "Prop": "Construction_cost_modifier"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 10,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "ESA",
+      "display_name": "Europe",
+      "effect": "•  RC Seeker - RC Commander that works as a sensor tower when stationary\n•  Low-G Lab - a research building that is built outside domes and reduces the cost of Habitation and Industry techs\n•  Gain Funding every time a tech is researched. Gain double if it's a Breakthrough tech",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 6001,
+      "challenge_mod": 110,
+      "funding_millions": 6000,
+      "cargo_kg": 50000,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": 400,
+      "default_logo": "Europe",
+      "faction": "Europe",
+      "default_founding_faction": "EnlightenmentInitiative",
+      "black_market_resource": "Electronics",
+      "black_market_price_millions": 7,
+      "planetary_events_fee_millions": 1100,
+      "goals": [
+        "CompleteFieldTechs",
+        "ColonistsSpecialists",
+        "MultipleBuildings",
+        "MartianbornSpecialists",
+        "GenerateDailyRP"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 12,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceY",
+      "display_name": "SpaceY",
+      "effect": "•  Dragon Rocket - has smaller cargo capacity (<cargo>) but is faster and requires less fuel\n•  Solar Array - a large cluster of solar panels that have lower maintenance cost but are vulnerable to dust storms\n•  Drone Hubs start with additional Drones and can control up to 40 Drones\n•  50% cheaper advanced resources",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 7001,
+      "challenge_mod": 130,
+      "funding_millions": 6000,
+      "cargo_kg": 40000,
+      "initial_rockets": 5,
+      "initial_applicants": 75,
+      "research_points": 200,
+      "default_logo": "SpaceY",
+      "faction": "SpaceY",
+      "default_founding_faction": "ProsperityForMars",
+      "black_market_resource": "Fuel",
+      "black_market_price_millions": 2,
+      "planetary_events_fee_millions": 1500,
+      "goals": [
+        "GeneratePower",
+        "RefuelRocketInASol",
+        "CompleteFieldTechs",
+        "AnalyzePlanetaryAnomalies",
+        "MultipleBuildings"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Consts",
+          "Prop": "CommandCenterMaxDrones"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 4,
+          "Label": "DroneHub",
+          "Prop": "starting_drones"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Brazil",
+      "display_name": "Brazil",
+      "effect": "•  Large Supply Pod - special supply pod that can carry more cargo\n•  Rare Metals Refinery - turns waste rock into rare metals\n•  Colonists grant funding when they arrive on Mars\n•  Passages cost no resources and are constructed instantly\n•  5 free Large Supply Pods",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 7500,
+      "challenge_mod": 100,
+      "funding_millions": 9000,
+      "cargo_kg": 50000,
+      "initial_rockets": 1,
+      "initial_applicants": null,
+      "research_points": null,
+      "default_logo": "Brazil",
+      "faction": "Brazil",
+      "default_founding_faction": "ProsperityForMars",
+      "black_market_resource": "Metals",
+      "black_market_price_millions": 3,
+      "planetary_events_fee_millions": 500,
+      "goals": [
+        "LandColonistsBySol",
+        "ExportRareMetalsTimed",
+        "DomeSpires",
+        "HaveConnectedDomes",
+        "DomeResidents"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 9,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "TerraInitiative",
+      "display_name": "Terraforming Initiative",
+      "effect": "•  50% boost on all Terraforming techs\n•  Forestation Plants do not require Power\n•  Bonus Tech: Dozer Rover (unlocks landscaping; RC Dozers can be imported from start)\n•  Bonus Tech: Martian Vegetation (unlocks Forestation Plant)\n•  Bonus Tech: Interplanetary Projects (unlocks terraforming special projects)",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 7550,
+      "challenge_mod": 100,
+      "funding_millions": 8000,
+      "cargo_kg": 50000,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": null,
+      "default_logo": "TerraInitiative",
+      "faction": "TerraformingInitiative",
+      "default_founding_faction": "GreenMarsCoalition",
+      "black_market_resource": "Seeds",
+      "black_market_price_millions": 2,
+      "planetary_events_fee_millions": 900,
+      "goals": [
+        "CompleteFieldTechs",
+        "ReachTerraformingParam",
+        "ReachOverallTerraforming",
+        "ReachTerraformingParam",
+        "SingleBuilding"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "MartianVegetation"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "InterplanetaryProjects"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "TerraformingRover"
+        },
+        {
+          "class": "Effect_UnlockResupplyItem",
+          "Item": "RCTerraformer"
+        },
+        {
+          "class": "Effect_TechBoost",
+          "Field": "Terraforming",
+          "Percent": 50
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 1,
+          "Label": "ForestationPlant",
+          "Prop": "disable_electricity_consumption"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 11,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "NewArk",
+      "display_name": "Church of the New Ark",
+      "effect": "•  Ark Pod - a supply pod that can carry passengers\n•  Temple Spire - a service spire that restores Sanity to visitors\n•  All Colonists have the Religious trait\n•  Birthrate is doubled\n•  Hydroponic Farms performance reduced by 30 (drawback)",
+      "flavor_text": null,
+      "difficulty": "Hard",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 8001,
+      "challenge_mod": 170,
+      "funding_millions": null,
+      "cargo_kg": 50000,
+      "initial_rockets": 1,
+      "initial_applicants": 120,
+      "research_points": 0,
+      "default_logo": "NewArk",
+      "faction": "ChurchOfTheNewArk",
+      "default_founding_faction": "ChurchOfTheNewArk",
+      "black_market_resource": "Polymers",
+      "black_market_price_millions": 5,
+      "planetary_events_fee_millions": 1000,
+      "goals": [
+        "ProduceResource",
+        "FoundersComfort",
+        "MartianbornTimed",
+        "ProduceResource",
+        "ColonistsNeeds"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": -50,
+          "Prop": "BirthThreshold"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": -30,
+          "Label": "HydroponicFarm",
+          "Prop": "performance",
+          "Reason": "Mission sponsor<FormatSignInt(amount)>"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 6,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Roscosmos",
+      "display_name": "Russia",
+      "effect": "•  RC Driller - a special rover that can extract resources from underground deposits but wastes some of the deposit\n•  Concrete Plant - an automated extractor that produces concrete without the need of a deposit but consumes fuel\n•  Bonus Tech: Fueled Extractors (extractor upgrade that boosts production but consumes Fuel)\n•  Fueled Extractors upgrade is free\n•  Fuel Refinery prefab costs <percent(50)> less\n•  Rockets have extended travel time (drawback)",
+      "flavor_text": null,
+      "difficulty": "Hard",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 9001,
+      "challenge_mod": 180,
+      "funding_millions": 5000,
+      "cargo_kg": 50000,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": 200,
+      "default_logo": "Russia",
+      "faction": "Russia",
+      "default_founding_faction": "UnitedColonistFront",
+      "black_market_resource": "MachineParts",
+      "black_market_price_millions": 5,
+      "planetary_events_fee_millions": 500,
+      "goals": [
+        "Deposits",
+        "ProduceResourceInASol",
+        "ProduceUndergroundResource",
+        "ExtractorPerformance",
+        "DeepScanSectors"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": 100,
+          "Prop": "TravelTimeEarthMars"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "FueledExtractors"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 7,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "paradox",
+      "display_name": "Paradox Interactive",
+      "effect": "•  Jumper Shuttle - faster shuttles that use parabolic trajectories\n•  Game Developer - produces games which grant funding depending on their success\n•  Discover more Breakthrough Anomalies\n•  Researching a Breakthrough Tech grants Applicants\n•  Rockets require more fuel to launch (drawback)",
+      "flavor_text": null,
+      "difficulty": "Hard",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 10001,
+      "challenge_mod": 200,
+      "funding_millions": null,
+      "cargo_kg": 50000,
+      "initial_rockets": 1,
+      "initial_applicants": 75,
+      "research_points": null,
+      "default_logo": "Paradox",
+      "faction": "Paradox",
+      "default_founding_faction": "MarsDemocraticParty",
+      "black_market_resource": "Electronics",
+      "black_market_price_millions": 7,
+      "planetary_events_fee_millions": 900,
+      "goals": [
+        "CompleteBreakthroughs",
+        "LandColonistsBySol",
+        "AnalyzeAnomalies",
+        "SingleBuilding",
+        "CompleteBreakthroughs"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 30,
+          "Label": "AllRockets",
+          "Prop": "FuelResourceAmount"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 12,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Japan",
+      "display_name": "Japan",
+      "effect": "•  Wasp Drone - faster, flying drone\n•  Automatic Metals Extractor - a Metal Extractor that doesn't require workforce\n•  Rovers - cost and weight lowered by 50%\n•  Exploring a sector grants research points\n•  All specialists perform better (+10 performance)\n•  Applicant generation reduced (drawback)",
+      "flavor_text": null,
+      "difficulty": "Hard",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 11000,
+      "challenge_mod": 170,
+      "funding_millions": 6000,
+      "cargo_kg": 50000,
+      "initial_rockets": 1,
+      "initial_applicants": 50,
+      "research_points": null,
+      "default_logo": "Japan",
+      "faction": "Japan",
+      "default_founding_faction": "EnlightenmentInitiative",
+      "black_market_resource": "Electronics",
+      "black_market_price_millions": 8,
+      "planetary_events_fee_millions": 1100,
+      "goals": [
+        "MultipleBuildings",
+        "OneOfEachFactory",
+        "MartianbornEducate",
+        "DeepScanSectors",
+        "ProduceAdvancedResources"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": 100,
+          "Prop": "ApplicantGenerationInterval"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 16,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "AssemblyOfPlanets",
+      "display_name": "Interplanetary Codex",
+      "effect": "•  Law Office - a building that automatically prepares laws and generates Funding for each enacted law\n•  Prefabs for the Martian Assembly and the Earth Embassy\n•  Periodic additional funding based on the number of Happy factions\n•  Will remain as a Martian faction once the Martian Assembly is built",
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 12001,
+      "challenge_mod": 110,
+      "funding_millions": null,
+      "cargo_kg": 50000,
+      "initial_rockets": null,
+      "initial_applicants": 200,
+      "research_points": 150,
+      "default_logo": "AssemblyOfPlanets",
+      "faction": "AssemblyOfPlanets",
+      "default_founding_faction": "AssemblyOfPlanets",
+      "black_market_resource": "Concrete",
+      "black_market_price_millions": 3,
+      "planetary_events_fee_millions": null,
+      "goals": [
+        "EnactLaws",
+        "BuildMinistries",
+        "Colonists",
+        "ProclaimIndependence",
+        "HappyFactions"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantPrefab",
+          "Prefab": "EarthEmbassy"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Prefab": "MartianAssembly"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 10,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "thomas"
+    },
+    {
+      "id": "PostWorkCollective",
+      "display_name": "Post-work Collective",
+      "effect": "•  Workshops are unlocked from the start and generate Funding\n•  Staffed Workshops produce Great Works: events with a choice of Funding, Morale and other rewards\n•  Colonists cannot work in Extractors, Farms, Factories or Service buildings - Robots can\n•  Small Robotics Hub prefabs can be bought from Earth",
+      "flavor_text": null,
+      "difficulty": "Hard",
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 12101,
+      "challenge_mod": 170,
+      "funding_millions": 7000,
+      "cargo_kg": 50000,
+      "initial_rockets": 1,
+      "initial_applicants": 250,
+      "research_points": 150,
+      "default_logo": "PostWorkCollective",
+      "faction": "PostWorkCollective",
+      "default_founding_faction": "EnlightenmentInitiative",
+      "black_market_resource": "Polymers",
+      "black_market_price_millions": 6,
+      "planetary_events_fee_millions": null,
+      "goals": [
+        "WorkshopWorkers",
+        "RobotsWorking",
+        "ComputeCapacity",
+        "WorkshopWorkers",
+        "ColonistsNeeds"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "Robots"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "RobotFarmingProtocols"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "RobotIndustrialProtocols"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "RobotServiceProtocols"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "CreativeDisposition"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "CreativeRealities"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "CreativeBiorobotics"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "LiveFromMars"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "alan"
+    },
+    {
+      "id": "None",
+      "display_name": null,
+      "effect": null,
+      "flavor_text": null,
+      "difficulty": null,
+      "recommendation": null,
+      "group": "Default",
+      "hidden": false,
+      "sort_key": 90001,
+      "challenge_mod": null,
+      "funding_millions": null,
+      "cargo_kg": null,
+      "initial_rockets": null,
+      "initial_applicants": null,
+      "research_points": null,
+      "default_logo": null,
+      "faction": null,
+      "default_founding_faction": null,
+      "black_market_resource": null,
+      "black_market_price_millions": null,
+      "planetary_events_fee_millions": null,
+      "goals": [],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Consts",
+          "Prop": "FixedCompute",
+          "Reason": "Mission Sponsor"
+        }
+      ],
+      "source_dlc": "base"
+    }
+  ],
+  "sponsor_goals": [
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = g_ScannedAnomaly\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Analyze <param1> map Anomalies",
+      "group": "Default",
+      "id": "AnalyzeAnomalies",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AnomalyAnalyzed",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = g_ScannedPlanetaryAnomaly\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Analyze <param1> Planetary Anomalies",
+      "group": "Default",
+      "id": "AnalyzePlanetaryAnomalies",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "PlanetaryAnomalyAnalyzed",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal seen = {}\n\t\t\tfor _, bld in ipairs(UIColony.labels.MinistryBase) do\n\t\t\t\tif not bld.destroyed then seen[bld.class] = true end\n\t\t\tend\n\t\t\tstate.progress = table.count(seen)\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = #ClassDescendantsList(\"MinistryBase\")\n\tend"
+      },
+      "description": "Build all Ministries",
+      "group": "Default",
+      "id": "BuildMinistries",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AddToCityLabels",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "thomas",
+      "source_dlc": "thomas"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = UIColony:CountBuildings()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have a total of <param1> buildings",
+      "group": "Default",
+      "id": "BuildingsVolume",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AddToCityLabels",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\t\tstate.progress = 0\n\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\tif next(dome.labels.Martianborn) then\n\t\t\t\tstate.progress = 1\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\tend"
+      },
+      "description": "Have a Martianborn Colonist",
+      "group": "Default",
+      "id": "ChildBorn",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ColonistBorn",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, colonist, born)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state, born)\n\t\t\t\t\tif born == \"born\" then\n\t\t\t\t\t\tstate.progress = 1\n\t\t\t\t\tend\n\t\t\t\tend, born)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = #UIColony:GetCityLabels(\"Colonist\")\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> Colonists on Mars",
+      "id": "Colonists",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tfor _, colonist in ipairs(dome.labels.Colonist) do\n\t\t\t\t\tif colonist.specialist ~= \"none\" then count = count + 1 end\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> specialists",
+      "group": "Default",
+      "id": "ColonistsEducate",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal lower_bound = state.lower_bound\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tfor _, colonist in ipairs(dome.labels.Colonist) do\n\t\t\t\t\tif colonist.stat_health >= lower_bound\n\t\t\t\t\t\tand colonist.stat_sanity >= lower_bound\n\t\t\t\t\t\tand colonist.stat_morale >= lower_bound\n\t\t\t\t\t\tand colonist.stat_comfort >= lower_bound\n\t\t\t\t\tthen\n\t\t\t\t\t\tcount = count + 1\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.lower_bound = tonumber(param2) * const.Scale.Stat\n\tend"
+      },
+      "description": "Have <param1> Colonists with all needs above <param2>",
+      "group": "Default",
+      "id": "ColonistsNeeds",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal specialist = state.specialist\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tcount = count + table.icount(dome.labels.Colonist, \"specialist\", specialist)\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.specialist = param2\n\tend"
+      },
+      "description": "Have <param1> <param2>",
+      "group": "Default",
+      "id": "ColonistsSpecialists",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal trait = state.trait\n\t\t\tlocal count = 0\n\t\t\tfor _, colonist in ipairs(UIColony:GetCityLabels(\"Colonist\")) do\n\t\t\t\tif colonist.traits[trait] then count = count + 1 end\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.trait = param2\n\tend"
+      },
+      "description": "Have <param1> Colonists with the <param2> Trait",
+      "group": "Default",
+      "id": "ColonistsWithTrait",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = g_BreakthroughsResearched\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Research <param1> Breakthrough technologies",
+      "group": "Default",
+      "id": "CompleteBreakthroughs",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TechResearched",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal progress = 0\n\t\t\tForEachTechInField(state.field, function(tech)\n\t\t\t\tif IsTechResearched(tech.id) then\n\t\t\t\t\tprogress = progress + 1\n\t\t\t\tend\n\t\t\tend)\n\t\t\tstate.progress = progress\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.field = param2\n\tend"
+      },
+      "description": "Research <param1> <param2> technologies",
+      "group": "Default",
+      "id": "CompleteFieldTechs",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TechResearched",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "Comment": "CHECK BALANCE",
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = UIColony:ResearchedTechCount()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Research <param1> technologies",
+      "group": "Default",
+      "id": "CompleteTechs",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TechResearched",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = Compute + ComputeUsed\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) * const.ResourceScale\n\tend"
+      },
+      "description": "Have <param1> Compute",
+      "group": "Default",
+      "id": "ComputeCapacity",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "save_in": "alan",
+      "source_dlc": "alan"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = (#UIColony:GetCityLabels(\"Dome\") > 0) and 1 or 0\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.deadline_sol = tonumber(param1)\n\t\tstate.target = 1\n\tend"
+      },
+      "description": "Construct a Dome by the end of Sol <param1>",
+      "group": "Default",
+      "id": "ConstructDomeTimmed",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AddToCityLabels",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = WasteRockConverted\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) * const.ResourceScale\n\tend"
+      },
+      "description": "Convert <param1> Waste Rock to useful materials",
+      "group": "Default",
+      "id": "ConvertWasteRock",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = DeepSectorsScanned\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Deep scan <param1> Sectors",
+      "group": "Default",
+      "id": "DeepScanSectors",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "SectorScanned",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = DepletedDeposits\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.deadline_sol = tonumber(param2)\n\tend"
+      },
+      "description": "Deplete <param1> underground Deposits by Sol <param2>",
+      "group": "Default",
+      "id": "DepleteUndergroundDepositsTimed",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "DepositDepleted",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, deposit)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.progress = MainMap:MapCount(\"map\", \"SubsurfaceDeposit\", function(o) return o.revealed and o.resource ~= \"Anomaly\" end)\n\tend"
+      },
+      "description": "Discover <param1> underground Deposits",
+      "group": "Default",
+      "id": "Deposits",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "SubsurfaceDepositRevealed",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, deposit)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state, deposit)\n\t\t\t\t\tif deposit and deposit.resource ~= \"Anomaly\" then\n\t\t\t\t\t\tstate.progress = state.progress + 1\n\t\t\t\t\tend\n\t\t\t\tend, deposit)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal max = state.progress or 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tlocal n = #dome.labels.Colonist\n\t\t\t\tif n > max then max = n end\n\t\t\tend\n\t\t\tstate.progress = max\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have a Dome with more than <param1> Colonists",
+      "group": "Default",
+      "id": "DomeResidents",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tif not dome.destroyed and next(dome.labels.Spire) then\n\t\t\t\t\tcount = count + 1\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> Domes with Spires",
+      "group": "Default",
+      "id": "DomeSpires",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "BuildingInit",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, bld)\n\t\t\t\tlocal template = bld and BuildingTemplates[bld.class]\n\t\t\t\tif not template or template.dome_spot ~= \"Spire\" then return end\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal amount = #ActiveLaws\n\t\t\tif ActiveLaws.Independence then amount = amount - 1 end\n\t\t\tstate.progress = amount\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> laws enacted",
+      "group": "Default",
+      "id": "EnactLaws",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "LawActivated",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal export_funding = (UIColony.funds.funding_gain_total or empty_table)[\"Export\"] or 0\n\t\t\tstate.progress = export_funding / 1000000\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) / 1000000\n\tend"
+      },
+      "description": "Generate <funding(param1)> from exports",
+      "group": "Default",
+      "id": "ExportProfit",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "FundingChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal total = 0\n\t\t\tfor _, city in ipairs(Cities) do\n\t\t\t\tlocal t = city.total_export\n\t\t\t\ttotal = total + (t and t[\"PreciousMetals\"] or 0)\n\t\t\tend\n\t\t\tstate.progress = total / const.ResourceScale\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.deadline_sol = tonumber(param2)\n\tend"
+      },
+      "description": "Export <param1> Rare Metals by the end of Sol <param2>",
+      "group": "Default",
+      "id": "ExportRareMetalsTimed",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "MarkResourceExport",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal performance = state.performance\n\t\t\tlocal labels = {\"MetalsExtractor\", \"PreciousMetalsExtractor\"}\n\t\t\tlocal count = 0\n\t\t\tfor _, label in ipairs(labels) do\n\t\t\t\tfor _, extractor in ipairs(UIColony:GetCityLabels(label)) do\n\t\t\t\t\tif extractor.performance and extractor.performance >= performance then\n\t\t\t\t\t\tcount = count + 1\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.performance = tonumber(param2)\n\tend"
+      },
+      "description": "Have <param1> manned Extractors working at <percent(param2)> Performance",
+      "group": "Default",
+      "id": "ExtractorPerformance",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tif g_LastFounderDies then\n\t\t\t\tstate.failed = true\n\t\t\t\treturn\n\t\t\tend\n\t\t\tlocal threshold = state.comfort_threshold\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony.labels.Dome) do\n\t\t\t\tfor _, colonist in ipairs(dome.labels.Founder) do\n\t\t\t\t\tif colonist.stat_comfort >= threshold then\n\t\t\t\t\t\tcount = count + 1\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.comfort_threshold = tonumber(param2) * const.Scale.Stat\n\tend"
+      },
+      "description": "Have <param1> Founders at <param2> Comfort",
+      "group": "Default",
+      "id": "FoundersComfort",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = UIColony:GetEstimatedRP()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Generate <research(param1)> per Sol",
+      "group": "Default",
+      "id": "GenerateDailyRP",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) / 1000000\n\t\tstate.initial_funding = UIColony.funds:GetTotalFundingGain()\n\t\tstate.progress = 0\n\tend"
+      },
+      "description": "Generate <funding(param1)>",
+      "group": "Default",
+      "id": "GenerateFunding",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "FundingChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tif GameTime() <= 1 then\n\t\t\t\t\t\tstate.initial_funding = UIColony.funds:GetTotalFundingGain()\n\t\t\t\t\t\treturn\n\t\t\t\t\tend\n\t\t\t\t\tlocal amount = UIColony.funds:GetTotalFundingGain() - state.initial_funding\n\t\t\t\t\tif amount > 0 then\n\t\t\t\t\t\tstate.progress = amount / 1000000\n\t\t\t\t\tend\n\t\t\t\tend)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) / 1000000\n\t\tstate.window_sols = tonumber(param2)\n\t\tstate.idx = 1\n\t\tstate.past_days_funding = {}\n\t\tfor i = 0, state.window_sols - 1 do\n\t\t\tstate.past_days_funding[i] = 0\n\t\tend\n\t\tstate.funding_until_today = 0\n\t\tstate.last_funding_gain = UIColony.funds:GetTotalFundingGain()\n\t\tstate.progress = 0\n\tend"
+      },
+      "description": "Generate <funding(param1)> within <param2> Sols",
+      "group": "Default",
+      "id": "GenerateFundingTimed",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "FundingChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tif GameTime() <= 1 then\n\t\t\t\t\t\tstate.last_funding_gain = UIColony.funds:GetTotalFundingGain()\n\t\t\t\t\t\treturn\n\t\t\t\t\tend\n\t\t\t\t\tlocal current = UIColony.funds:GetTotalFundingGain()\n\t\t\t\t\tlocal amount_gained = current - state.last_funding_gain\n\t\t\t\t\tstate.last_funding_gain = current\n\t\t\t\t\tif amount_gained > 0 then\n\t\t\t\t\t\tstate.past_days_funding[state.idx] = state.past_days_funding[state.idx] + amount_gained\n\t\t\t\t\t\tstate.progress = (state.funding_until_today + state.past_days_funding[state.idx]) / 1000000\n\t\t\t\t\tend\n\t\t\t\tend)\n\t\t\tend"
+          }
+        },
+        {
+          "class": "MsgReaction",
+          "Event": "NewDay",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tstate.funding_until_today = state.funding_until_today + state.past_days_funding[state.idx]\n\t\t\t\t\tstate.idx = (state.idx + 1) % state.window_sols\n\t\t\t\t\tstate.funding_until_today = state.funding_until_today - state.past_days_funding[state.idx]\n\t\t\t\t\tstate.past_days_funding[state.idx] = 0\n\t\t\t\t\tstate.progress = state.funding_until_today / 1000000\n\t\t\t\tend)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal progress = 0\n\t\t\tlocal grids = MainCity.electricity or empty_table\n\t\t\tfor i = 1, #grids do\n\t\t\t\tprogress = progress + grids[i].production\n\t\t\tend\n\t\t\tstate.progress = progress\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Generate <power(param1)>",
+      "group": "Default",
+      "id": "GeneratePower",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tif not HasMartianAssembly() then state.progress = 0 return end\n\t\t\tlocal active = g_FactionsHolder and g_FactionsHolder.active_factions\n\t\t\tif not next(active) then state.progress = 0 return end\n\t\t\tfor faction_id in pairs(active) do\n\t\t\t\tif g_FactionsHolder:GetFactionApprovalLevel(faction_id) ~= \"happy\" then\n\t\t\t\t\tstate.progress = 0\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = 1\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\tend"
+      },
+      "description": "Make all factions happy after building a Martian Assembly",
+      "group": "Default",
+      "id": "HappyFactions",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "thomas",
+      "source_dlc": "thomas"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tlocal progress = 0\n\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\tlocal connections = GetNumDomesConnectedToDome(dome)\n\t\t\tif connections > progress then progress = connections end\n\t\tend\n\t\tstate.progress = progress\n\tend"
+      },
+      "description": "Have a Dome connected to <param1> other Domes",
+      "group": "Default",
+      "id": "HaveConnectedDomes",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "DomesConnected",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, d1, d2)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state, d1, d2)\n\t\t\t\t\tlocal d1_connected = GetNumDomesConnectedToDome(d1)\n\t\t\t\t\tlocal d2_connected = GetNumDomesConnectedToDome(d2)\n\t\t\t\t\tlocal max_connected = Max(d1_connected, d2_connected)\n\t\t\t\t\tif max_connected > state.progress then\n\t\t\t\t\t\tstate.progress = max_connected\n\t\t\t\t\tend\n\t\t\t\tend, d1, d2)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "Comment": "CHECK BALANCE",
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = CountResearchedIndependenceTechs()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = #GetIndependenceTechs()\n\tend"
+      },
+      "description": "Research all of the post-independence research technologies",
+      "group": "Default",
+      "id": "IndependenceResearches",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "TechResearched",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\t\tstate.deadline_sol = tonumber(param1)\n\t\tstate.progress = 0\n\tend"
+      },
+      "description": "Land a Colonist on Mars by Sol <param1>",
+      "group": "Default",
+      "id": "LandColonistsBySol",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ColonistsLanded",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tstate.progress = 1\n\t\t\t\tend)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal progress = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tprogress = progress + #dome.labels.Martianborn\n\t\t\tend\n\t\t\tstate.progress = progress\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> Martianborn Colonists",
+      "group": "Default",
+      "id": "Martianborn",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ColonistBorn",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tfor _, martianborn in ipairs(dome.labels.Martianborn) do\n\t\t\t\t\tif martianborn.specialist ~= \"none\" then count = count + 1 end\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> Martianborn specialists",
+      "group": "Default",
+      "id": "MartianbornEducate",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal specialist = state.specialist\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tcount = count + table.icount(dome.labels.Martianborn, \"specialist\", specialist)\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.specialist = param2\n\tend"
+      },
+      "description": "Have <param1> Martianborn <param2>",
+      "group": "Default",
+      "id": "MartianbornSpecialists",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tcount = count + #dome.labels.Martianborn\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.deadline_sol = tonumber(param2)\n\tend"
+      },
+      "description": "Have <param1> Martianborn Colonists by the end of Sol <param2>",
+      "group": "Default",
+      "id": "MartianbornTimed",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "ColonistBorn",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal progress = 0\n\t\t\tfor _, building in ipairs(UIColony:GetCityLabels(state.label)) do\n\t\t\t\tif not building.destroyed then progress = progress + 1 end\n\t\t\tend\n\t\t\tstate.progress = progress\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.label = param2\n\tend"
+      },
+      "description": "Have <param1> <param2>",
+      "group": "Default",
+      "id": "MultipleBuildings",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AddToCityLabels",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal types = {\"MachinePartsFactory\", \"ElectronicsFactory\", \"PolymerPlant\"}\n\t\t\tlocal count = 0\n\t\t\tfor i = 1, #types do\n\t\t\t\tfor _, b in ipairs(UIColony:GetCityLabels(types[i])) do\n\t\t\t\t\tif not b.destroyed then count = count + 1; break end\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 3\n\tend"
+      },
+      "description": "Build a Machine Parts Factory, a Polymer Factory and an Electronics Factory",
+      "group": "Default",
+      "id": "OneOfEachFactory",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AddToCityLabels",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = ActiveLaws.Independence and 1 or 0\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\tend"
+      },
+      "description": "Proclaim Independence",
+      "group": "Default",
+      "id": "ProclaimIndependence",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "LawActivated",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "thomas",
+      "source_dlc": "thomas"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = (g_ResourceProducedTotal.Polymers or 0)\n\t\t\t\t+ (g_ResourceProducedTotal.MachineParts or 0)\n\t\t\t\t+ (g_ResourceProducedTotal.Electronics or 0)\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) * const.ResourceScale\n\tend"
+      },
+      "description": "Produce <param1> advanced resources",
+      "group": "Default",
+      "id": "ProduceAdvancedResources",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal new_resources = 0\n\t\t\tfor _, id in ipairs(LeafResourceIds[state.resource]) do\n\t\t\t\tfor _, city in ipairs(Cities) do\n\t\t\t\t\tnew_resources = new_resources + (city.gathered_resources_total[id] or 0)\n\t\t\t\tend\n\t\t\t\tnew_resources = new_resources + (g_ResourceProducedTotal[id] or 0)\n\t\t\tend\n\t\t\tstate.progress = new_resources\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) * const.ResourceScale\n\t\tstate.resource = param2\n\tend"
+      },
+      "description": "Produce <param1> <param2>",
+      "group": "Default",
+      "id": "ProduceResource",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) * const.ResourceScale\n\t\tstate.resource = param2\n\t\tstate.progress = 0\n\t\tstate.day_offset = g_ResourceProducedTotal[state.resource] or 0\n\tend"
+      },
+      "description": "Produce <param1> <param2> in a single Sol",
+      "group": "Default",
+      "id": "ProduceResourceInASol",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewDay",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tstate.progress = 0\n\t\t\t\t\tstate.day_offset = g_ResourceProducedTotal[state.resource] or 0\n\t\t\t\tend)\n\t\t\tend"
+          }
+        },
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tlocal resource = state.resource\n\t\t\t\t\tlocal new_resources = 0\n\t\t\t\t\tfor _, city in ipairs(Cities) do\n\t\t\t\t\t\tnew_resources = new_resources + (city.gathered_resources_today[resource] or 0)\n\t\t\t\t\tend\n\t\t\t\t\tstate.progress = (g_ResourceProducedTotal[resource] or 0) - state.day_offset + new_resources\n\t\t\t\tend)\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) * const.ResourceScale\n\t\tstate.resource = param2\n\t\tstate.progress = 0\n\tend"
+      },
+      "description": "Extract <param1> <param2> from an underground deposit",
+      "group": "Default",
+      "id": "ProduceUndergroundResource",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "DeepDepositExtraction",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, amount, resource)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state, amount, resource)\n\t\t\t\t\tif amount and amount > 0 and resource == state.resource then\n\t\t\t\t\t\tstate.progress = state.progress + amount\n\t\t\t\t\tend\n\t\t\t\tend, amount, resource)\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = GetOverallTerraforming()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "<resource(param1,'OverallTP')> overall terraforming progress",
+      "group": "Default",
+      "id": "ReachOverallTerraforming",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = GetTerraformParam(state.tf_param)\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\t\tstate.tf_param = param2\n\tend"
+      },
+      "description": "<resource(param1,param3)> terraforming progress",
+      "group": "Default",
+      "id": "ReachTerraformingParam",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "progress_is_resource": true,
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\t\tstate.progress = 0\n\tend"
+      },
+      "description": "Refuel a rocket the same Sol it lands",
+      "group": "Default",
+      "id": "RefuelRocketInASol",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "RocketRefueledInADay",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\t\t\tstate.progress = 1\n\t\t\t\tend)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = CountWorkingRobots()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> Robots working",
+      "group": "Default",
+      "id": "RobotsWorking",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "alan",
+      "source_dlc": "alan"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = (#UIColony:GetCityLabels(state.label) > 0) and 1 or 0\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\t\tstate.label = param1\n\tend"
+      },
+      "description": "Construct a <param1>",
+      "group": "Default",
+      "id": "SingleBuilding",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "AddToCityLabels",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tfor _, colonist in ipairs(UIColony:GetCityLabels(\"Colonist\")) do\n\t\t\t\tif colonist.traits[state.trait_a] and colonist.traits[state.trait_b] and colonist.specialist == state.specialist then\n\t\t\t\t\tstate.progress = 1\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\tend\n\t\t\tstate.progress = 0\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = 1\n\t\tstate.trait_a = param1\n\t\tstate.trait_b = param2\n\t\tstate.specialist = param3\n\tend"
+      },
+      "description": "Have a <param1>, <param2> <param3>",
+      "group": "Default",
+      "id": "SpecialistWith2Traits",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1) / 1000000\n\t\tstate.progress = (UIColony.funds:GetTotalFundingGain() - UIColony.funds.funding) / 1000000\n\tend"
+      },
+      "description": "Spend <funding(param1)> Funding",
+      "group": "Default",
+      "id": "SpendFunding",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "FundingChanged",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self, colony, amount)\n\t\t\t\tForEachSponsorGoalById(self.id, function(state, amount)\n\t\t\t\t\tif amount and amount < 0 then\n\t\t\t\t\t\tstate.progress = state.progress - amount / 1000000\n\t\t\t\t\tend\n\t\t\t\tend, amount)\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tlocal count = 0\n\t\t\tfor _, dome in ipairs(UIColony:GetCityLabels(\"Dome\")) do\n\t\t\t\tif dome.working then count = count + 1 end\n\t\t\tend\n\t\t\tstate.progress = count\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> operational Domes",
+      "group": "Default",
+      "id": "WorkingDomes",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "EvalProgress": {
+        "$type": "lua_function",
+        "source": "function (self)\n\t\tForEachSponsorGoalById(self.id, function(state)\n\t\t\tstate.progress = CountWorkshopWorkers()\n\t\tend)\n\tend"
+      },
+      "InitState": {
+        "$type": "lua_function",
+        "source": "function (self, state, param1, param2, param3)\n\t\tstate.target = tonumber(param1)\n\tend"
+      },
+      "description": "Have <param1> Colonists working in Workshops",
+      "group": "Default",
+      "id": "WorkshopWorkers",
+      "msg_reactions": [
+        {
+          "class": "MsgReaction",
+          "Event": "NewHour",
+          "Handler": {
+            "$type": "lua_function",
+            "source": "function (self)\n\t\t\t\tself:EvalProgress()\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "alan",
+      "source_dlc": "alan"
+    }
+  ],
+  "logos": [
+    {
+      "id": "Android",
+      "display_name": "Biorobot",
+      "image": "UI/Icons/Logos/logo_12.tga",
+      "entity_name": "DecLogo_12",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "AssemblyOfPlanets",
+      "display_name": "Interplanetary Codex",
+      "image": "UI/Icons/Logos/logo_interplanetary_codex.tga",
+      "entity_name": "DecLogoThomas",
+      "group": "Default",
+      "source_dlc": "thomas"
+    },
+    {
+      "id": "BlueSun",
+      "display_name": "Blue Sun Corporation",
+      "image": "UI/Icons/Logos/logo_gagarin_08.tga",
+      "entity_name": "DecLogoGagarin_08",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "Brazil",
+      "display_name": "Brazil",
+      "image": "UI/Icons/Logos/logo_gagarin_11.tga",
+      "entity_name": "DecLogoGagarin_11",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "BrusselsSprout",
+      "display_name": "Brussels Sprouts",
+      "image": "UI/Icons/Logos/logo_11.tga",
+      "entity_name": "DecLogo_11",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "China",
+      "display_name": "China",
+      "image": "UI/Icons/Logos/logo_gagarin_02.tga",
+      "entity_name": "DecLogoGagarin_02",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "ColonizationEffort",
+      "display_name": "Colonization Effort",
+      "image": "UI/Icons/Logos/DecCCP1Logo_1.tga",
+      "entity_name": "DecCCP1Logo_01",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "Curiosity",
+      "display_name": "Curiosity",
+      "image": "UI/Icons/Logos/logo_06.tga",
+      "entity_name": "DecLogo_06",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "DontPanic",
+      "display_name": "Don't Panic",
+      "image": "UI/Icons/Logos/logo_13.tga",
+      "entity_name": "DecLogo_13",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Europe",
+      "display_name": "Europe",
+      "image": "UI/Icons/Logos/logo_gagarin_05.tga",
+      "entity_name": "DecLogoGagarin_05",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "FinalCountdown",
+      "display_name": "Final Countdown",
+      "image": "UI/Icons/Logos/logo_03.tga",
+      "entity_name": "DecLogo_03",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "IMM",
+      "display_name": "International Mars Mission",
+      "image": "UI/Icons/Logos/logo_gagarin_06.tga",
+      "entity_name": "DecLogoGagarin_06",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "India",
+      "display_name": "India",
+      "image": "UI/Icons/Logos/logo_gagarin_03.tga",
+      "entity_name": "DecLogoGagarin_03",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "Japan",
+      "display_name": "Japan",
+      "image": "UI/Icons/Logos/logo_gagarin_10.tga",
+      "entity_name": "DecLogoGagarin_10",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "MarsExpress",
+      "display_name": "Mars Express",
+      "image": "UI/Icons/Logos/logo_01.tga",
+      "entity_name": "DecLogo_01",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "MarsU",
+      "display_name": "Mars U.",
+      "image": "UI/Icons/Logos/logo_08.tga",
+      "entity_name": "DecLogo_08",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "MrHandy",
+      "display_name": "Mr. Handy",
+      "image": "UI/Icons/Logos/logo_05.tga",
+      "entity_name": "DecLogo_05",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "NewArk",
+      "display_name": "Church of the New Ark",
+      "image": "UI/Icons/Logos/logo_gagarin_09.tga",
+      "entity_name": "DecLogoGagarin_09",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "OneSmallStep",
+      "display_name": "One Small Step",
+      "image": "UI/Icons/Logos/logo_07.tga",
+      "entity_name": "DecLogo_07",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "Paradox",
+      "display_name": "Paradox",
+      "image": "UI/Icons/Logos/logo_10.tga",
+      "entity_name": "DecLogo_10",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "PostWorkCollective",
+      "display_name": "Post-work Collective",
+      "image": "UI/Icons/Logos/logo_post_work_collective.tga",
+      "entity_name": "DecLogoAlan",
+      "group": "Default",
+      "source_dlc": "alan"
+    },
+    {
+      "id": "RedTarget",
+      "display_name": "Red Target",
+      "image": "UI/Icons/Logos/DecCCP1Logo_2.tga",
+      "entity_name": "DecCCP1Logo_02",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "Russia",
+      "display_name": "Russia",
+      "image": "UI/Icons/Logos/logo_gagarin_04.tga",
+      "entity_name": "DecLogoGagarin_04",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "Serenity",
+      "display_name": "Serenity",
+      "image": "UI/Icons/Logos/logo_04.tga",
+      "entity_name": "DecLogo_04",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceCommunism",
+      "display_name": "Space Communism",
+      "image": "UI/Icons/Logos/logo_14.tga",
+      "entity_name": "DecLogo_14",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceY",
+      "display_name": "SpaceY",
+      "image": "UI/Icons/Logos/logo_gagarin_07.tga",
+      "entity_name": "DecLogoGagarin_07",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "SurvivingMars",
+      "display_name": "Family Values",
+      "image": "UI/Icons/Logos/logo_09.tga",
+      "entity_name": "DecLogo_09",
+      "group": null,
+      "source_dlc": "base"
+    },
+    {
+      "id": "TerraInitiative",
+      "display_name": "Terraforming Initiative",
+      "image": "UI/Icons/Logos/logo_armstrong_01.tga",
+      "entity_name": "DecLogoArm",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "USA",
+      "display_name": "USA",
+      "image": "UI/Icons/Logos/logo_gagarin_01.tga",
+      "entity_name": "DecLogoGagarin_01",
+      "group": "Default",
+      "source_dlc": "base"
+    },
+    {
+      "id": "Voyager",
+      "display_name": "Voyager",
+      "image": "UI/Icons/Logos/logo_02.tga",
+      "entity_name": "DecLogo_02",
+      "group": null,
+      "source_dlc": "base"
+    }
+  ],
+  "rival_colonies": [
+    {
+      "SortKey": 12000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "research",
+          "bias": 1100000
+        },
+        {
+          "class": "AIBias",
+          "tag": "colonists",
+          "bias": 1050000
+        },
+        {
+          "class": "AIBias",
+          "tag": "production",
+          "bias": 1025000
+        }
+      ],
+      "description": "Periodic Funding based on a stable and well-developed colony\nInitial Standing: Positive\nDevelopment speed: Normal\nBias: Research, Colonists",
+      "display_name": "Interplanetary Codex",
+      "group": "MissionSponsors",
+      "id": "AssemblyOfPlanets",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 7000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 150
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "construction",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": 10,
+          "max": 25
+        }
+      ],
+      "production_rules": [
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Codex Civic Funding",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tlocal colony_scale = 0\n\t\t\t\tif resources.colonists > 0 then\n\t\t\t\t\tcolony_scale = colony_scale + Min(300, resources.colonists / 2)\n\t\t\t\tend\n\t\t\t\tif resources.research_production > 0 then\n\t\t\t\t\tcolony_scale = colony_scale + Min(200, resources.research_production / 4)\n\t\t\t\tend\n\t\t\t\tif resources.buildings > 0 then\n\t\t\t\t\tcolony_scale = colony_scale + Min(100, resources.buildings * 2)\n\t\t\t\tend\n\t\t\t\tresources.funding = resources.funding + colony_scale\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "thomas",
+      "source_dlc": "thomas"
+    },
+    {
+      "SortKey": 3000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "production",
+          "bias": 1100000
+        }
+      ],
+      "description": "Always offers Funding for basic resources\nEmploys Colonists to produce Funding\nInitial Standing: Slightly Negative\nDevelopment speed: Normal\nBias: Production",
+      "display_name": "Blue Sun Corporation",
+      "group": "MissionSponsors",
+      "id": "BlueSun",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 10000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 100
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -30,
+          "max": -10
+        }
+      ],
+      "production_rules": [
+        {
+          "class": "AIProductionRule",
+          "from_resource": "funding_production",
+          "produce_resource": "funding"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 7500,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "mining",
+          "bias": 1100000
+        }
+      ],
+      "description": "Produces more Rare Metals\nInitial Standing: Neutral\nDevelopment speed: Normal\nBias: Mining",
+      "display_name": "Brazil",
+      "group": "MissionSponsors",
+      "id": "Brazil",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 9000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 100
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "Comment": "China",
+      "SortKey": 4000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "mining",
+          "bias": 1100000
+        }
+      ],
+      "description": "Always offers resources for Food\nPassenger Rockets carry more Colonists\nHas double birth rates\nInitial Standing: Neutral\nDevelopment speed: Expansive\nBias: Mining",
+      "display_name": "China",
+      "group": "MissionSponsors",
+      "id": "CNSA",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 8000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 2
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 200
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "construction",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "Comment": "Europe",
+      "SortKey": 6000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "research",
+          "bias": 1100000
+        }
+      ],
+      "description": "Always offers Research points for any tradable resource\nGains Funding whenever a tech is researched\nInitial Standing: Neutral\nDevelopment speed: Normal\nBias: Research",
+      "display_name": "Europe",
+      "group": "MissionSponsors",
+      "id": "ESA",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 6000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 400
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 1000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "colonists",
+          "bias": 1100000
+        }
+      ],
+      "description": "Gets twice more Food from Passenger Rockets\nLanded Rockets synthesise Fuel\nInitial Standing: Slightly Positive\nDevelopment speed: Relaxed\nBias: Colonists",
+      "display_name": "International Mars Mission",
+      "group": "MissionSponsors",
+      "id": "IMM",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 30000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 3
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 300
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 30
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "construction",
+          "amount": -1
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": 10,
+          "max": 30
+        }
+      ],
+      "production_rules": [
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Produce Fuel per landed rocket",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tif resources.rockets_landed > 0 then\n\t\t\t\t\tresources.fuel = resources.fuel + resources.rockets_landed * 2\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "Comment": "India",
+      "SortKey": 5000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "colonists",
+          "bias": 1100000
+        },
+        {
+          "class": "AIBias",
+          "tag": "mining",
+          "bias": 1100000
+        }
+      ],
+      "description": "Has increased birth rates\nProduces more Metals\nInitial Standing: Neutral\nDevelopment speed: Normal\nBias: Colonists, Mining",
+      "display_name": "India",
+      "group": "MissionSponsors",
+      "id": "ISRO",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 7000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 2
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 100
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 20
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 11000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "research",
+          "bias": 1100000
+        }
+      ],
+      "description": "Produces Metals without using Colonists\nGains research points when exploring sectors\nInitial Standing: Neutral\nDevelopment speed: Normal\nBias: Research",
+      "display_name": "Japan",
+      "group": "MissionSponsors",
+      "id": "Japan",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 6000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 100
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "Comment": "USA",
+      "SortKey": 2000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "colonists",
+          "bias": 1100000
+        }
+      ],
+      "description": "Receives periodic Funding\nInitial Standing: Neutral\nDevelopment speed: Expansive\nBias: Colonists",
+      "display_name": "USA",
+      "group": "MissionSponsors",
+      "id": "NASA",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 8000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 2
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 300
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "construction",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 8000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "colonists",
+          "bias": 1100000
+        }
+      ],
+      "description": "Has double birth rates\nInitial Standing: Slightly Negative\nDevelopment speed: Normal\nBias: Colonists",
+      "display_name": "Church of the New Ark",
+      "group": "MissionSponsors",
+      "id": "NewArk",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 4000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 0
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -30,
+          "max": -10
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 12100,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "production",
+          "bias": 1100000
+        }
+      ],
+      "description": "Builds Robotics Hubs instead of hiring workers\nProduces Funding by completing Great Works of Art\nAlways offers Funding for Electronics and Machine Parts\nInitial Standing: Slightly Positive\nDevelopment speed: Normal\nBias: Production",
+      "display_name": "Post-work Collective",
+      "group": "MissionSponsors",
+      "id": "PostWorkCollective",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 7000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 150
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "colonists_workforce",
+          "amount": 12
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": 5,
+          "max": 20
+        }
+      ],
+      "production_rules": [
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Workshop Funding",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tresources.funding = resources.funding + Min(150, resources.colonists / 10)\n\t\t\tend"
+          }
+        }
+      ],
+      "save_in": "alan",
+      "source_dlc": "alan"
+    },
+    {
+      "Comment": "Russia",
+      "SortKey": 9000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "mining",
+          "bias": 1100000
+        }
+      ],
+      "description": "Always offers basic resources for advanced resources\nProduces more Concrete\nInitial Standing: Neutral\nDevelopment speed: Expansive\nBias: Mining",
+      "display_name": "Russia",
+      "group": "MissionSponsors",
+      "id": "Roscosmos",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 5000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 200
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 30
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "construction",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 7000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "production",
+          "bias": 1100000
+        }
+      ],
+      "description": "Buys advanced resources at 50% cost\nInitial Standing: Neutral\nDevelopment speed: Normal\nBias: Production",
+      "display_name": "SpaceY",
+      "group": "MissionSponsors",
+      "id": "SpaceY",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 6000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 4
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 200
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 15
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "group": "Default",
+      "id": "default",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "construction",
+          "amount": 2
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "deposits_underground",
+          "amount": 1
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets_landed",
+          "amount": 1
+        }
+      ],
+      "production_rules": [
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Resource Production and Consumption (Rubberbanded)",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tlocal res_references = {\n\t\t\t\t--resources, min threshold, player stockpile, maintenance-to-buildings ratio\n\t\t\t\t\t{\"concrete\", 50000, \"Concrete\", 250},\n\t\t\t\t\t{\"metals\", 50000, \"Metals\", 50},\n\t\t\t\t\t{\"food\", 50000, \"Food\", 0},\n\t\t\t\t\t{\"raremetals\", 10000, \"PreciousMetals\", 0},\n\t\t\t\t\t{\"polymers\", 10000, \"Polymers\", 10},\n\t\t\t\t\t{\"machineparts\", 10000, \"MachineParts\", 20},\n\t\t\t\t\t{\"fuel\", 30000, \"Fuel\", 0},\n\t\t\t\t\t{\"electronics\", 10000, \"Electronics\", 5},\t\n\t\t\t\t}\n\t\t\t\tlocal rival_stock, player_stock, change, diff\n\t\t\t\t\n\t\t\t\tfor _, res in pairs(res_references) do\n\t\t\t\t\trival_stock = Max(1000, resources[res[1]] * const.ResourceScale) \n\t\t\t\t\tplayer_stock = Max(1000, GetCityResourceOverview(MainCity):GetAvailable(res[3])) + 1000\n\t\t\t\t\tchange = resources[res[1]..\"_production\"]\n\t\t\t\t\tdiff = rival_stock - player_stock\n\t\t\t\t\tdiff = diff / player_stock\n\t\t\t\t\tdiff = diff / 100 --stock difference in percents\n\t\t\t\t\tif rival_stock > res[2] and diff > 20 then\n\t\t\t\t\t\tchange = change * (100 - Min(95,diff)) / 100\n\t\t\t\t\telseif diff < -20 then\n\t\t\t\t\t\tchange = change + (change * -diff / 100)\n\t\t\t\t\tend\n\t\t\t\t\tif rival_stock > res[2] and res[4] > 0 then --apply maintenance if min stock has been gathered\n\t\t\t\t\t\tchange = change - ( resources.buildings * res[4] / const.ResourceScale )\n\t\t\t\t\tend\n\t\t\t\t\tresources[res[1]] = resources[res[1]] + change\n\t\t\t\tend\n\t\t\tend"
+          }
+        },
+        {
+          "class": "AIProductionRule",
+          "from_resource": "research_production",
+          "produce_resource": "research",
+          "rule_id": "Research Production",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tlocal source_amount = resources[self.from_resource] or 0\n\t\t\t\tlocal produce_resource = self.produce_resource\n\t\t\t\tai_player:ProduceResearch(resources, produce_resource, MulDivRound(source_amount, self.mul, 1000) + self.add)\n\t\t\tend"
+          }
+        },
+        {
+          "class": "AIProductionRule",
+          "from_resource": "colonists",
+          "mul": -100,
+          "produce_resource": "food",
+          "rule_id": "Food Consumption"
+        },
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Colonists Births",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tlocal birthrate_modifier = 2\n\t\t\t\tif ai_player.sponsor == \"CNSA\" or ai_player.sponsor == \"NewArk\" then\n\t\t\t\t\tbirthrate_modifier = 4\n\t\t\t\telseif ai_player.sponsor == \"ISRO\" then\n\t\t\t\t\tbirthrate_modifier = 3\n\t\t\t\tend\n\t\t\t\t\n\t\t\t\tlocal change = resources.colonists * birthrate_modifier / 100\n\t\t\t\tlocal living_space = resources.colonists_max > 0\n\t\t\t\t\tand resources.colonists_max + resources.colonists_max * 5 / 100\n\t\t\t\t\tor 0\n\t\t\t\t\n\t\t\t\tif change > 0  and resources.colonists + change < living_space then\n\t\t\t\t\tresources.colonists = resources.colonists + change\n\t\t\t\t\tresources.colonists_workforce = resources.colonists_workforce + change\n\t\t\t\tend\n\t\t\t\t\n\t\t\t\tif change > 0 and Random(0,100) < 25 then\n\t\t\t\t\tAIContestMilestone(ai_player, \"Martianborn\", 48, 72)\n\t\t\t\tend\n\t\t\t\t\n\t\t\t\tif resources.colonists > 99 then\n\t\t\t\t\tAIContestMilestone(ai_player, \"Population100\", 0, 0)\n\t\t\t\tend\n\t\t\t\tif resources.colonists > 499 then\n\t\t\t\t\tAIContestMilestone(ai_player, \"Population500\", 0, 0)\n\t\t\t\tend\n\t\t\t\tif resources.colonists > 999 then\n\t\t\t\t\tAIContestMilestone(ai_player, \"Population1000\", 0, 0)\n\t\t\t\tend\n\t\t\tend"
+          }
+        },
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Research Tech",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tlocal tech_id = ai_player:RandResearchTechId()\n\t\t\t\tif not tech_id then return end\n\t\t\t\t\t\t\n\t\t\t\tif Random(0, 100) < 5 then\n\t\t\t\t\tAIContestMilestone(ai_player, \"ResearchBreakthrough\", 72, 168)\n\t\t\t\tend\n\t\t\t\t\t\t\n\t\t\t\tif ai_player.sponsor == \"ESA\" then\n\t\t\t\t\tresources.funding = resources.funding + 500\n\t\t\t\tend\n\t\t\t\t\t\t\n\t\t\t\tAILogRecentAction(ai_player, T{11365, \"Researched <tech_name>\",\n\t\t\t\t\ttech_name = Techs[tech_id].DisplayName\n\t\t\t\t})\n\t\t\t\t\t\t\n\t\t\t\ttable.insert(ai_player.researched_techs, tech_id)\n\t\t\t\tai_player.TechPoints = ai_player.TechPoints - 1\n\t\t\tend"
+          }
+        },
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Standing",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tif resources.standing <59 then\n\t\t\t\t\tresources.standing = resources.standing +1\n\t\t\t\tend\n\t\t\t\t\n\t\t\t\tif resources.standing < -100 then\n\t\t\t\t\tresources.standing = -100\n\t\t\t\telseif resources.standing > 100 then\n\t\t\t\t\tresources.standing = 100\n\t\t\t\tend\n\t\t\tend"
+          }
+        },
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Trade Routes",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tlocal possible_traderoutes = { -- max 2 trade routes are allowed by default\n\t\t\t\t\t{20, 0}, --open one trade route at 20 standing, close one trade route at 0\n\t\t\t\t\t{60, 40},\n\t\t\t\t}\n\t\t\t\t\n\t\t\t\tlocal sponsor = ai_player.sponsor\n\t\t\t\tif  sponsor == \"CNSA\" or sponsor == \"Roscosmos\" then\n\t\t\t\t\tpossible_traderoutes = {\n\t\t\t\t\t\t{0,  -10},\n\t\t\t\t\t\t{20, 10},\n\t\t\t\t\t\t{40, 30},\n\t\t\t\t\t\t{60, 50},\n\t\t\t\t \t}\n\t\t\t\tend\n\t\t\t\tlocal ai_funding = ai_player.resources.funding\n\t\t\t\tif UIColony.day % ai_player.trade_route_expiration == 0 and ai_player.trade_routes and #ai_player.trade_routes>0 then\n\t\t\t\t\tlocal blackmarket_trade_routes = UIColony.blackmarket_trade_routes\n\t\t\t\t\tfor idx, oldest_route in ipairs(ai_player.trade_routes) do\n\t\t\t\t\t\tif not blackmarket_trade_routes or not blackmarket_trade_routes[oldest_route.id] then\n\t\t\t\t\t\t\tCloseTradeRoute(ai_player, oldest_route.id)\n\t\t\t\t\t\t\treturn\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\tif UIColony.day > 20 then\n\t\t\t\t\tlocal is_BlueSun = sponsor==\"BlueSun\"\n\t\t\t\t\tlocal standing = resources.standing\n\t\t\t\t\tfor allowed_traderoutes, required_standing in ipairs(possible_traderoutes) do\n\t\t\t\t\t\tif standing > required_standing[1] and #ai_player.trade_routes < allowed_traderoutes\tthen\n\t\t\t\t\t\t\tif not is_BlueSun or (is_BlueSun and ai_funding>2000) then\t\n\t\t\t\t\t\t\t\tOpenTradeRoute(ai_player)\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\telseif (is_BlueSun and ai_funding<500) then\n\t\t\t\t\t\t\tfor _, route in ipairs(ai_player.trade_routes) do\n\t\t\t\t\t\t\t\tCloseTradeRoute(ai_player)\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\telseif standing < required_standing[2] and #ai_player.trade_routes >= allowed_traderoutes then\n\t\t\t\t\t\t\tCloseTradeRoute(ai_player)\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\t\n\t\t\tend"
+          }
+        },
+        {
+          "class": "AIProductionRule",
+          "rule_id": "Contest Planetary Anomaly",
+          "Run": {
+            "$type": "lua_function",
+            "source": "function (self, resources, ai_player)\n\t\t\t\tif UIColony.day > 20 and Random(0, 1000) < 25 and #GetContestablePlanetaryAnomalies() > 1 then\n\t\t\t\t\tAIContestAnomaly(ai_player, 72, 96)\n\t\t\t\tend\n\t\t\tend"
+          }
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 500,
+      "description": "No Rival Colony will be picked for this slot.",
+      "display_name": "None",
+      "group": "MissionSponsors",
+      "id": "none",
+      "source_dlc": "base"
+    },
+    {
+      "SortKey": 10000,
+      "biases": [
+        {
+          "class": "AIBias",
+          "tag": "research",
+          "bias": 1100000
+        }
+      ],
+      "description": "Produces Funding by releasing games\nInitial Standing: Unpredictable\nDevelopment speed: Normal\nBias: Research",
+      "display_name": "Paradox Interactive",
+      "group": "MissionSponsors",
+      "id": "paradox",
+      "initial_resources": [
+        {
+          "class": "AIResourceAmount",
+          "resource": "funding",
+          "amount": 4000
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "rockets",
+          "amount": 0
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "research_production",
+          "amount": 100
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "polymers",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "machineparts",
+          "amount": 25
+        },
+        {
+          "class": "AIResourceAmount",
+          "resource": "electronics",
+          "amount": 10
+        },
+        {
+          "class": "AIResourceRange",
+          "resource": "standing",
+          "min": -30,
+          "max": 30
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "description": "Chooses a random Rival Colony.",
+      "display_name": "Random",
+      "group": "MissionSponsors",
+      "id": "random",
+      "source_dlc": "base"
+    }
+  ]
+}
