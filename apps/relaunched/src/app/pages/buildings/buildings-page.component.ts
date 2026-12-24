@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  formatRelaunchedText,
   RelaunchedDataService,
   resolveRelaunchedIconPath,
   type BuildingCategory,
@@ -122,7 +121,7 @@ import { catchError, of } from 'rxjs';
                 (cardSelect)="selectedBuilding.set(bld)"
               >
                 <p class="m-0 text-xs line-clamp-3">
-                  {{ formatText(bld.description) }}
+                  {{ bld.description }}
                 </p>
                 @if (getCostPills(bld).length > 0) {
                   <sms-stat-pill-list [items]="getCostPills(bld)" />
@@ -156,7 +155,7 @@ import { catchError, of } from 'rxjs';
           </div>
 
           <p class="m-0 text-sm leading-relaxed">
-            {{ formatText(bld.description) }}
+            {{ bld.description }}
           </p>
 
           @if (getCostPills(bld).length > 0) {
@@ -213,7 +212,7 @@ import { catchError, of } from 'rxjs';
                   />
                   <div class="flex-1 min-w-0">
                     <div class="text-xs font-bold uppercase">{{ up.display_name || up.id }}</div>
-                    <p class="m-0 text-xs opacity-80">{{ formatText(up.description) }}</p>
+                    <p class="m-0 text-xs opacity-80">{{ up.description }}</p>
                   </div>
                 </div>
               }
@@ -346,10 +345,6 @@ export class RelaunchedBuildingsPageComponent {
 
   protected resolveIcon(path: string | null): string | null {
     return resolveRelaunchedIconPath(path);
-  }
-
-  protected formatText(text: string | null | undefined): string {
-    return formatRelaunchedText(text);
   }
 
   protected getBadges(bld: RelaunchedBuilding): DetailCardBadge[] {

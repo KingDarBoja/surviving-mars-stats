@@ -8,12 +8,10 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  formatRelaunchedText,
   RelaunchedDataService,
   resolveRelaunchedIconPath,
   splitRelaunchedLines,
   type FactionPolarization,
-  type RelaunchedBuilding,
   type RelaunchedFaction,
 } from '@sms/shared-data/relaunched';
 import {
@@ -27,7 +25,7 @@ import {
   type DetailCardBadge,
   type TabStripItem,
 } from '@sms/shared-ui';
-import { catchError, forkJoin, of } from 'rxjs';
+import { catchError, of } from 'rxjs';
 
 @Component({
   standalone: true,
@@ -112,7 +110,7 @@ import { catchError, forkJoin, of } from 'rxjs';
                 }
                 @if (fac.flavor_text) {
                   <blockquote class="m-0 mt-auto pt-2 text-xs italic opacity-75">
-                    {{ formatText(fac.flavor_text) }}
+                    {{ fac.flavor_text }}
                   </blockquote>
                 }
               </sms-detail-card>
@@ -161,9 +159,6 @@ export class RelaunchedFactionsPageComponent {
 
   protected readonly factions = signal<RelaunchedFaction[]>([]);
   protected readonly polarizations = signal<FactionPolarization[]>([]);
-  protected readonly buildingsById = signal<
-    ReadonlyMap<string, RelaunchedBuilding>
-  >(new Map());
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly activeTab = signal('factions');
@@ -206,10 +201,8 @@ export class RelaunchedFactionsPageComponent {
   protected load(): void {
     this.loading.set(true);
     this.error.set(null);
-    forkJoin({
-      factions: this.dataService.getFactions(),
-      buildings: this.dataService.getBuildings(),
-    })
+    this.dataService
+      .getFactions()
       .pipe(
         catchError(() => {
           this.error.set('Could not load factions.json.');
@@ -222,11 +215,8 @@ export class RelaunchedFactionsPageComponent {
         if (!res) {
           return;
         }
-        this.buildingsById.set(
-          new Map(res.buildings.buildings.map((b) => [b.id, b])),
-        );
-        this.factions.set(res.factions.factions);
-        this.polarizations.set(res.factions.polarizations);
+        this.factions.set(res.factions);
+        this.polarizations.set(res.polarizations);
         this.loading.set(false);
       });
   }
@@ -235,12 +225,8 @@ export class RelaunchedFactionsPageComponent {
     return resolveRelaunchedIconPath(path);
   }
 
-  protected formatText(text: string | null | undefined): string {
-    return formatRelaunchedText(text, { buildingsById: this.buildingsById() });
-  }
-
   protected getLines(text: string | null | undefined): string[] {
-    return splitRelaunchedLines(text, { buildingsById: this.buildingsById() });
+    return splitRelaunchedLines(text);
   }
 
   protected getBadges(fac: RelaunchedFaction): DetailCardBadge[] {

@@ -8,7 +8,6 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import {
-  formatRelaunchedText,
   humanizeIdentifier,
   resolveRelaunchedIconPath,
   type RelaunchedBuilding,
@@ -306,13 +305,13 @@ function buildHexPoints(cx: number, cy: number, r: number): string {
 
         @if (node.description) {
           <p class="m-0 text-sm leading-relaxed drawer-copy">
-            {{ formatNodeText(node, node.description) }}
+            {{ node.description }}
           </p>
         }
 
         @if (node.flavor) {
           <blockquote class="m-0 pl-3 text-xs italic drawer-quote">
-            {{ formatNodeText(node, node.flavor) }}
+            {{ node.flavor }}
           </blockquote>
         }
 
@@ -387,7 +386,7 @@ function buildHexPoints(cx: number, cy: number, r: number): string {
                 {{ bt.display_name || bt.id }}
               </div>
               <div class="text-xs opacity-75 line-clamp-2">
-                {{ formatText(bt.short_description || bt.description) }}
+                {{ bt.short_description || bt.description }}
               </div>
             </div>
           </button>
@@ -745,24 +744,6 @@ export class TechTreeGraphComponent {
 
   protected resolveIcon(path: string | null): string | null {
     return resolveRelaunchedIconPath(path);
-  }
-
-  protected formatText(text: string | null | undefined): string {
-    return formatRelaunchedText(text, { buildingsById: this.buildingsById() });
-  }
-
-  protected formatNodeText(
-    node: TechNode,
-    text: string | null | undefined,
-  ): string {
-    const vars: Record<string, string | number> = {};
-    for (const p of node.parameters) {
-      vars[p.name] = p.value;
-    }
-    return formatRelaunchedText(text, {
-      buildingsById: this.buildingsById(),
-      vars,
-    });
   }
 
   protected getNodeName(id: string): string {

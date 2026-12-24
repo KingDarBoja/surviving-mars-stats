@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  formatRelaunchedText,
   RelaunchedDataService,
   resolveRelaunchedIconPath,
   type ResourcesDataset,
@@ -86,7 +85,7 @@ import { catchError, of } from 'rxjs';
                 [badges]="getBadges(res)"
               >
                 @if (res.description) {
-                  <p class="m-0 text-xs leading-relaxed">{{ formatText(res.description) }}</p>
+                  <p class="m-0 text-xs leading-relaxed">{{ res.description }}</p>
                 }
               </sms-detail-card>
             }
@@ -100,7 +99,7 @@ import { catchError, of } from 'rxjs';
                 [iconUrl]="resolveIcon(tp.display_icon ?? null)"
                 fallbackIcon="public"
               >
-                <p class="m-0 text-xs">{{ formatText(tp.description) }}</p>
+                <p class="m-0 text-xs">{{ tp.description }}</p>
                 @if (tp.Factors?.length) {
                   <div class="flex flex-wrap gap-1 pt-1">
                     @for (f of tp.Factors!; track f.Id) {
@@ -205,10 +204,6 @@ export class RelaunchedResourcesPageComponent {
 
   protected resolveIcon(path: string | null | undefined): string | null {
     return resolveRelaunchedIconPath(path);
-  }
-
-  protected formatText(text: string | null | undefined): string {
-    return formatRelaunchedText(text);
   }
 
   protected getBadges(res: { maintenance_resource?: boolean; surface_deposit?: boolean; in_groups?: string[] }): DetailCardBadge[] {

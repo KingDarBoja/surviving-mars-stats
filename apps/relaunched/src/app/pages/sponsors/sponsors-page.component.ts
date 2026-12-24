@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  formatRelaunchedText,
   RelaunchedDataService,
   resolveSponsorLogoPath,
   splitRelaunchedLines,
@@ -110,7 +109,7 @@ import { catchError, forkJoin, of } from 'rxjs';
             @for (ms of sortedMilestones(); track ms.id) {
               <div class="sms-hud-panel p-4 flex flex-col gap-1.5">
                 <h3 class="m-0 text-sm font-bold uppercase">{{ ms.display_name || ms.id }}</h3>
-                <p class="m-0 text-xs opacity-80 flex-1">{{ formatText(ms.description) }}</p>
+                <p class="m-0 text-xs opacity-80 flex-1">{{ ms.description }}</p>
                 <sms-stat-row label="Base Score" [value]="ms.base_score" />
                 <sms-stat-row label="Bonus Score" [value]="ms.bonus_score" [highlight]="true" />
                 <sms-stat-row label="Bonus Expires (Sol)" [value]="ms.bonus_score_expiration" />
@@ -122,7 +121,7 @@ import { catchError, forkJoin, of } from 'rxjs';
             @for (r of sponsors()?.rival_colonies ?? []; track r.display_name || $index) {
               <div class="sms-hud-panel p-4 flex flex-col gap-1.5">
                 <h3 class="m-0 text-sm font-bold uppercase">{{ r.display_name || r.id }}</h3>
-                <p class="m-0 text-xs opacity-80 whitespace-pre-line">{{ formatText(r.description) }}</p>
+                <p class="m-0 text-xs opacity-80 whitespace-pre-line">{{ r.description }}</p>
               </div>
             }
           </div>
@@ -225,11 +224,7 @@ export class RelaunchedSponsorsPageComponent {
     return resolveSponsorLogoPath(logoId, this.logosById());
   }
 
-  protected formatText(text: string | null | undefined): string {
-    return formatRelaunchedText(text);
-  }
-
-  protected getEffects(sp: { effect: string | null; cargo_kg: number | null }): string[] {
-    return splitRelaunchedLines(sp.effect, { vars: { cargo: sp.cargo_kg ?? '' } });
+  protected getEffects(sp: { effect: string | null }): string[] {
+    return splitRelaunchedLines(sp.effect);
   }
 }

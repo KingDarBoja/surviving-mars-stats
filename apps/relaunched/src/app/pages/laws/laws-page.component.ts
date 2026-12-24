@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  formatRelaunchedText,
   RelaunchedDataService,
   resolveRelaunchedIconPath,
   type LawsAndPoliciesDataset,
@@ -118,7 +117,7 @@ import { catchError, of } from 'rxjs';
               <div class="sms-hud-panel p-4 flex flex-col gap-2">
                 <h3 class="m-0 text-sm font-bold uppercase">{{ choice.display_name || choice.id }}</h3>
                 @if (choice.description) {
-                  <p class="m-0 text-xs opacity-80">{{ formatText(choice.description) }}</p>
+                  <p class="m-0 text-xs opacity-80">{{ choice.description }}</p>
                 }
                 @if (choice.first_picks?.length) {
                   <div class="flex flex-wrap gap-1">
@@ -136,7 +135,7 @@ import { catchError, of } from 'rxjs';
               <div class="sms-hud-panel p-4 flex flex-col gap-1">
                 <h3 class="m-0 text-sm font-bold uppercase">{{ stage.display_name || stage.id || 'Stage ' + ($index + 1) }}</h3>
                 @if (stage.description) {
-                  <p class="m-0 text-xs opacity-80">{{ formatText(stage.description) }}</p>
+                  <p class="m-0 text-xs opacity-80">{{ stage.description }}</p>
                 }
               </div>
             }
@@ -147,7 +146,7 @@ import { catchError, of } from 'rxjs';
               <div class="sms-hud-panel p-4 flex flex-col gap-1.5">
                 <h3 class="m-0 text-sm font-bold uppercase">{{ fp.display_name || fp.id || 'Policy ' + ($index + 1) }}</h3>
                 @if (fp.description) {
-                  <p class="m-0 text-xs opacity-80">{{ formatText(fp.description) }}</p>
+                  <p class="m-0 text-xs opacity-80">{{ fp.description }}</p>
                 }
                 <div class="flex flex-wrap gap-1">
                   @if (fp.AllowAutoMode) { <sms-status-badge label="Auto Mode" tone="cyan" /> }
@@ -168,7 +167,7 @@ import { catchError, of } from 'rxjs';
         (closed)="selectedLaw.set(null)"
       >
         @if (selectedLaw(); as law) {
-          <p class="m-0 text-sm leading-relaxed">{{ formatText(law.description) }}</p>
+          <p class="m-0 text-sm leading-relaxed">{{ law.description }}</p>
           @if (law.FactionLikes?.length) {
             <h4 class="m-0 text-xs font-bold uppercase tracking-widest">Faction Reactions</h4>
             <div class="flex flex-col gap-2">
@@ -182,7 +181,7 @@ import { catchError, of } from 'rxjs';
                     />
                   </div>
                   @if (like.Explanation) {
-                    <p class="m-0 text-xs opacity-80">{{ formatText(like.Explanation) }}</p>
+                    <p class="m-0 text-xs opacity-80">{{ like.Explanation }}</p>
                   }
                 </div>
               }
@@ -304,9 +303,5 @@ export class RelaunchedLawsPageComponent {
 
   protected resolveIcon(path: string | null): string | null {
     return resolveRelaunchedIconPath(path);
-  }
-
-  protected formatText(text: string | null | undefined): string {
-    return formatRelaunchedText(text);
   }
 }
