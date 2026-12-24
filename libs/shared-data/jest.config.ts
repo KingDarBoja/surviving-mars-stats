@@ -14,10 +14,15 @@ module.exports = {
   },
   transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
   moduleNameMapper: {
+    '^@sms/shared-data/relaunched$': '<rootDir>/src/relaunched/index.ts',
     '(.*)/csv-worker\\.factory$':
       '<rootDir>/src/test-mocks/csv-worker.factory.mock.ts',
     '^\\./csv-worker\\.factory$':
       '<rootDir>/src/test-mocks/csv-worker.factory.mock.ts',
+    '(.*)/relaunched-coordinates-worker\\.factory$':
+      '<rootDir>/src/test-mocks/relaunched-coordinates-worker.factory.mock.ts',
+    '^\\./relaunched-coordinates-worker\\.factory$':
+      '<rootDir>/src/test-mocks/relaunched-coordinates-worker.factory.mock.ts',
   },
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',

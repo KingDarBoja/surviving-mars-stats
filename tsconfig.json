@@ -7,6 +7,7 @@
     "lib": ["dom", "ES2021.String", "es2022"],
     "paths": {
       "@sms/shared-data": ["./libs/shared-data/src/index.ts"],
+      "@sms/shared-data/relaunched": ["./libs/shared-data/src/relaunched/index.ts"],
       "@sms/shared-ui": ["./libs/shared-ui/src/index.ts"],
       "@sms/shared-ui/table": ["./libs/shared-ui/src/table/index.ts"],
       "@sms/mars-scene": ["./libs/mars-scene/src/index.ts"]

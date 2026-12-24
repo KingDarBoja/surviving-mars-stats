@@ -15,6 +15,8 @@ module.exports = {
   transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
   moduleNameMapper: {
     '^@sms/shared-data$': '<rootDir>/../shared-data/src/index.ts',
+    '^@sms/shared-data/relaunched$':
+      '<rootDir>/../shared-data/src/relaunched/index.ts',
     '^@sms/shared-ui/table$': '<rootDir>/src/table/index.ts',
     '(.*)/csv-worker\\.factory$':
       '<rootDir>/../shared-data/src/test-mocks/csv-worker.factory.mock.ts',
