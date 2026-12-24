@@ -5,7 +5,12 @@
     "target": "es2022",
     "module": "preserve",
     "lib": ["dom", "ES2021.String", "es2022"],
-    "paths": {},
+    "paths": {
+      "@sms/shared-data": ["./libs/shared-data/src/index.ts"],
+      "@sms/shared-ui": ["./libs/shared-ui/src/index.ts"],
+      "@sms/shared-ui/table": ["./libs/shared-ui/src/table/index.ts"],
+      "@sms/mars-scene": ["./libs/mars-scene/src/index.ts"]
+    },
     "skipLibCheck": true,
     "isolatedModules": true,
     "strict": true,
@@ -23,14 +28,7 @@
   },
   "files": [],
   "include": [],
-  "references": [
-    {
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.spec.json"
-    }
-  ],
+  "references": [],
   "compileOnSave": false,
   "exclude": ["node_modules", "tmp"]
 }

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Surviving Mars Mission Control Design Tokens
+   Supports Dark (default HUD) and Light (NASA Flight Manual) modes,
+   plus Vanilla and Relaunched edition palettes via [data-edition].
+   ========================================================================== */
+
+:root {
+  --sms-font-display: 'Rajdhani', 'Exo 2', sans-serif;
+  --sms-font-body: 'Exo 2', Roboto, 'Helvetica Neue', sans-serif;
+  --sms-cut-sm: 6px;
+  --sms-cut-md: 12px;
+  --sms-vanilla-accent: #f0b443;
+  --sms-relaunched-accent: #d9885b;
+}
+
+/* Aerospace Light Mode (Default base when .dark-mode is absent) */
+html {
+  --sms-bg-canvas: #e8eef6;
+  --sms-bg-canvas-accent: rgba(11, 126, 168, 0.08);
+  --sms-bg-surface: #f7faff;
+  --sms-bg-surface-elevated: #ffffff;
+  --sms-bg-surface-glass: rgba(247, 250, 255, 0.92);
+  --sms-bg-header: linear-gradient(90deg, #162a45 0%, #1f3b61 100%);
+  --sms-bg-toolbar: #102036;
+  --sms-bg-row-alt: rgba(16, 32, 54, 0.03);
+  --sms-bg-row-hover: rgba(11, 126, 168, 0.09);
+
+  --sms-border: #b8c9dd;
+  --sms-border-strong: #6d8cb0;
+  --sms-border-subtle: rgba(109, 140, 176, 0.35);
+
+  --sms-accent-gold: #c67c14;
+  --sms-accent-gold-soft: rgba(198, 124, 20, 0.14);
+  --sms-accent-cyan: #0b7ea8;
+  --sms-accent-cyan-soft: rgba(11, 126, 168, 0.12);
+  --sms-accent-danger: #c93b2b;
+  --sms-accent-danger-soft: rgba(201, 59, 43, 0.13);
+
+  --sms-text-primary: #102033;
+  --sms-text-secondary: #49627d;
+  --sms-text-header: #f4f8fd;
+  --sms-text-on-toolbar: #eaf2fb;
+  --sms-shadow-panel: 0 8px 24px rgba(16, 32, 54, 0.08);
+  --sms-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --sms-grid-line: rgba(16, 32, 54, 0.045);
+
+  --sms-pip-empty: rgba(16, 32, 54, 0.14);
+  --sms-pip-resource: #0b7ea8;
+  --sms-pip-threat: #c93b2b;
+  --sms-pip-threat-low: #c67c14;
+}
+
+/* Relaunched Edition — Light Mode */
+html[data-edition='relaunched'] {
+  --sms-bg-canvas: #e9edf1;
+  --sms-bg-header: linear-gradient(90deg, #1f2937 0%, #2c3a4b 100%);
+  --sms-bg-toolbar: #17202b;
+  --sms-border: #bcc5cf;
+  --sms-border-strong: #6d7f91;
+  --sms-accent-gold: #b55d35;
+  --sms-accent-gold-soft: rgba(181, 93, 53, 0.14);
+  --sms-accent-cyan: #3a758c;
+  --sms-accent-cyan-soft: rgba(58, 117, 140, 0.13);
+  --sms-pip-resource: #3a758c;
+}
+
+/* Dark Mission-Control HUD (Default Surviving Mars In-Game Look — Vanilla) */
+html.dark-mode {
+  --sms-bg-canvas: #09101c;
+  --sms-bg-canvas-accent: rgba(76, 201, 240, 0.07);
+  --sms-bg-surface: rgba(16, 27, 45, 0.92);
+  --sms-bg-surface-elevated: rgba(22, 37, 61, 0.95);
+  --sms-bg-surface-glass: rgba(13, 23, 40, 0.88);
+  --sms-bg-header: linear-gradient(90deg, #1b3150 0%, #132238 100%);
+  --sms-bg-toolbar: rgba(11, 20, 34, 0.94);
+  --sms-bg-row-alt: rgba(255, 255, 255, 0.02);
+  --sms-bg-row-hover: rgba(76, 201, 240, 0.09);
+
+  --sms-border: #2c4669;
+  --sms-border-strong: #4a72a3;
+  --sms-border-subtle: rgba(74, 114, 163, 0.35);
+
+  --sms-accent-gold: #f0b443;
+  --sms-accent-gold-soft: rgba(240, 180, 67, 0.16);
+  --sms-accent-cyan: #4cc9f0;
+  --sms-accent-cyan-soft: rgba(76, 201, 240, 0.15);
+  --sms-accent-danger: #ef6351;
+  --sms-accent-danger-soft: rgba(239, 99, 81, 0.16);
+
+  --sms-text-primary: #eaf2fb;
+  --sms-text-secondary: #8ea9c8;
+  --sms-text-header: #f4f8fd;
+  --sms-text-on-toolbar: #eaf2fb;
+  --sms-shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --sms-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sms-grid-line: rgba(76, 201, 240, 0.035);
+
+  --sms-pip-empty: rgba(142, 169, 200, 0.2);
+  --sms-pip-resource: #4cc9f0;
+  --sms-pip-threat: #ef6351;
+  --sms-pip-threat-low: #f0b443;
+}
+
+/* Relaunched Edition — Dark Mission-Control HUD (Desaturated Obsidian / Copper) */
+html.dark-mode[data-edition='relaunched'] {
+  --sms-bg-canvas: #0c1016;
+  --sms-bg-canvas-accent: rgba(125, 180, 204, 0.06);
+  --sms-bg-surface: rgba(20, 26, 35, 0.93);
+  --sms-bg-surface-elevated: rgba(27, 36, 48, 0.96);
+  --sms-bg-surface-glass: rgba(18, 24, 32, 0.9);
+  --sms-bg-header: linear-gradient(90deg, #222e3d 0%, #17202b 100%);
+  --sms-bg-toolbar: rgba(14, 19, 27, 0.95);
+  --sms-bg-row-hover: rgba(125, 180, 204, 0.09);
+
+  --sms-border: #374759;
+  --sms-border-strong: #556b82;
+  --sms-border-subtle: rgba(85, 107, 130, 0.35);
+
+  --sms-accent-gold: #d9885b;
+  --sms-accent-gold-soft: rgba(217, 136, 91, 0.16);
+  --sms-accent-cyan: #7db4cc;
+  --sms-accent-cyan-soft: rgba(125, 180, 204, 0.15);
+
+  --sms-text-primary: #e4ebf2;
+  --sms-text-secondary: #8ea0b2;
+  --sms-grid-line: rgba(125, 180, 204, 0.03);
+  --sms-pip-resource: #7db4cc;
+  --sms-pip-threat-low: #d9885b;
+}
+
+/* Portal Hub — Dark Mission Control */
+html.dark-mode[data-edition='portal'] {
+  --sms-bg-canvas: #080e19;
+  --sms-bg-canvas-accent: rgba(240, 180, 67, 0.055);
+}

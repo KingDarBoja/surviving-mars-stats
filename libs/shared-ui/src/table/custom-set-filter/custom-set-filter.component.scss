@@ -1,0 +1,20 @@
+.custom-set-filter-container {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.filter-search-input {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-family: var(--sms-font-body);
+  color: var(--sms-text-primary);
+  background-color: var(--sms-bg-surface-elevated);
+  border: 1px solid var(--sms-border);
+  border-radius: 2px;
+  outline: none;
+
+  &:focus {
+    border-color: var(--sms-accent-gold);
+  }
+}

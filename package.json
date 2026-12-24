@@ -3,9 +3,16 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "start": "nx serve",
-    "build": "nx build",
-    "test": "nx test"
+    "start": "nx serve vanilla",
+    "start:portal": "nx serve portal",
+    "start:vanilla": "nx serve vanilla",
+    "start:relaunched": "nx serve relaunched",
+    "build": "nx run-many -t build --configuration=production",
+    "build:portal": "nx build portal --configuration=production",
+    "build:vanilla": "nx build vanilla --configuration=production",
+    "build:relaunched": "nx build relaunched --configuration=production",
+    "test": "nx run-many -t test",
+    "lint": "nx run-many -t lint"
   },
   "engines": {
     "node": ">=24.15.0"

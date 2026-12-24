@@ -1,0 +1,81 @@
+name: Deploy Portal
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/portal/**'
+      - 'libs/shared-ui/**'
+      - 'libs/shared-data/**'
+      - 'public/icons/official/**'
+      - 'public/data/locale/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - 'tsconfig.json'
+      - 'tailwind.config.js'
+      - '.github/workflows/deploy-portal.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint and test Portal graph
+        run: yarn nx run-many -t lint test --projects=portal,shared-ui,shared-data
+
+  deploy-portal:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build Portal production bundle
+        run: yarn nx run portal:build:production
+
+      - name: Add SPA 404 fallback
+        run: cp dist/apps/portal/browser/index.html dist/apps/portal/browser/404.html
+
+      - name: Deploy Portal to gh-pages root (preserving sub-apps)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./dist/apps/portal/browser
+          keep_files: true
+          enable_jekyll: false
+          user_name: '🤖 Deploy Bot'
+          user_email: '-'
+          commit_message: '🚀 deploy(portal): publish root mission hub'

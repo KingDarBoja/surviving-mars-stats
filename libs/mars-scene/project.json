@@ -1,0 +1,9 @@
+{
+  "name": "mars-scene",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/mars-scene/src",
+  "prefix": "sms",
+  "tags": ["scope:shared", "type:3d"],
+  "targets": {}
+}
