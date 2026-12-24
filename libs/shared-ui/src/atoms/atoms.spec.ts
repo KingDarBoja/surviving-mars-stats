@@ -5,11 +5,15 @@ import { SurvivingMarsMapName } from '@sms/shared-data';
 import {
   BrandLogoComponent,
   ExternalLinkComponent,
+  FilterChipBarComponent,
+  IconFrameComponent,
   IconStatComponent,
   MapPreviewImageComponent,
   RatingBarComponent,
+  SearchInputComponent,
   StatRowComponent,
   StatusBadgeComponent,
+  TabStripComponent,
 } from './index';
 
 describe('UI Atoms', () => {
@@ -111,5 +115,70 @@ describe('UI Atoms', () => {
     const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
     expect(anchor.getAttribute('target')).toBe('_blank');
     expect(anchor.getAttribute('rel')).toBe('noopener noreferrer');
+  });
+
+  it('SearchInputComponent emits query changes and shows result count', () => {
+    const fixture = TestBed.createComponent(SearchInputComponent);
+    const emitted: string[] = [];
+    fixture.componentInstance.queryChange.subscribe((val) => emitted.push(val));
+    fixture.componentRef.setInput('query', 'solar');
+    fixture.componentRef.setInput('resultCount', 12);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('12');
+    (el.querySelector('.search-clear') as HTMLButtonElement).click();
+    expect(emitted).toEqual(['']);
+  });
+
+  it('FilterChipBarComponent toggles active selection', () => {
+    const fixture = TestBed.createComponent(FilterChipBarComponent);
+    const emitted: string[] = [];
+    fixture.componentInstance.selectedChange.subscribe((val) =>
+      emitted.push(val),
+    );
+    fixture.componentRef.setInput('options', [
+      { value: 'all', label: 'All', count: 10 },
+      { value: 'power', label: 'Power', count: 4 },
+    ]);
+    fixture.componentRef.setInput('selected', 'all');
+    fixture.detectChanges();
+
+    const buttons = fixture.nativeElement.querySelectorAll('button');
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    buttons[1].click();
+    expect(emitted).toEqual(['power']);
+  });
+
+  it('IconFrameComponent falls back to Material icon when image errors', () => {
+    const fixture = TestBed.createComponent(IconFrameComponent);
+    fixture.componentRef.setInput('src', 'missing.png');
+    fixture.componentRef.setInput('fallbackIcon', 'science');
+    fixture.detectChanges();
+
+    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(img).not.toBeNull();
+    img.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('science');
+  });
+
+  it('TabStripComponent emits tab changes', () => {
+    const fixture = TestBed.createComponent(TabStripComponent);
+    const emitted: string[] = [];
+    fixture.componentInstance.tabChange.subscribe((id) => emitted.push(id));
+    fixture.componentRef.setInput('tabs', [
+      { id: 'a', label: 'Tab A', count: 3 },
+      { id: 'b', label: 'Tab B', count: 5 },
+    ]);
+    fixture.componentRef.setInput('activeTab', 'a');
+    fixture.detectChanges();
+
+    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]');
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+    tabs[1].click();
+    expect(emitted).toEqual(['b']);
   });
 });

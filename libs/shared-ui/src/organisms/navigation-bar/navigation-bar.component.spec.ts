@@ -44,4 +44,34 @@ describe('NavigationBarComponent', () => {
     const externalLink = el.querySelector('a[href="https://example.com/relaunched/"]');
     expect(externalLink).not.toBeNull();
   });
+
+  it('renders dropdown trigger button for links with children', () => {
+    const fixture = TestBed.createComponent(NavigationBarComponent);
+    fixture.componentRef.setInput(
+      'logoUrl',
+      'icons/official/relaunched_logo_base.png',
+    );
+    fixture.componentRef.setInput('editionBadge', 'RELAUNCHED');
+    fixture.componentRef.setInput('navLinks', [
+      {
+        label: 'Database',
+        icon: 'menu_book',
+        ariaLabel: 'database menu',
+        children: [
+          {
+            label: 'Achievements',
+            route: 'achievements',
+            icon: 'emoji_events',
+            ariaLabel: 'achievements',
+          },
+        ],
+      },
+    ]);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const trigger = el.querySelector('button[aria-label="database menu"]');
+    expect(trigger).not.toBeNull();
+    expect(trigger?.textContent).toContain('Database');
+  });
 });
