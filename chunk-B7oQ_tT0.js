@@ -1,0 +1,1 @@
+import{d as zw,i as U,l as x,r as S,t as $w,u as xe}from"./main-LTBW2CAF.js";var r=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=U({type:t,selectors:[[`sms-portal-faq`]],decls:2,vars:0,template:function(e,l){e&1&&(S(0,`sms-content-page-template`),xe(1,`sms-faq-content`),x())},dependencies:[zw,$w],encapsulation:2})};export{r as PortalFaqPageComponent};
