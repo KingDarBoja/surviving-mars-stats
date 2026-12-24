@@ -49,5 +49,6 @@
       "unitTestRunner": "jest"
     }
   },
-  "defaultProject": "surviving-mars-stats"
+  "defaultProject": "surviving-mars-stats",
+  "analytics": false
 }
