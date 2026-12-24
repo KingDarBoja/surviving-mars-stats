@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
-import { provideRouter, withHashLocation } from '@angular/router';
+import { provideRouter } from '@angular/router';
 
 import { appRoutes } from './app.routes';
 
@@ -15,7 +15,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(appRoutes, withHashLocation()),
+    provideRouter(appRoutes),
     provideHttpClient(withXhr()),
     provideAppInitializer(() => {
       const iconRegistry = inject(MatIconRegistry);

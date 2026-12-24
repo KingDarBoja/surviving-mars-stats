@@ -4,6 +4,21 @@
     <meta charset="utf-8" />
     <title>Surviving Mars: Relaunched — Landing Site Explorer</title>
     <base href="/" />
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var p = params.get('p');
+        if (!p) {
+          return;
+        }
+        var q = params.get('q');
+        var base = window.location.pathname.replace(/\/$/, '');
+        var normalized = '/' + p.replace(/^\/+/, '');
+        var nextUrl =
+          base + normalized + (q ? '?' + q : '') + window.location.hash;
+        window.history.replaceState(null, '', nextUrl);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

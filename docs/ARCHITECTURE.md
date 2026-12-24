@@ -4,7 +4,7 @@
 
 `surviving-mars-stats` is an **Nx 24.1** monorepo containing **3 standalone, 100% client-side Angular 22.3 zoneless SPAs** (`portal`, `vanilla`, `relaunched`) backed by **3 shared libraries** (`shared-data`, `shared-ui`, `mars-scene`).
 
-- **Runtime Model**: Static browser SPAs with zero backend services or databases, using `provideZonelessChangeDetection()` and hash routing (`withHashLocation()`).
+- **Runtime Model**: Static browser SPAs with zero backend services or databases, using `provideZonelessChangeDetection()` and path-based HTML5 routing with a multi-app GitHub Pages `404.html` SPA fallback.
 - **Hosting Target**: GitHub Pages subpaths on `gh-pages`, deployed via **3 separated workflows**:
   - `portal` → `/surviving-mars-stats/` (`.github/workflows/deploy-portal.yml`, `keep_files: true`)
   - `vanilla` → `/surviving-mars-stats/vanilla/` (`.github/workflows/deploy-vanilla.yml`, `destination_dir: vanilla`)

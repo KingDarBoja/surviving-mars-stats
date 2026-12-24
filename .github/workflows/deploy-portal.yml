@@ -65,9 +65,6 @@ jobs:
       - name: Build Portal production bundle
         run: yarn nx run portal:build:production
 
-      - name: Add SPA 404 fallback
-        run: cp dist/apps/portal/browser/index.html dist/apps/portal/browser/404.html
-
       - name: Deploy Portal to gh-pages root (preserving sub-apps)
         uses: peaceiris/actions-gh-pages@v4
         with:

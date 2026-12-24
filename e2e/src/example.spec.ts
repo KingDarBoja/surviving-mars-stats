@@ -74,12 +74,12 @@ test('relaunched explorer loads coordinates, tech tree, and database pages', asy
   await firstCell.click();
   await expect(page.locator('.scene-info-panel')).toBeVisible();
 
-  await page.goto(`${RELAUNCHED_URL}/#/tech-tree`);
+  await page.goto(`${RELAUNCHED_URL}/tech-tree`);
   await expect(page.locator('[data-node-id="LandOnMars"]')).toBeVisible({
     timeout: 15000,
   });
 
-  await page.goto(`${RELAUNCHED_URL}/#/achievements`);
+  await page.goto(`${RELAUNCHED_URL}/achievements`);
   await expect(
     page.locator('[data-testid="achievements-collection"]'),
   ).toBeVisible({ timeout: 15000 });
@@ -94,11 +94,18 @@ test('relaunched explorer loads coordinates, tech tree, and database pages', asy
     'specializations',
     'sponsors',
   ]) {
-    await page.goto(`${RELAUNCHED_URL}/#/${route}`);
+    await page.goto(`${RELAUNCHED_URL}/${route}`);
     await expect(page.locator('sms-panel-header').first()).toBeVisible({
       timeout: 15000,
     });
   }
+
+  // Verify GitHub Pages SPA 404 redirect-restore flow
+  await page.goto(`${RELAUNCHED_URL}/?p=%2Fbuildings`);
+  await expect(page).toHaveURL(`${RELAUNCHED_URL}/buildings`);
+  await expect(page.locator('sms-panel-header').first()).toBeVisible({
+    timeout: 15000,
+  });
 
   expect([...pageErrors]).toEqual([]);
 });

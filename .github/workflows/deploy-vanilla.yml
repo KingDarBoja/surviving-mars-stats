@@ -63,9 +63,6 @@ jobs:
       - name: Build Vanilla production bundle
         run: yarn nx run vanilla:build:production
 
-      - name: Add SPA 404 fallback
-        run: cp dist/apps/vanilla/browser/index.html dist/apps/vanilla/browser/404.html
-
       - name: Deploy Vanilla to gh-pages/vanilla
         uses: peaceiris/actions-gh-pages@v4
         with:

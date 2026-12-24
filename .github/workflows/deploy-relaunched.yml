@@ -71,9 +71,6 @@ jobs:
       - name: Build Relaunched production bundle
         run: yarn nx run relaunched:build:production
 
-      - name: Add SPA 404 fallback
-        run: cp dist/apps/relaunched/browser/index.html dist/apps/relaunched/browser/404.html
-
       - name: Deploy Relaunched to gh-pages/relaunched
         uses: peaceiris/actions-gh-pages@v4
         with:

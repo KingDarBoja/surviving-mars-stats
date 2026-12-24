@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting — Surviving Mars Stats</title>
+    <script>
+      (function () {
+        var l = window.location;
+        if (l.search.indexOf('?p=') === 0) {
+          return;
+        }
+        var repoBase = '/surviving-mars-stats';
+        var pathname = l.pathname;
+        var base =
+          pathname === repoBase || pathname.indexOf(repoBase + '/') === 0
+            ? repoBase
+            : '';
+        var relative = pathname.slice(base.length);
+
+        var appPrefix = '';
+        var subApps = ['/relaunched', '/vanilla'];
+        for (var i = 0; i < subApps.length; i++) {
+          if (
+            relative === subApps[i] ||
+            relative.indexOf(subApps[i] + '/') === 0
+          ) {
+            appPrefix = subApps[i];
+            break;
+          }
+        }
+
+        var routePath = relative.slice(appPrefix.length) || '/';
+        var targetBase = base + appPrefix + '/';
+        var query = '?p=' + encodeURIComponent(routePath);
+        if (l.search && l.search.length > 1) {
+          query += '&q=' + encodeURIComponent(l.search.slice(1));
+        }
+        l.replace(l.origin + targetBase + query + l.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p>
+        JavaScript is required to resolve deep links. Return to
+        <a href="/surviving-mars-stats/">Surviving Mars Stats</a>.
+      </p>
+    </noscript>
+  </body>
+</html>

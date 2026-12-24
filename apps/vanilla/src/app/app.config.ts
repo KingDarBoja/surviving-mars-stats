@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
-import { provideRouter, withHashLocation } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { LocaleService } from '@sms/shared-data';
 import { provideNgtRenderer } from 'angular-three/dom';
 
@@ -22,7 +22,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(appRoutes, withHashLocation()),
+    provideRouter(appRoutes),
     provideHttpClient(withXhr()),
     provideNgtRenderer(),
     provideAppInitializer(() => {
