@@ -9,6 +9,13 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'tech-tree',
+    loadComponent: () =>
+      import('./pages/tech-tree/tech-tree-page.component').then(
+        (m) => m.RelaunchedTechTreePageComponent,
+      ),
+  },
+  {
     path: 'faq',
     loadComponent: () =>
       import('./pages/faq/faq.component').then(
