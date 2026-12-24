@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Surviving Mars Game HUD Global Theme, Angular Material M3 & AG Grid Bridge
+   ========================================================================== */
+
+@use '@angular/material' as mat;
+@use './mat-theme-colors' as theme;
+
+html {
+  height: 100%;
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: 'Exo 2',
+      density: 0,
+    )
+  );
+
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--sms-bg-toolbar),
+      container-text-color: var(--sms-text-on-toolbar),
+    )
+  );
+
+  @include mat.icon-overrides(
+    (
+      color: currentColor,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      outlined-outline-color: var(--sms-border),
+      outlined-hover-outline-color: var(--sms-accent-cyan),
+      outlined-focus-outline-color: var(--sms-accent-gold),
+      outlined-label-text-color: var(--sms-text-secondary),
+      outlined-focus-label-text-color: var(--sms-accent-gold),
+      outlined-input-text-color: var(--sms-text-primary),
+    )
+  );
+
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: var(--sms-accent-gold),
+      track-color: var(--sms-border-subtle),
+    )
+  );
+}
+
+html.dark-mode {
+  color-scheme: dark;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--sms-font-body);
+  background-color: var(--sms-bg-canvas);
+  background-image:
+    radial-gradient(
+      circle at 18% 0%,
+      var(--sms-bg-canvas-accent),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 86% 100%,
+      var(--sms-accent-gold-soft),
+      transparent 40%
+    ),
+    linear-gradient(var(--sms-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sms-grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+  background-attachment: fixed;
+  color: var(--sms-text-primary);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+
+  --sb-track-color: transparent;
+  --sb-thumb-color: var(--sms-border-strong);
+  --sb-thumb-hover-color: var(--sms-accent-gold);
+  --sb-size: 7px;
+
+  /* AG Grid v37 CSS variables synced to Surviving Mars HUD tokens */
+  --ag-background-color: var(--sms-bg-surface);
+  --ag-odd-row-background-color: var(--sms-bg-row-alt);
+  --ag-row-hover-color: var(--sms-bg-row-hover);
+  --ag-selected-row-background-color: var(--sms-accent-gold-soft);
+  --ag-foreground-color: var(--sms-text-primary);
+  --ag-header-background-color: transparent;
+  --ag-header-foreground-color: var(--sms-text-header);
+  --ag-border-color: var(--sms-border);
+  --ag-row-border-color: var(--sms-border-subtle);
+  --ag-header-column-resize-handle-color: var(--sms-accent-gold);
+  --ag-font-family: var(--sms-font-body);
+}
+
+/* Custom Aerospace Scrollbars */
+::-webkit-scrollbar {
+  width: var(--sb-size);
+  height: var(--sb-size);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 2px;
+
+  &:hover {
+    background: var(--sb-thumb-hover-color);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    scrollbar-width: thin;
+  }
+}
+
+/* Typography helpers */
+h1,
+h2,
+h3,
+h4,
+.sms-display {
+  font-family: var(--sms-font-display);
+  letter-spacing: 0.04em;
+}
+
+.sms-telemetry-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* HUD Panel primitives */
+.sms-hud-panel,
+.sms-border {
+  background-color: var(--sms-bg-surface);
+  border: 1px solid var(--sms-border);
+  box-shadow: var(--sms-inner-highlight), var(--sms-shadow-panel);
+  backdrop-filter: blur(8px);
+}
+
+.sms-hud-panel-chamfered {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--sms-cut-md)) 0,
+    100% var(--sms-cut-md),
+    100% 100%,
+    var(--sms-cut-md) 100%,
+    0 calc(100% - var(--sms-cut-md))
+  );
+}
+
+.sms-hud-header,
+.sms-header {
+  background: var(--sms-bg-header);
+  color: var(--sms-text-header);
+  font-family: var(--sms-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--sms-border-strong);
+  border-left: 3px solid var(--sms-accent-gold);
+}
+
+.sms-hud-toolbar {
+  background: var(--sms-bg-toolbar);
+  color: var(--sms-text-on-toolbar);
+  border-bottom: 1px solid var(--sms-border-strong);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--sms-accent-gold) 35%, transparent),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.sms-border-top {
+  border-top: 1px solid var(--sms-border-subtle);
+  border-left-width: 0;
+  border-right-width: 0;
+  border-bottom-width: 0;
+}
+
+.sms-image {
+  object-fit: scale-down;
+  max-width: 100%;
+  margin: auto;
+  border: 1px solid var(--sms-border-strong);
+  border-radius: 2px;
+  min-width: 64px;
+  max-height: 160px;
+  background-color: rgba(6, 11, 20, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Planetary Anomaly breakthrough highlight */
+.sms-bt-pa {
+  color: var(--sms-accent-gold);
+}
+
+/* Navigation active link indicator */
+.sms-nav-link {
+  font-family: var(--sms-font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sms-text-on-toolbar);
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--sms-border-strong);
+  }
+}
+
+.sms-nav-active {
+  color: var(--sms-accent-gold) !important;
+  border-color: var(--sms-accent-gold) !important;
+  background-color: var(--sms-accent-gold-soft) !important;
+}
+
+/* AG Grid v37 Mission-Control overrides */
+.ag-header,
+.ag-header-cell,
+.ag-header-group-cell {
+  background: var(--sms-bg-header);
+  color: var(--sms-text-header);
+  font-family: var(--sms-font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ag-row-selected {
+  box-shadow: inset 3px 0 0 var(--sms-accent-gold);
+}
+
+.ag-custom-header {
+  text-align: center;
+}
+
+.ag-custom-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.resource-icon {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+/* AG Grid Filter popups */
+.sms-filter-search {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: var(--sms-font-body);
+  color: var(--sms-text-primary);
+  background-color: var(--sms-bg-surface-elevated);
+  border: 1px solid var(--sms-border);
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 150ms ease;
+
+  &:focus {
+    border-color: var(--sms-accent-gold);
+  }
+}
+
+/* Alert Banner */
+.sms-alert {
+  background-color: var(--sms-accent-danger-soft);
+  border: 1px solid var(--sms-accent-danger);
+  border-left-width: 3px;
+  color: var(--sms-text-primary);
+}

@@ -27,11 +27,11 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Lint
-        run: yarn nx run surviving-mars-stats:lint
+      - name: Lint all projects
+        run: yarn nx run-many -t lint --all
 
-      - name: Unit tests
-        run: yarn nx run surviving-mars-stats:test
+      - name: Unit tests across all projects
+        run: yarn nx run-many -t test --all
 
-      - name: Production build
-        run: yarn nx run surviving-mars-stats:build:production
+      - name: Production builds (portal, vanilla, relaunched)
+        run: yarn nx run-many -t build --configuration=production --projects=portal,vanilla,relaunched

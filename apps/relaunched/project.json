@@ -1,0 +1,135 @@
+{
+  "name": "relaunched",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "sms",
+  "sourceRoot": "apps/relaunched/src",
+  "tags": ["scope:relaunched", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/relaunched",
+        "index": "apps/relaunched/src/index.html",
+        "browser": "apps/relaunched/src/main.ts",
+        "tsConfig": "apps/relaunched/tsconfig.app.json",
+        "webWorkerTsConfig": "apps/relaunched/tsconfig.worker.json",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/shared-ui/src/styles"]
+        },
+        "assets": [
+          {
+            "glob": "favicon.ico",
+            "input": "public"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/icons/official",
+            "output": "icons/official"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/icons/disasters",
+            "output": "icons/disasters"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/icons/resources",
+            "output": "icons/resources"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/images/maps",
+            "output": "images/maps"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/textures",
+            "output": "textures"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/data/locale",
+            "output": "data/locale"
+          },
+          {
+            "glob": "**/*",
+            "input": "public/relaunched",
+            "output": "relaunched"
+          }
+        ],
+        "styles": ["apps/relaunched/src/styles.scss"],
+        "loader": {
+          ".glsl": "text",
+          ".glb": "file"
+        },
+        "allowedCommonJsDependencies": ["papaparse"]
+      },
+      "configurations": {
+        "production": {
+          "baseHref": "/surviving-mars-stats/relaunched/",
+          "fileReplacements": [
+            {
+              "replace": "apps/relaunched/src/environments/environment.ts",
+              "with": "apps/relaunched/src/environments/environment.prod.ts"
+            }
+          ],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1.6mb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4202
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "relaunched:build:production"
+        },
+        "development": {
+          "buildTarget": "relaunched:build:development"
+        }
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "relaunched:build",
+        "port": 4202,
+        "staticFilePath": "dist/apps/relaunched/browser",
+        "spa": true
+      }
+    }
+  }
+}

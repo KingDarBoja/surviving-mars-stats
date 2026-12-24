@@ -1,0 +1,80 @@
+name: Deploy Vanilla
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/vanilla/**'
+      - 'libs/**'
+      - 'public/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - 'tsconfig.json'
+      - 'tailwind.config.js'
+      - '.github/workflows/deploy-vanilla.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint and test Vanilla graph
+        run: yarn nx run-many -t lint test --projects=vanilla,shared-ui,shared-data,mars-scene
+
+  deploy-vanilla:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build Vanilla production bundle
+        run: yarn nx run vanilla:build:production
+
+      - name: Add SPA 404 fallback
+        run: cp dist/apps/vanilla/browser/index.html dist/apps/vanilla/browser/404.html
+
+      - name: Deploy Vanilla to gh-pages/vanilla
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./dist/apps/vanilla/browser
+          destination_dir: vanilla
+          keep_files: false
+          enable_jekyll: false
+          user_name: '🤖 Deploy Bot'
+          user_email: '-'
+          commit_message: '🚀 deploy(vanilla): publish standalone vanilla app'

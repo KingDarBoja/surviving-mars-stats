@@ -1,0 +1,9 @@
+{
+  "name": "shared-data",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/shared-data/src",
+  "prefix": "sms",
+  "tags": ["scope:shared", "type:data"],
+  "targets": {}
+}

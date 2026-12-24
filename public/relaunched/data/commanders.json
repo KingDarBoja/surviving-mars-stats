@@ -1,0 +1,655 @@
+{
+  "schema_version": "1.0.0",
+  "commanders": [
+    {
+      "id": "random",
+      "display_name": "Random",
+      "effect": "Chooses a random Commander Profile.",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": -100,
+      "challenge_mod": 0,
+      "bonus_rockets": null,
+      "bonus_techs": [],
+      "effects": [],
+      "source_dlc": "base"
+    },
+    {
+      "id": "None",
+      "display_name": null,
+      "effect": null,
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": null,
+      "challenge_mod": 0,
+      "bonus_rockets": null,
+      "bonus_techs": [],
+      "effects": [],
+      "source_dlc": "base"
+    },
+    {
+      "id": "rocketscientist",
+      "display_name": "Rocket Scientist",
+      "effect": "•  Start with two extra Rockets\n•  Bonus Tech: CO2 Jet Propulsion (unlocks Shuttle Hub and long-range transportation)\n•  Bonus Tech: Advanced Martian Engines (Rockets and Shuttles require less Fuel)",
+      "recommendation": "(Recommended)",
+      "group": "Default",
+      "sort_key": null,
+      "challenge_mod": 0,
+      "bonus_rockets": 2,
+      "bonus_techs": [
+        "CO2JetPropulsion",
+        "AdvancedMartianEngines"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "CO2JetPropulsion"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "AdvancedMartianEngines"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "citymayor",
+      "display_name": "City Mayor",
+      "effect": "•  2,000 M additional starting Funding\n•  Living Quarters and Apartments house 2 more Colonists\n•  Bonus Tech: Mars Nouveau (building costs in Metals & Concrete are reduced by 20%)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 1000,
+      "challenge_mod": -30,
+      "bonus_rockets": null,
+      "bonus_techs": [],
+      "effects": [
+        {
+          "class": "Effect_Funding",
+          "Funding": 2000000000
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 2,
+          "Label": "LivingQuarters",
+          "Prop": "capacity"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 2,
+          "Label": "Apartments",
+          "Prop": "capacity"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "oligarch",
+      "display_name": "Oligarch",
+      "effect": "•  Fuel production increased by 100%\n•  Can export Fuel to Earth\n•  Bonus Tech: Arcology (unlocks a residential spire)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 2000,
+      "challenge_mod": -30,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "Arcology"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "FuelFactory",
+          "Percent": 100,
+          "Prop": "production_per_day1"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "Arcology"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Agronomist",
+      "display_name": "Agronomist",
+      "effect": "•  Reduced terraforming requirements for Vegetation to grow and for Open Farm crops\n•  Crops in Farms and Small Farms grow in 33% less time\n•  Bonus Tech: Soil Adaptation (allows building Farms inside Domes)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 3000,
+      "challenge_mod": -20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "SoilAdaptation"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": -30,
+          "Prop": "ResilientVegetationMod"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "SoilAdaptation"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Farm",
+          "Percent": -33,
+          "Prop": "crop_growth_time"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "FarmSmall",
+          "Percent": -33,
+          "Prop": "crop_growth_time"
+        }
+      ],
+      "source_dlc": "norman"
+    },
+    {
+      "id": "Horticulturalist",
+      "display_name": "Horticulturalist",
+      "effect": "•  Hydroponic Farms require no workers\n•  Bonus Tech: Utility Crops (unlocks additional crops inside Farms and Hydroponic Farms)\n•  Bonus Tech: Gene Adaptation (unlocks additional crops inside Farms and Hydroponic Farms)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 4000,
+      "challenge_mod": -30,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "UtilityCrops",
+        "GeneAdaptation"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "UtilityCrops"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "GeneAdaptation"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 1,
+          "Label": "HydroponicFarm",
+          "Prop": "automation"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "HydroponicFarm",
+          "Percent": -100,
+          "Prop": "max_workers"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 100,
+          "Label": "HydroponicFarm",
+          "Prop": "auto_performance"
+        },
+        {
+          "class": "Effect_LockUpgrade",
+          "Upgrade": "HydroponicFarm_Automation"
+        }
+      ],
+      "source_dlc": "norman"
+    },
+    {
+      "id": "GeoEngineer",
+      "display_name": "Geo Engineer",
+      "effect": "•  Seeds import cost reduced by 50%\n•  Bonus Prefabs: 2x GHG Factory; 2x Forestation Plants\n•  Bonus Tech: Designed Forestation (newly-grown forests have a chance to spawn Vistas and Research Sites)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 5000,
+      "challenge_mod": -20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "DesignedForestation"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "DesignedForestation"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Amount": 2,
+          "Prefab": "GHGFactory"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Amount": 2,
+          "Prefab": "ForestationPlant"
+        },
+        {
+          "class": "Effect_ModifyResupplyParam",
+          "Item": "Seeds",
+          "Percent": -50
+        },
+        {
+          "class": "Effect_UnlockResupplyItem",
+          "Item": "Seeds"
+        },
+        {
+          "class": "Effect_RemovePresetLockedState",
+          "Class": "Resource",
+          "LockState": "hidden",
+          "PresetId": "Seeds"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "SpaceMiner",
+      "display_name": "Space Miner",
+      "effect": "•  An Asteroid is discovered at the start of the game\n•  1x Free Asteroid Lander\n•  Bonus Prefab: Recon Center\n•  Bonus Tech: Recon Center (unlocks the Recon Center)\n•  Bonus Tech: Micro-G Mining (unlocks the Micro-G Auto and Water Extractors)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 6000,
+      "challenge_mod": -20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "MicroGMining",
+        "ReconCenter"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "MicroGMining"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Prefab": "ReconCenter"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "ReconCenter"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Spelunker",
+      "display_name": "Spelunker",
+      "effect": "•  Colonists regain Sanity while in the Underground instead of losing Sanity\n•  Bonus Prefabs: 1x Elevator; 2x Drone Hub Extenders\n•  Underground Domes have lower Power consumption penalty (25% instead of 50%)\n•  Bonus Tech: Low-G Shaft Tunnelling (Can build Elevators to access the Underground)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 7000,
+      "challenge_mod": -20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "LowGShaftDigging"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": -13,
+          "Label": "Consts",
+          "Prop": "LackOfLight"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Prefab": "Elevator"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Amount": 2,
+          "Prefab": "DroneHubExtender"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": -25,
+          "Label": "Consts",
+          "Prop": "UndergroundDomeElectricityPenalty"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "LowGShaftDigging"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "TransportTycoon",
+      "display_name": "Transport Tycoon",
+      "effect": "•  Tracks construction cost is halved\n•  Bonus Prefabs: 2x Train Stations (small)\n•  Bonus Tech: Martian Railways (unlocks Train Stations)\n•  Bonus Tech: Large Stations (unlocks Large Train Stations)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 8000,
+      "challenge_mod": -20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "BigStations",
+        "TrainStations"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "BigStations"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "TrainStations"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Amount": 2,
+          "Prefab": "StationSmall"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "CEO",
+      "display_name": "CEO",
+      "effect": "•  All Funding gains increased by <percent(20)>\n•  Bonus Tech: Martian Patents (repeatable Tech that grants Funding)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 9000,
+      "challenge_mod": 0,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "MartianPatents"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": 20,
+          "Prop": "FundingGainsModifier"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "MartianPatents"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "politician",
+      "display_name": "Politician",
+      "effect": "•  All Factions have higher approval\n•  Ministry workers gain +20 Morale\n•  Law preparation time reduced by <percent(50)>\n•  Two laws can be prepared at the same time",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 10000,
+      "challenge_mod": 0,
+      "bonus_rockets": null,
+      "bonus_techs": [],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "MinistryWorkers",
+          "Prop": "base_morale",
+          "Reason": "Politician (Commander Profile)"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Consts",
+          "Percent": -50,
+          "Prop": "PolicyPrepareTime"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "inventor",
+      "display_name": "Inventor",
+      "effect": "•  Drones are gradually optimized to work and construct faster until Sol 100\n•  Bonus Tech: Autonomous Hubs (Drone Hubs no longer require Power or maintenance)",
+      "recommendation": null,
+      "group": null,
+      "sort_key": 11000,
+      "challenge_mod": 10,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "AutonomousHubs"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabelOverTime",
+          "Label": "Consts",
+          "Percent": 1,
+          "Prop": "DroneConstructAmount",
+          "Repetitions": 50,
+          "TimeInterval": 2,
+          "TimeUnits": 720000
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "AutonomousHubs"
+        },
+        {
+          "class": "Effect_ModifyLabelOverTime",
+          "Label": "Consts",
+          "Percent": 1,
+          "Prop": "DroneBuildingRepairAmount",
+          "Repetitions": 50,
+          "TimeInterval": 2,
+          "TimeUnits": 720000
+        },
+        {
+          "class": "Effect_ModifyLabelOverTime",
+          "Label": "Consts",
+          "Percent": -1,
+          "Prop": "DroneGatherResourceWorkTime",
+          "Repetitions": 50,
+          "TimeInterval": 2,
+          "TimeUnits": 720000
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "doctor",
+      "display_name": "Doctor",
+      "effect": "•  Minimum Comfort required for birth reduced by 15\n•  Bonus Tech: Stem Reconstruction (Colonists' lifespan is increased)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 12000,
+      "challenge_mod": 10,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "StemReconstruction"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": -15,
+          "Label": "Consts",
+          "Prop": "MinComfortBirth"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "StemReconstruction"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "psychologist",
+      "display_name": "Transhumanist",
+      "effect": "•  Colonists recover 5 additional Sanity while resting in their homes\n•  Bonus Tech: Behavioral Shaping (unlocks a Sanatorium spire which treats Colonists' flaws)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 13000,
+      "challenge_mod": 10,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "BehavioralShaping"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "BehavioralShaping"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "ecologist",
+      "display_name": "Ecologist",
+      "effect": "•  Comfort of decorations increased by 10\n•  Bonus Tech: Hanging Gardens (unlocks a spire which improves residences in the Dome)\n•  Bonus Prefab: Hanging Gardens",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 14000,
+      "challenge_mod": 10,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "HangingGardens"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 10,
+          "Label": "DecorationBuildings",
+          "Prop": "Comfort"
+        },
+        {
+          "class": "Effect_GrantPrefab",
+          "Prefab": "HangingGardens"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "HangingGardens"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "hydroengineer",
+      "display_name": "Hydro Engineer",
+      "effect": "•  Start with a Water deposit revealed\n•  Domes consume 25% less Water\n•  Bonus Tech: Water Reclamation (unlocks a spire which reduces Water consumption)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 15000,
+      "challenge_mod": 20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "WaterReclamation"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Dome",
+          "Percent": -25,
+          "Prop": "water_consumption"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "WaterReclamation"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "astrogeologist",
+      "display_name": "Astrogeologist",
+      "effect": "•  Start with a Rare Metals deposit revealed\n•  Extractor performance increased by 20\n•  Bonus Tech: Deep Scanning (allows the scanning of sectors for deep deposits)\n•  Bonus Tech: Deep Asteroid Survey (reveals deep deposits on Asteroids)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 16000,
+      "challenge_mod": 20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "DeepScanning",
+        "DeepAsteroidMining"
+      ],
+      "effects": [
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 20,
+          "Label": "Extractors",
+          "Prop": "performance",
+          "Reason": "Astrogeologist+<amount>"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Label": "Extractors",
+          "Percent": 20,
+          "Prop": "water_production",
+          "Reason": "Astrogeologist+<percent>%"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "DeepScanning"
+        },
+        {
+          "class": "Effect_GrantTech",
+          "Research": "DeepAsteroidMining"
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "author",
+      "display_name": "Futurist",
+      "effect": "•  Breakthrough techs refund <percent(50)> of RP\n•  Anomalies give extra Breakthrough tech choice",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 17000,
+      "challenge_mod": 0,
+      "bonus_rockets": null,
+      "bonus_techs": [],
+      "effects": [
+        {
+          "class": "Effect_TechBoost",
+          "Field": "Breakthroughs",
+          "Percent": 50
+        }
+      ],
+      "source_dlc": "base"
+    },
+    {
+      "id": "Skynet",
+      "display_name": "Roboticist",
+      "effect": "•  Robot Performance increased by <param1>\n•  Data Centers produce <param4> more Compute, In-Dome Data Centers - <param2> more\n•  <percent(param3)> boost on all Machine Utopia techs\n•  Robots can work in Security buildings and gain 40 Performance there\n•  Colonist Morale decreased by 15\n•  Bonus Tech: Robotic Workforce (unlocks Small Robotics Hub, Robotics Hub and Machine Dome)",
+      "recommendation": null,
+      "group": "Default",
+      "sort_key": 18000,
+      "challenge_mod": -20,
+      "bonus_rockets": null,
+      "bonus_techs": [
+        "Robots"
+      ],
+      "effects": [
+        {
+          "class": "Effect_GrantTech",
+          "Research": "Robots"
+        },
+        {
+          "class": "Effect_TechBoost",
+          "Field": "Machine_Utopia",
+          "Percent": 15
+        },
+        {
+          "class": "Effect_Code",
+          "OnApplyEffect": {
+            "$type": "lua_function",
+            "source": "function (self, colony, parent)\n\t\t\tSetRobotPlatformBonus(parent.id, parent.param1)\n\t\t\tUnlockRobotWorkCategory(\"Security\")\n\t\t\tSetRobotRoleBonus(parent.id, \"Security\", 40)\n\t\tend"
+          }
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 4,
+          "Label": "OutsideDatacenter",
+          "Prop": "compute_production",
+          "Reason": "Roboticist (Commander Profile)"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": 2,
+          "Label": "InDomeDatacenter",
+          "Prop": "compute_production",
+          "Reason": "Roboticist (Commander Profile)"
+        },
+        {
+          "class": "Effect_ModifyLabel",
+          "Amount": -15,
+          "Label": "Colonist",
+          "Prop": "base_morale",
+          "Reason": "Roboticist (Commander Profile)"
+        }
+      ],
+      "source_dlc": "alan"
+    }
+  ]
+}
