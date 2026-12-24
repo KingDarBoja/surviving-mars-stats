@@ -84,4 +84,37 @@ describe('TechTreeGraphComponent', () => {
     fixture.detectChanges();
     expect(el.querySelector('.hud-counter')?.textContent?.trim()).toBe('0');
   });
+
+  it('excludes empty unlinked stub nodes such as DecommissionProtocol', () => {
+    const fixture = TestBed.createComponent(TechTreeGraphComponent);
+    fixture.componentRef.setInput('nodes', [
+      ...MOCK_NODES,
+      {
+        id: 'DecommissionProtocol',
+        group: 'Industry_1',
+        field: 'Industry',
+        display_name: null,
+        short_description: null,
+        description: null,
+        flavor: null,
+        icon: null,
+        is_breakthrough: false,
+        lock_state: null,
+        unknown: false,
+        can_be_researched: true,
+        map_pos: { x: 8434, y: 3712 },
+        prerequisites: [],
+        unlocks_nodes: [],
+        parameters: [],
+        unlocked_buildings: [],
+        unlocked_upgrades: [],
+        source_dlc: 'base',
+      },
+    ]);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.tech-node').length).toBe(2);
+    expect(el.querySelector('[data-node-id="DecommissionProtocol"]')).toBeNull();
+  });
 });

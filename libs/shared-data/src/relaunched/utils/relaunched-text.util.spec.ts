@@ -1,5 +1,6 @@
 import {
   formatRelaunchedText,
+  humanizeIdentifier,
   resolveRelaunchedIconPath,
   splitRelaunchedLines,
 } from './relaunched-text.util';
@@ -32,6 +33,35 @@ describe('relaunched-text.util', () => {
       { buildingsById, vars: { cargo: 70000 } },
     );
     expect(result).toBe('Research Labs (70000 kg)');
+  });
+
+  it('resolves buildinginfo costs, resource tags, and terraforming icon labels', () => {
+    const buildingsById = new Map([
+      [
+        'AtomicBattery',
+        {
+          display_name: 'Atomic Accumulator',
+          construction_cost: { Concrete: 5, Polymers: 5 },
+        },
+      ],
+    ]);
+
+    expect(
+      formatRelaunchedText(
+        `Atomic Accumulator (<buildinginfo('AtomicBattery')>) - Stores Power.`,
+        { buildingsById },
+      ),
+    ).toBe('Atomic Accumulator (Concrete: 5, Polymers: 5) - Stores Power.');
+
+    expect(
+      formatRelaunchedText(
+        `Gain <resource(3000,'VegetationTP')> and boost <icon_AtmosphereTP_alt>.`,
+      ),
+    ).toBe('Gain 3000 Vegetation and boost Atmosphere.');
+
+    expect(humanizeIdentifier('DecommissionProtocol')).toBe(
+      'Decommission Protocol',
+    );
   });
 
   it('splits bulleted lines cleanly', () => {

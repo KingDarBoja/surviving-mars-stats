@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import {
   formatRelaunchedText,
+  humanizeIdentifier,
   resolveRelaunchedIconPath,
   type RelaunchedBuilding,
   type TechGroup,
@@ -51,7 +52,7 @@ type ClusterLabel = {
   y: number;
 };
 
-const WORLD_SCALE = 0.22;
+const WORLD_SCALE = 0.46;
 
 function buildHexPoints(cx: number, cy: number, r: number): string {
   const pts: string[] = [];
@@ -305,13 +306,13 @@ function buildHexPoints(cx: number, cy: number, r: number): string {
 
         @if (node.description) {
           <p class="m-0 text-sm leading-relaxed drawer-copy">
-            {{ formatText(node.description) }}
+            {{ formatNodeText(node, node.description) }}
           </p>
         }
 
         @if (node.flavor) {
           <blockquote class="m-0 pl-3 text-xs italic drawer-quote">
-            {{ formatText(node.flavor) }}
+            {{ formatNodeText(node, node.flavor) }}
           </blockquote>
         }
 
@@ -415,13 +416,13 @@ function buildHexPoints(cx: number, cy: number, r: number): string {
       .edge-active { stroke: rgba(125, 180, 204, .9); stroke-width: 2.6; }
       .edge-prereq { stroke: #4cc9f0; stroke-width: 3; }
       .edge-unlock { stroke: #f0b443; stroke-width: 3; }
-      .cluster-label { fill: rgba(180, 210, 240, .45); font: 700 18px 'Rajdhani', sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+      .cluster-label { fill: rgba(180, 210, 240, .48); font: 700 20px 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
       .tech-node { cursor: pointer; transition: opacity 160ms ease; .hex-outer { fill: #0f203a; stroke: #4a89c7; stroke-width: 2; } .hex-inner { fill: #152b4c; stroke: rgba(180, 220, 255, .25); stroke-width: 1; } &:hover .hex-outer, &.node-selected .hex-outer { stroke: #f0b443; stroke-width: 3.2; } }
       .node-keystone .hex-outer { stroke: #7ec8ff; stroke-width: 2.8; }
       .node-wishlisted .hex-outer { stroke: #4cc9f0; stroke-width: 3; }
       .node-match .hex-outer { stroke: #f0b443; stroke-width: 3.5; }
       .node-dimmed { opacity: .22; }
-      .keystone-label, .wishlist-badge-text { fill: #d8ebff; font: 700 16px 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+      .keystone-label, .wishlist-badge-text { fill: #d8ebff; font: 700 17px 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
       .wishlist-badge-bg { fill: #0b2239; stroke: #4cc9f0; stroke-width: 1.8; }
       .wishlist-badge-text { fill: #f0b443; font-size: 11px; letter-spacing: 0; }
       .drawer-quote { border-left: 2px solid var(--sms-accent-gold); opacity: .82; }
@@ -463,16 +464,26 @@ export class TechTreeGraphComponent {
   );
 
   protected readonly layout = computed(() => {
-    const rawNodes = this.nodes().filter(
-      (n) => n.map_pos && n.field !== 'Special' && !n.is_breakthrough,
-    );
+    const rawNodes = this.nodes().filter((n) => {
+      if (!n.map_pos || n.field === 'Special' || n.is_breakthrough) {
+        return false;
+      }
+      // Exclude empty unlinked stubs exported from the game data (e.g., DecommissionProtocol)
+      const isEmptyStub =
+        !n.display_name &&
+        !n.description &&
+        !n.icon &&
+        n.prerequisites.length === 0 &&
+        n.unlocks_nodes.length === 0;
+      return !isEmptyStub;
+    });
     const groupLookup = new Map(this.groups().map((g) => [g.id, g]));
 
     const layoutNodes: LayoutNode[] = rawNodes.map((node) => {
       const x = (node.map_pos?.x ?? 0) * WORLD_SCALE;
       const y = (node.map_pos?.y ?? 0) * WORLD_SCALE;
       const isKeystone = !node.can_be_researched || node.id === 'LandOnMars';
-      const radius = isKeystone ? 32 : 20;
+      const radius = isKeystone ? 28 : 18;
       return {
         id: node.id,
         node,
@@ -483,7 +494,7 @@ export class TechTreeGraphComponent {
         iconPath: resolveRelaunchedIconPath(node.icon),
         hexPoints: buildHexPoints(x, y, radius),
         innerHexPoints: buildHexPoints(x, y, radius - 4),
-        label: node.display_name || node.id,
+        label: node.display_name || humanizeIdentifier(node.id),
       };
     });
 
@@ -534,21 +545,27 @@ export class TechTreeGraphComponent {
         id: gid,
         text: groupMeta.display_name,
         x: bucket.sumX / bucket.count,
-        y: bucket.sumY / bucket.count + 56,
+        y: bucket.sumY / bucket.count + 72,
       });
     }
 
-    const minX = layoutNodes.length
-      ? Math.min(...layoutNodes.map((n) => n.x))
+    const connectedNodes = layoutNodes.filter(
+      (n) =>
+        n.node.prerequisites.length > 0 || n.node.unlocks_nodes.length > 0,
+    );
+    const boundsNodes = connectedNodes.length ? connectedNodes : layoutNodes;
+
+    const minX = boundsNodes.length
+      ? Math.min(...boundsNodes.map((n) => n.x))
       : 0;
-    const maxX = layoutNodes.length
-      ? Math.max(...layoutNodes.map((n) => n.x))
+    const maxX = boundsNodes.length
+      ? Math.max(...boundsNodes.map((n) => n.x))
       : 1600;
-    const minY = layoutNodes.length
-      ? Math.min(...layoutNodes.map((n) => n.y))
+    const minY = boundsNodes.length
+      ? Math.min(...boundsNodes.map((n) => n.y))
       : 0;
-    const maxY = layoutNodes.length
-      ? Math.max(...layoutNodes.map((n) => n.y))
+    const maxY = boundsNodes.length
+      ? Math.max(...boundsNodes.map((n) => n.y))
       : 900;
 
     return {
@@ -558,8 +575,8 @@ export class TechTreeGraphComponent {
       clusters,
       centerX: (minX + maxX) / 2,
       centerY: (minY + maxY) / 2,
-      width: Math.max(200, maxX - minX + 180),
-      height: Math.max(200, maxY - minY + 180),
+      width: Math.max(200, maxX - minX + 260),
+      height: Math.max(200, maxY - minY + 260),
     };
   });
 
@@ -609,14 +626,14 @@ export class TechTreeGraphComponent {
   protected resetView(): void {
     const l = this.layout();
     const fitZoom = Math.min(1600 / l.width, 820 / l.height, 1.15);
-    this.zoom.set(Math.max(0.32, Number(fitZoom.toFixed(3))));
+    this.zoom.set(Math.max(0.18, Number(fitZoom.toFixed(3))));
     this.panX.set(800 - l.centerX * this.zoom());
     this.panY.set(420 - l.centerY * this.zoom());
   }
 
   protected zoomBy(factor: number): void {
     const prev = this.zoom();
-    const next = Math.min(2.5, Math.max(0.25, prev * factor));
+    const next = Math.min(2.5, Math.max(0.18, prev * factor));
     const ratio = next / prev;
     this.panX.set(800 - (800 - this.panX()) * ratio);
     this.panY.set(420 - (420 - this.panY()) * ratio);
@@ -732,6 +749,20 @@ export class TechTreeGraphComponent {
 
   protected formatText(text: string | null | undefined): string {
     return formatRelaunchedText(text, { buildingsById: this.buildingsById() });
+  }
+
+  protected formatNodeText(
+    node: TechNode,
+    text: string | null | undefined,
+  ): string {
+    const vars: Record<string, string | number> = {};
+    for (const p of node.parameters) {
+      vars[p.name] = p.value;
+    }
+    return formatRelaunchedText(text, {
+      buildingsById: this.buildingsById(),
+      vars,
+    });
   }
 
   protected getNodeName(id: string): string {
