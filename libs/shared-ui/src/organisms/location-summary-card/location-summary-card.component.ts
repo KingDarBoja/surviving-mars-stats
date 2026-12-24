@@ -31,7 +31,7 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
     <div
       [class]="
         compact()
-          ? 'h-full min-w-0 overflow-x-hidden'
+          ? 'h-full min-w-0 overflow-x-hidden px-4 pb-4'
           : 'sms-hud-panel h-full flex flex-col'
       "
     >
