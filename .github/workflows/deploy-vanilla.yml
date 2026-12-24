@@ -12,11 +12,12 @@ on:
       - 'yarn.lock'
       - 'tsconfig.json'
       - 'tailwind.config.js'
+      - 'tools/scripts/publish-gh-pages.mjs'
       - '.github/workflows/deploy-vanilla.yml'
   workflow_dispatch:
 
 concurrency:
-  group: gh-pages-deploy
+  group: deploy-vanilla
   cancel-in-progress: false
 
 jobs:
@@ -64,14 +65,10 @@ jobs:
         run: yarn nx run vanilla:build:production
 
       - name: Deploy Vanilla to gh-pages/vanilla
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./dist/apps/vanilla/browser
-          destination_dir: vanilla
-          keep_files: false
-          enable_jekyll: false
-          user_name: '🤖 Deploy Bot'
-          user_email: '-'
-          commit_message: '🚀 deploy(vanilla): publish standalone vanilla app'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH_DIR: dist/apps/vanilla/browser
+          DESTINATION_DIR: vanilla
+          KEEP_FILES: 'false'
+          COMMIT_MESSAGE: '🚀 deploy(vanilla): publish standalone vanilla app'
+        run: node tools/scripts/publish-gh-pages.mjs

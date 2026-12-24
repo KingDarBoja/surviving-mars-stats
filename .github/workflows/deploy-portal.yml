@@ -14,11 +14,12 @@ on:
       - 'yarn.lock'
       - 'tsconfig.json'
       - 'tailwind.config.js'
+      - 'tools/scripts/publish-gh-pages.mjs'
       - '.github/workflows/deploy-portal.yml'
   workflow_dispatch:
 
 concurrency:
-  group: gh-pages-deploy
+  group: deploy-portal
   cancel-in-progress: false
 
 jobs:
@@ -66,13 +67,9 @@ jobs:
         run: yarn nx run portal:build:production
 
       - name: Deploy Portal to gh-pages root (preserving sub-apps)
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./dist/apps/portal/browser
-          keep_files: true
-          enable_jekyll: false
-          user_name: '🤖 Deploy Bot'
-          user_email: '-'
-          commit_message: '🚀 deploy(portal): publish root mission hub'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH_DIR: dist/apps/portal/browser
+          KEEP_FILES: 'true'
+          COMMIT_MESSAGE: '🚀 deploy(portal): publish root mission hub'
+        run: node tools/scripts/publish-gh-pages.mjs
