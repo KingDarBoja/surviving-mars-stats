@@ -117,4 +117,32 @@ describe('TechTreeGraphComponent', () => {
     expect(el.querySelectorAll('.tech-node').length).toBe(2);
     expect(el.querySelector('[data-node-id="DecommissionProtocol"]')).toBeNull();
   });
+
+  it('preserves newlines in tech descriptions and flavor text', () => {
+    const fixture = TestBed.createComponent(TechTreeGraphComponent);
+    fixture.componentRef.setInput('nodes', [
+      {
+        ...MOCK_NODES[1],
+        id: 'Robots',
+        display_name: 'Robotic Workforce',
+        description: 'New Building: Small Robotics Hub.\n\nNew Building: Machine Dome.',
+        flavor: 'Line one.\nLine two.',
+      },
+    ]);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const node = el.querySelector('[data-node-id="Robots"]') as SVGGElement;
+    node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    fixture.detectChanges();
+
+    const description = el.querySelector('.drawer-copy');
+    const flavor = el.querySelector('.drawer-quote');
+    expect(description?.classList.contains('whitespace-pre-line')).toBe(true);
+    expect(description?.textContent).toContain(
+      'New Building: Small Robotics Hub.\n\nNew Building: Machine Dome.',
+    );
+    expect(flavor?.classList.contains('whitespace-pre-line')).toBe(true);
+    expect(flavor?.textContent).toContain('Line one.\nLine two.');
+  });
 });

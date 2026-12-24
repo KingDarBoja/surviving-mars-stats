@@ -304,13 +304,13 @@ function buildHexPoints(cx: number, cy: number, r: number): string {
         </div>
 
         @if (node.description) {
-          <p class="m-0 text-sm leading-relaxed drawer-copy">
+          <p class="m-0 text-sm leading-relaxed whitespace-pre-line drawer-copy">
             {{ node.description }}
           </p>
         }
 
         @if (node.flavor) {
-          <blockquote class="m-0 pl-3 text-xs italic drawer-quote">
+          <blockquote class="m-0 pl-3 text-xs italic whitespace-pre-line drawer-quote">
             {{ node.flavor }}
           </blockquote>
         }
