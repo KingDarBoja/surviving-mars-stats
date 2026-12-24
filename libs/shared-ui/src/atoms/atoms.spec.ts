@@ -27,6 +27,13 @@ describe('UI Atoms', () => {
     fixture.componentRef.setInput('unit', 'm.');
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('-929 m.');
+
+    fixture.componentRef.setInput('compact', true);
+    fixture.detectChanges();
+    const row = fixture.nativeElement.querySelector('.stat-row');
+    const value = fixture.nativeElement.querySelector('.stat-value');
+    expect(row?.classList.contains('stat-row--compact')).toBe(true);
+    expect(value?.classList.contains('sm:w-12')).toBe(false);
   });
 
   it('RatingBarComponent renders 4 segmented pips and numeric value', () => {
@@ -40,6 +47,12 @@ describe('UI Atoms', () => {
     expect(el.querySelectorAll('.rating-pip').length).toBe(4);
     expect(el.querySelectorAll('.rating-pip--filled').length).toBe(3);
     expect(el.textContent?.trim()).toBe('3');
+
+    fixture.componentRef.setInput('compact', true);
+    fixture.detectChanges();
+    expect(
+      el.querySelector('.rating-bar')?.classList.contains('rating-bar--compact'),
+    ).toBe(true);
 
     fixture.componentRef.setInput('value', null);
     fixture.detectChanges();

@@ -74,7 +74,7 @@ function isWebGL2Supported(): boolean {
             aria-label="Selected map details"
           >
             <div class="scene-info-header sms-hud-header">
-              <h3 class="m-0 text-sm font-bold tracking-widest">Map Name</h3>
+              <h3 class="m-0 text-xs font-bold tracking-widest">Map Name</h3>
               <button
                 mat-icon-button
                 type="button"
@@ -154,6 +154,7 @@ function isWebGL2Supported(): boolean {
         display: flex;
         flex-direction: column;
         width: min(336px, calc(100% - 20px));
+        overflow: hidden;
         background-color: var(--sms-bg-surface-glass);
         backdrop-filter: blur(10px);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
@@ -176,6 +177,7 @@ function isWebGL2Supported(): boolean {
       .scene-info-body {
         flex: 1;
         min-height: 0;
+        overflow-x: hidden;
         overflow-y: auto;
       }
 

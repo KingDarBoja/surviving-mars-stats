@@ -28,7 +28,13 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div [class]="compact() ? 'h-full' : 'sms-hud-panel h-full flex flex-col'">
+    <div
+      [class]="
+        compact()
+          ? 'h-full min-w-0 overflow-x-hidden'
+          : 'sms-hud-panel h-full flex flex-col'
+      "
+    >
       @if (showHeader()) {
         <sms-panel-header
           [title]="'Map Name'"
@@ -36,8 +42,11 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
         />
       }
       <div
-        class="flex flex-col gap-2 items-center justify-center"
-        [class]="compact() ? 'p-2.5' : 'p-4'"
+        class="flex flex-col items-center justify-center"
+        [class.gap-1]="compact()"
+        [class.p-2]="compact()"
+        [class.gap-2]="!compact()"
+        [class.p-4]="!compact()"
       >
         <div class="landing-map">
           <sms-map-preview-image
@@ -46,13 +55,24 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
             [compact]="compact()"
           />
         </div>
-        <span class="map-title text-sm font-bold tracking-wider uppercase">
+        <span
+          class="map-title font-bold tracking-wider uppercase text-center break-words max-w-full"
+          [class.text-xs]="compact()"
+          [class.text-sm]="!compact()"
+        >
           {{ location()?.map_name_view ?? '---' }}
         </span>
       </div>
       <div
         class="flex flex-col"
-        [class]="compact() ? 'gap-0.5 px-3 pb-3 text-xs' : 'gap-1 px-4 pb-4'"
+        [class.gap-0.5]="compact()"
+        [class.px-2.5]="compact()"
+        [class.pb-2.5]="compact()"
+        [class.text-xs]="compact()"
+        [class.min-w-0]="compact()"
+        [class.gap-1]="!compact()"
+        [class.px-4]="!compact()"
+        [class.pb-4]="!compact()"
       >
         <sms-stat-row
           [label]="coordinatesLabel()"
@@ -89,18 +109,21 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
         />
 
         <section
-          class="grid grid-cols-2 mt-2"
-          [class]="compact() ? 'gap-2.5' : 'gap-4'"
+          class="grid grid-cols-2 mt-2 min-w-0"
+          [class.gap-2]="compact()"
+          [class.gap-4]="!compact()"
         >
           <sms-stat-group
             [title]="resourcesLabel()"
             [items]="resourceItems()"
             ratingTone="resource"
+            [compact]="compact()"
           />
           <sms-stat-group
             [title]="disastersLabel()"
             [items]="disasterItems()"
             ratingTone="threat"
+            [compact]="compact()"
           />
         </section>
       </div>
@@ -108,6 +131,11 @@ import { StatGroupComponent, type StatGroupItem } from '../../molecules';
   `,
   styles: [
     `
+      :host {
+        display: block;
+        min-width: 0;
+      }
+
       .map-title {
         font-family: var(--sms-font-display);
         color: var(--sms-text-primary);

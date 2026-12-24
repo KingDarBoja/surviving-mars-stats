@@ -91,5 +91,10 @@ describe('LocationSummaryCardComponent', () => {
 
     const img = el.querySelector('img');
     expect(img?.classList.contains('max-h-[88px]')).toBe(true);
+    expect(
+      el.querySelector('.map-title')?.classList.contains('text-xs'),
+    ).toBe(true);
+    expect(el.querySelectorAll('.stat-group--compact').length).toBe(2);
+    expect(el.querySelectorAll('.rating-bar--compact').length).toBe(8);
   });
 });

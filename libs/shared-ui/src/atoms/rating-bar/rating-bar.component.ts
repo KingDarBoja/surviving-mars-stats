@@ -12,6 +12,7 @@ import {
   template: `
     <div
       class="rating-bar"
+      [class.rating-bar--compact]="compact()"
       role="meter"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-valuemin]="0"
@@ -36,7 +37,25 @@ import {
       .rating-bar {
         display: inline-flex;
         align-items: center;
+        flex-shrink: 0;
         gap: 6px;
+      }
+
+      .rating-bar--compact {
+        gap: 4px;
+      }
+
+      .rating-bar--compact .rating-pips {
+        gap: 2px;
+      }
+
+      .rating-bar--compact .rating-pip {
+        width: 6px;
+        height: 8px;
+      }
+
+      .rating-bar--compact .rating-value {
+        font-size: 0.6875rem;
       }
 
       .rating-pips {
@@ -80,6 +99,7 @@ export class RatingBarComponent {
   readonly max = input(4);
   readonly tone = input<'resource' | 'threat'>('resource');
   readonly label = input('');
+  readonly compact = input(false);
 
   protected readonly pips = computed(() =>
     Array.from({ length: this.max() }, (_, i) => i + 1),

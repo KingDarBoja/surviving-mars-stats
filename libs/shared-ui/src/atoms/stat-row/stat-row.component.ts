@@ -11,14 +11,20 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
-      class="stat-row flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 py-1"
+      [class]="
+        compact()
+          ? 'stat-row stat-row--compact flex flex-row items-baseline justify-between gap-2 py-0.5 min-w-0'
+          : 'stat-row flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 py-1'
+      "
     >
-      <h5 class="stat-label flex-1 m-0">{{ label() }}</h5>
+      <h5 class="stat-label flex-1 min-w-0 m-0">{{ label() }}</h5>
       <p
-        class="stat-value w-full m-0 sm:text-right text-sm sms-telemetry-value"
+        [class]="
+          compact()
+            ? 'stat-value w-auto max-w-[60%] text-right text-xs break-words m-0 sms-telemetry-value'
+            : 'stat-value w-full m-0 sm:text-right text-sm sm:w-36 sms-telemetry-value'
+        "
         [class.stat-value--highlight]="highlight()"
-        [class.sm:w-12]="compact()"
-        [class.sm:w-36]="!compact()"
       >
         {{ displayValue() }}
       </p>
@@ -26,6 +32,11 @@ import {
   `,
   styles: [
     `
+      :host {
+        display: block;
+        min-width: 0;
+      }
+
       .stat-row {
         border-bottom: 1px solid
           color-mix(in srgb, var(--sms-border) 42%, transparent);
@@ -44,6 +55,16 @@ import {
 
       .stat-value {
         color: var(--sms-text-primary);
+      }
+
+      .stat-row--compact .stat-label {
+        font-size: 0.6875rem;
+        line-height: 1.25;
+      }
+
+      .stat-row--compact .stat-value {
+        font-size: 0.72rem;
+        line-height: 1.25;
       }
 
       .stat-value--highlight {

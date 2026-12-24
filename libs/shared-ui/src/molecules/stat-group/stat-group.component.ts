@@ -14,7 +14,10 @@ export type StatGroupItem = {
   imports: [StatRowComponent, RatingBarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="stat-group col-span-2 sm:col-span-1">
+    <div
+      class="stat-group col-span-2 sm:col-span-1 min-w-0"
+      [class.stat-group--compact]="compact()"
+    >
       <div class="stat-group-header py-1.5 mb-1">
         <h4 class="m-0 text-center uppercase tracking-widest text-xs font-bold">
           {{ title() }}
@@ -23,12 +26,22 @@ export type StatGroupItem = {
       @if (ratingTone(); as tone) {
         <div class="flex flex-col gap-1">
           @for (item of items(); track item.label) {
-            <div class="rating-row flex items-center justify-between gap-2 py-0.5">
-              <span class="rating-row-label">{{ item.label }}</span>
+            <div
+              class="rating-row flex items-center justify-between min-w-0 py-0.5"
+              [class.gap-1]="compact()"
+              [class.gap-2]="!compact()"
+            >
+              <span
+                class="rating-row-label min-w-0 truncate"
+                [attr.title]="item.label"
+              >
+                {{ item.label }}
+              </span>
               <sms-rating-bar
                 [value]="item.value"
                 [tone]="tone"
                 [label]="item.label"
+                [compact]="compact()"
               />
             </div>
           }
@@ -47,10 +60,25 @@ export type StatGroupItem = {
   `,
   styles: [
     `
+      :host {
+        display: block;
+        min-width: 0;
+      }
+
       .stat-group-header {
         font-family: var(--sms-font-display);
         color: var(--sms-accent-gold);
         border-bottom: 1px solid var(--sms-border);
+      }
+
+      .stat-group--compact .stat-group-header {
+        padding-block: 2px;
+        margin-bottom: 2px;
+      }
+
+      .stat-group--compact .stat-group-header h4 {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
       }
 
       .rating-row {
@@ -67,6 +95,11 @@ export type StatGroupItem = {
         font-weight: 500;
         color: var(--sms-text-secondary);
       }
+
+      .stat-group--compact .rating-row-label {
+        font-size: 0.6875rem;
+        line-height: 1.25;
+      }
     `,
   ],
 })
@@ -74,4 +107,5 @@ export class StatGroupComponent {
   readonly title = input.required<string>();
   readonly items = input.required<readonly StatGroupItem[]>();
   readonly ratingTone = input<'resource' | 'threat' | null>(null);
+  readonly compact = input(false);
 }
