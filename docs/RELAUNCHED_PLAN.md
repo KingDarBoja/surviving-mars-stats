@@ -21,12 +21,9 @@
 
 ## Pending Extractor Additions (Pre-Implementation Gate)
 
-Implementation is paused until the user finishes exporting additional JSON datasets from `SurvivingMarsRelaunchedAssetExtractor`. Upcoming additions to incorporate into the sync script, typed schemas, catalog routes, and `Database ▾` menu once exported:
-
-- **Colonist Specializations** (e.g., `specializations.json` or related citizen/trait/workforce datasets)
-- Any additional JSON datasets and referenced icons added to `output/`
-
-> Once the new exports are ready, re-run the extractor schema/icon audit to update the table below before executing Step 1.
+- **`colonists.json` (`36.1 KB`) — Added & Audited:** Now incorporated below as the **`/specializations`** page (`8` specializations, `5` age groups, `13` interests, `7` work types, `stats_impacts`, `19` death reasons).
+- **Missing Portrait Icons Note:** The 7 portrait paths referenced by `colonists.json` (`UI/IconsRemaster/Colonists/*.tga`: `Malenone`, `Femalescientist`, `Femaleengineer`, `Femalesecurity`, `Malegeologist`, `Femalemedic`, `Malebotanist`) are not yet present in `output/icons/UI/IconsRemaster/Colonists/`. The sync script will automatically copy them if exported as `.png`; otherwise `sms-icon-frame` renders crisp Material Symbol / SVG fallback badges.
+- **Additional Exports:** If any further JSON datasets are added to `output/`, re-run the extractor schema/icon audit before executing Step 1.
 
 ---
 
@@ -44,6 +41,7 @@ Implementation is paused until the user finishes exporting additional JSON datas
 | **`/resources` — Resources** | `resources.json` (`82.9 KB`) | `47` resources, `64` deposit presets, `4` terraforming parameters | `UI/Icons/`, `UI/IconsRemaster/`, `UI/HUDRemaster/` (`0.09 MB`) |
 | **`/commanders` — Commanders** | `commanders.json` (`19.1 KB`) | `21` profiles (19 playable + Random/None, bonus rockets & techs) | Links to `UI/Icons/Research/` for bonus techs |
 | **`/maps` — Maps** | `maps.json` (`211.6 KB`) | `144` blank/prefab maps (Surface, Underground, Asteroid) + `34` random map presets | `public/images/maps/` (45 previews) + procedural terrain breakdown for asteroid/other maps |
+| **`/specializations` — Specializations** | `colonists.json` (`36.1 KB`) | `8` specializations (`none`, `scientist`, `engineer`, `security`, `geologist`, `medic`, `botanist`, `Tourist`), `5` age groups, `13` interests, `7` work types, `stats_impacts` (`rest`, `work_end`), `19` death reasons | `7` `UI/IconsRemaster/Colonists/*.tga` refs pending export (fallback badge via `sms-icon-frame`) + joined workplace building icons from `buildings.json` |
 
 **Asset Exclusion Policy:** `UI/Encyclopedia/` (`580.8 MB`) and `UI/Messages/` (`97.4 MB`) are explicitly excluded.
 
@@ -52,18 +50,18 @@ Implementation is paused until the user finishes exporting additional JSON datas
 ## 2. Step-by-Step Implementation Plan
 
 ### Step 1 — Asset & Data Sync Script (`tools/scripts/sync-relaunched-assets.mjs`)
-1. Create a deterministic Node script that copies the required lightweight JSON files and referenced PNG icons (plus sponsor logos normalized from `.tga` → `.png`) from `D:\Surviving_Mars_Modding\SurvivingMarsRelaunchedAssetExtractor\output\` into `public/relaunched/data/` and `public/relaunched/icons/`.
+1. Create a deterministic Node script that copies the required lightweight JSON files (including `colonists.json`) and referenced PNG icons (plus sponsor logos normalized from `.tga` → `.png`, and `UI/IconsRemaster/Colonists/*.png` if exported) from `D:\Surviving_Mars_Modding\SurvivingMarsRelaunchedAssetExtractor\output\` into `public/relaunched/data/` and `public/relaunched/icons/`.
 2. Losslessly compact `map_coordinates.json` (`48.74 MB` → **`5.78 MB`**) into `public/relaunched/data/map_coordinates.compact.json` using a `blank_maps` string dictionary (`32` entries) and compact coordinate tuple rows preserving all fields (ratings, raw values, altitude, temperature, locale, terrain, landing spots, eligible maps).
 3. Update `apps/relaunched/project.json` to bundle `public/relaunched/**/*`, `public/textures/**/*`, `public/images/maps/**/*`, `public/icons/disasters/**/*`, and `public/icons/resources/**/*`, and enable `.glsl` / `.glb` loaders (`libs/mars-scene/src/types.d.ts`) so `apps/relaunched` renders the 3D Mars globe.
 4. Update `.github/workflows/deploy-relaunched.yml` trigger paths to watch `public/relaunched/**`, `libs/mars-scene/**`, `public/textures/**`, and `public/images/maps/**`.
 
 ### Step 2 — Relaunched Typed Schemas, Text Formatter & Data Services (`libs/shared-data`)
 Add a dedicated secondary entry point `@sms/shared-data/relaunched` (keeps `portal` and `vanilla` bundles completely untouched):
-1. **Strict TypeScript schemas (`schemas/`):** Interfaces for all datasets (`Achievement`, `Building`, `Faction`, `Law`/`Policy`/`PolicyCategory`, `Sponsor`/`Milestone`, `TechTreeDataset`/`TechNode`/`TechGroup`, `GameResource`/`TerraformingParam`, `Commander`, `GameMap`/`RandomMapPreset`, `RelaunchedCoordinateRow`, `LandingSpot`, plus any pending additions).
+1. **Strict TypeScript schemas (`schemas/`):** Interfaces for all datasets (`Achievement`, `Building`, `Faction`, `Law`/`Policy`/`PolicyCategory`, `Sponsor`/`Milestone`, `TechTreeDataset`/`TechNode`/`TechGroup`, `GameResource`/`TerraformingParam`, `Commander`, `GameMap`/`RandomMapPreset`, `ColonistsDataset`/`ColonistSpecialization`/`ColonistAgeGroup`/`ColonistInterest`/`WorkType`/`StatImpact`/`DeathReason`, `RelaunchedCoordinateRow`, `LandingSpot`).
 2. **Markup & icon utility (`relaunched-text.util.ts`):**
    - Resolves Surviving Mars inline template tags (`<name('BuildingTemplate','ResearchLab','display_name_pl')>`, `<cargo>`, `<param1>`, `<color ...>`).
    - Normalizes icon paths (`UI/Icons/Logos/logo_01.tga` → `relaunched/icons/UI/Icons/Logos/logo_01.png`).
-3. **Cached HTTP service (`RelaunchedDataService`):** Per-dataset `shareReplay({ bufferSize: 1, refCount: false })` loaders with cache eviction on error so retries succeed.
+3. **Cached HTTP service (`RelaunchedDataService`):** Per-dataset `shareReplay({ bufferSize: 1, refCount: false })` loaders (including `getColonists()`) with cache eviction on error so retries succeed.
 4. **Coordinate Web Worker (`RelaunchedCoordinatesService` + `relaunched-coordinates.worker.ts`):** Hydrates `50,901` rows from `map_coordinates.compact.json` off the main thread and enriches them with `maps.json` metadata (`topography_difficulty`, `challenge_rating`, disaster settings) and `landing_spots.json`.
 
 ### Step 3 — Reusable Atomic Design Components (`libs/shared-ui`)
@@ -128,11 +126,14 @@ Faithfully recreates the in-game constellation graph (`sms-tech-tree-graph` orga
 8. **`/maps` — Maps** *(separate from Map Coordinates)*:
    - Tabbed view (**Map Templates** — 144 Surface, Underground, and Asteroid maps — and **Random Map Presets** — 34 generator presets).
    - Shows preview image (when available in `public/images/maps/`) or terrain-type distribution bars (`type_info`), topography difficulty, challenge rating, heightmap/altitude/lat/lon bounds, base layer, and disaster `map_settings`.
+9. **`/specializations` — Specializations** (`colonists.json`):
+   - **Primary tab — Specializations:** Responsive card grid of all `8` specializations sorted by `sort_key` showing portrait (or fallback badge in `sms-icon-frame` if `UI/IconsRemaster/Colonists/*.png` is not yet exported), `display_name`, `description`, `trait_description`, resolved **Default Interests** (`interests[]` lookup, highlighting `add_interest` in cyan/accent and `remove_interest` in danger/muted), and **Workplaces** (joining `workplaces[]` building IDs against `buildings.json` to display building icons and localized names).
+   - **Secondary reference tabs (`sms-tab-strip`):** **Age Groups & Interests** (`5` age groups with `min_age_sols`, `next_age_group`, `applicant_weight` + `13` interests) and **Work Types & Stat Impacts** (`7` work types, `stats_impacts.rest` / `work_end` modifiers, and `19` death reasons) so all exported `colonists.json` data is browsable.
 
 ### Step 7 — Navigation, Portal Update & Verification
-1. Wire `apps/relaunched/src/app/app.routes.ts` with lazy routes (`''`, `tech-tree`, `achievements`, `buildings`, `factions`, `laws`, `sponsors`, `resources`, `commanders`, `maps`, `faq`, plus any pending additions such as `specializations`).
-2. Configure `apps/relaunched` top navigation: **Coordinates**, **Tech Tree**, **Database ▾** (dropdown containing all catalog pages), **FAQ**, **Vanilla**, **Hub** (plus quick links inside the mobile menu).
+1. Wire `apps/relaunched/src/app/app.routes.ts` with all **12 lazy routes** (`''`, `tech-tree`, `achievements`, `buildings`, `factions`, `laws`, `sponsors`, `resources`, `commanders`, `maps`, `specializations`, `faq`).
+2. Configure `apps/relaunched` top navigation: **Coordinates**, **Tech Tree**, **Database ▾** (dropdown containing all 9 catalog pages including **Specializations**), **FAQ**, **Vanilla**, **Hub** (plus quick links inside the mobile menu).
 3. Update `apps/portal` Relaunched edition card from `STANDBY` to `LIVE // FULL DATABASE`.
-4. Add Jest unit tests (data loaders, text formatter, coordinate compaction hydration, new UI atoms/molecules, Tech Tree graph & wishlist/undo, Achievements responsive layout).
-5. Update `apps/relaunched` production budgets (`1.6mb` warn / `2mb` error to match `vanilla` with 3D Mars), verify `lint`, `test`, and `build:production` across all 3 apps, and expand Playwright E2E coverage across the new Relaunched views.
+4. Add Jest unit tests (data loaders incl. `getColonists()`, text formatter, coordinate compaction hydration, new UI atoms/molecules, Tech Tree graph & wishlist/undo, Achievements responsive layout, Specializations workplace/interest joins).
+5. Update `apps/relaunched` production budgets (`1.6mb` warn / `2mb` error to match `vanilla` with 3D Mars), verify `lint`, `test`, and `build:production` across all 3 apps, and expand Playwright E2E coverage across the new Relaunched views (including `/specializations`).
 6. Update `README.md` & `docs/ARCHITECTURE.md` and generate a commit message per `AGENTS.md`.
