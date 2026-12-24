@@ -4,8 +4,8 @@ export const appRoutes: Route[] = [
   {
     path: '',
     loadComponent: () =>
-      import('./pages/relaunched/relaunched.component').then(
-        (m) => m.RelaunchedHomeComponent,
+      import('./pages/coordinates/relaunched-coordinates.component').then(
+        (m) => m.RelaunchedCoordinatesPageComponent,
       ),
   },
   {

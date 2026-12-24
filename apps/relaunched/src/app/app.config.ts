@@ -9,6 +9,7 @@ import { provideHttpClient, withXhr } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
 import { provideRouter, withHashLocation } from '@angular/router';
 import { LocaleService } from '@sms/shared-data';
+import { provideNgtRenderer } from 'angular-three/dom';
 
 import { appRoutes } from './app.routes';
 
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(appRoutes, withHashLocation()),
     provideHttpClient(withXhr()),
+    provideNgtRenderer(),
     provideAppInitializer(() => {
       const iconRegistry = inject(MatIconRegistry);
       const defaultFontSetClasses = iconRegistry.getDefaultFontSetClass();
